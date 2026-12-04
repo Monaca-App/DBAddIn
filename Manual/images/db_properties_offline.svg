@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #334155; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .tab { font-size: 11px; fill: #475569; }
+      .taba { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="920" height="540" fill="#eef2f6"/>
+  <rect x="16" y="14" width="888" height="512" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M24,14 H896 A8,8 0 0 1 904,22 V46 H16 V22 A8,8 0 0 1 24,14 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="46" x2="904" y2="46" stroke="#cbd5e1"/>
+  <text x="32" y="34" class="f title">プロパティ設定 — DBAddIn（オフライン退避・Store &amp; Forward 設定タブ）</text>
+  <text x="880" y="34" class="f lbl">✕</text>
+
+  <!-- Tabs -->
+  <rect x="28" y="56" width="136" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="74" class="f tab">接続プロファイル</text>
+  <rect x="168" y="56" width="136" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="180" y="74" class="f tab">セキュリティ・監査</text>
+  <rect x="308" y="56" width="124" height="29" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="322" y="74" class="f taba">オフライン退避</text>
+  <rect x="436" y="56" width="144" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="448" y="74" class="f tab">アドオン・ライセンス</text>
+
+  <!-- Panel -->
+  <rect x="28" y="84" width="864" height="384" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <!-- Top: Queue Policy -->
+  <rect x="42" y="98" width="836" height="176" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="56" y="120" class="f sec">1. ローカル SQLite 退避キュー設定（LAN 断絶時の検査継続・冪等再送）</text>
+  <line x1="42" y1="128" x2="878" y2="128" stroke="#e2e8f0"/>
+
+  <text x="56" y="152" class="f lbl">退避 DB パス</text>
+  <rect x="160" y="137" width="600" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="168" y="153" class="mono val">%APPDATA%\MonacaApp\DBAddIn\offline_queue.db  (SQLite WAL モード)</text>
+  <rect x="768" y="137" width="94" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="794" y="153" class="f btn">変更...</text>
+
+  <text x="56" y="186" class="f lbl">自動再送間隔</text>
+  <rect x="160" y="171" width="110" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="170" y="187" class="mono val">60 秒  ▾</text>
+
+  <text x="296" y="186" class="f lbl">最大リトライ回数</text>
+  <rect x="404" y="171" width="90" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="416" y="187" class="mono val">5 回  ▾</text>
+
+  <text x="520" y="186" class="f lbl">1回の再送件数</text>
+  <rect x="616" y="171" width="100" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="628" y="187" class="mono val">100 件  ▾</text>
+
+  <rect x="56" y="212" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="59" y="223" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="78" y="223" class="f val">一意 UUID（record_uuid）による二重登録防止（冪等性保証）を有効化</text>
+
+  <rect x="56" y="240" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="59" y="251" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="78" y="251" class="f val">制約違反など恒久的エラーは Dead Letter (FAILED) へ隔離し後続レコード再送を継続</text>
+
+  <!-- Bottom: Queue Table Preview -->
+  <rect x="42" y="286" width="836" height="168" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="308" class="f sec">2. 退避キュー状態・手動メンテナンス</text>
+  <line x1="42" y1="316" x2="878" y2="316" stroke="#e2e8f0"/>
+
+  <rect x="56" y="324" width="808" height="22" fill="#f1f5f9"/>
+  <text x="64" y="339" class="f val">Queue ID</text>
+  <text x="150" y="339" class="f val">プロファイル</text>
+  <text x="292" y="339" class="f val">対象テーブル / キー</text>
+  <text x="530" y="339" class="f val">退避時刻</text>
+  <text x="670" y="339" class="f val">リトライ</text>
+  <text x="748" y="339" class="f val">状態</text>
+
+  <text x="64" y="364" class="mono lbl">Q-001248</text>
+  <text x="150" y="364" class="mono lbl">Factory_MES_Prod</text>
+  <text x="292" y="364" class="mono lbl">qc_results (SN-20261201-0042)</text>
+  <text x="530" y="364" class="mono lbl">2026-12-01 17:45:12</text>
+  <text x="684" y="364" class="mono lbl">0 / 5</text>
+  <rect x="744" y="352" width="58" height="16" rx="3" fill="#dcfce7"/>
+  <text x="756" y="364" class="f" style="font-size:10px;font-weight:700;fill:#15803d;">SENT</text>
+
+  <rect x="56" y="372" width="808" height="22" fill="#f8fafc"/>
+  <text x="64" y="387" class="mono lbl">Q-001247</text>
+  <text x="150" y="387" class="mono lbl">Factory_MES_Prod</text>
+  <text x="292" y="387" class="mono lbl">qc_results (SN-20261201-0041)</text>
+  <text x="530" y="387" class="mono lbl">2026-12-01 17:42:05</text>
+  <text x="684" y="387" class="mono lbl">1 / 5</text>
+  <rect x="744" y="375" width="58" height="16" rx="3" fill="#dcfce7"/>
+  <text x="756" y="387" class="f" style="font-size:10px;font-weight:700;fill:#15803d;">SENT</text>
+
+  <rect x="56" y="410" width="150" height="30" rx="4" fill="#2563eb"/>
+  <text x="72" y="429" class="f hud">🔄 未送信を一括再送</text>
+  <rect x="216" y="410" width="166" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="232" y="429" class="f btn">CSV エクスポート</text>
+  <rect x="392" y="410" width="166" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="408" y="429" class="f btn">送信済履歴を整理</text>
+
+  <!-- Footer -->
+  <rect x="694" y="482" width="94" height="30" rx="4" fill="#0d9488"/>
+  <text x="731" y="501" class="f hud">OK</text>
+  <rect x="798" y="482" width="94" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="816" y="501" class="f btn">キャンセル</text>
+</svg>

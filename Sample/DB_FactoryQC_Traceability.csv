@@ -1,0 +1,14 @@
+﻿COMMAND, "DB_FactoryQC_Traceability", "RESULT"
+; 検査工程トレーサビリティ一気通貫サンプル（規格照会 -> 結果登録 -> 退避同期 -> 集計展開）
+,PARAM, PROFILE, Text, "接続プロファイル", "Local_Factory_QC"
+,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
+,PARAM, PART_NO, Text, "品番", "MNC-2026A"
+,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
+,SEQUENCE, 020, Db_Lookup, "spec_master", "part_no=@p1", "$PART_NO$", "lower_limit,upper_limit", "C5"
+,SEQUENCE, 030, Db_Begin, "default", "ReadCommitted"
+,SEQUENCE, 040, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 050, Db_Commit, "default"
+,SEQUENCE, 060, Db_SyncQueue, "$PROFILE$", "50"
+,SEQUENCE, 070, Db_SelectToRange, "SELECT serial_no, part_no, volt_measured, judgement FROM qc_inspections LIMIT 20", "A10"
+,SEQUENCE, 080, Db_Close, "default"
+,SEQUENCE, 090, Exit

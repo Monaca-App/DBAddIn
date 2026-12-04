@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DbEmulatorConfig>
+  <Channel Name="DB_FactoryQC_Bridge" Mode="DialectTranslateBridge" BindAddress="127.0.0.1" Port="11433" SourceDialect="SqlServer" TargetDialect="Sqlite" BackendProfileName="Local_Factory_QC" PresetName="Factory_QC" AccessArch="Auto" />
+</DbEmulatorConfig>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .rib { font-size: 11px; fill: #ffffff; }
+      .hdr { font-size: 11px; font-weight: 700; fill: #1e293b; }
+      .cell { font-size: 11px; fill: #0f172a; }
+      .ok { font-size: 11px; font-weight: 700; fill: #15803d; }
+      .cmd { font-size: 11px; font-weight: 600; fill: #0f766e; }
+      .btn { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="540" fill="#eef2f6"/>
+
+  <!-- Excel Window Frame -->
+  <rect x="14" y="12" width="952" height="516" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Excel Top Bar -->
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V46 H14 V20 A8,8 0 0 1 22,12 Z" fill="#185c37"/>
+  <text x="30" y="34" class="f" style="font-size:13px;font-weight:700;fill:#ffffff;">トレーサビリティ自動検査台帳.xlsx（マクロ無効ブック .xlsx） — Microsoft Excel</text>
+
+  <!-- Ribbon Tabs -->
+  <rect x="15" y="46" width="950" height="24" fill="#185c37"/>
+  <text x="30" y="62" class="f rib">ファイル</text>
+  <text x="92" y="62" class="f rib">ホーム</text>
+  <text x="144" y="62" class="f rib">挿入</text>
+  <text x="188" y="62" class="f rib">データ</text>
+  <rect x="236" y="48" width="98" height="22" rx="3" fill="#ffffff"/>
+  <text x="250" y="63" class="f" style="font-size:11px;font-weight:700;fill:#0f766e;">Monaca DB</text>
+
+  <!-- Ribbon Toolbar -->
+  <rect x="15" y="70" width="950" height="44" fill="#f8fafc"/>
+  <line x1="14" y1="114" x2="966" y2="114" stroke="#cbd5e1"/>
+  <rect x="28" y="78" width="92" height="28" rx="4" fill="#0d9488"/>
+  <text x="38" y="96" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">▶ 一括実行</text>
+  <rect x="128" y="78" width="110" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="138" y="96" class="f cell">🗂 スキーマ画面</text>
+  <rect x="246" y="78" width="108" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="256" y="96" class="f cell">⚙ プロファイル</text>
+  <rect x="362" y="78" width="118" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="372" y="96" class="f cell">🔄 キュー再送 (0)</text>
+  <rect x="716" y="78" width="236" height="28" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="728" y="96" class="f" style="font-size:11px;font-weight:600;fill:#0f766e;">DPAPI 認証隔離・SQL 注入防止済</text>
+
+  <!-- Column Headers -->
+  <rect x="15" y="115" width="950" height="22" fill="#f1f5f9"/>
+  <line x1="14" y1="137" x2="966" y2="137" stroke="#cbd5e1"/>
+  <text x="64" y="130" class="f hdr">B</text>
+  <text x="148" y="130" class="f hdr">C (Command)</text>
+  <text x="280" y="130" class="f hdr">D (Result)</text>
+  <text x="396" y="130" class="f hdr">E (Param 1)</text>
+  <text x="510" y="130" class="f hdr">F (Param 2)</text>
+  <text x="646" y="130" class="f hdr">H 〜 L（Db_SelectToRange 自動展開領域）</text>
+
+  <!-- Sequence Table Header -->
+  <rect x="34" y="148" width="582" height="26" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="44" y="165" class="f hdr">実行</text>
+  <text x="96" y="165" class="f hdr">Command</text>
+  <text x="234" y="165" class="f hdr">Result</text>
+  <text x="346" y="165" class="f hdr">Param 1</text>
+  <text x="486" y="165" class="f hdr">Param 2</text>
+
+  <!-- Row 1 -->
+  <rect x="34" y="174" width="582" height="30" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="40" y="180" width="38" height="18" rx="3" fill="#0d9488"/>
+  <text x="48" y="193" class="f btn">実行</text>
+  <text x="96" y="193" class="mono cmd">Db_Open</text>
+  <text x="234" y="193" class="mono ok">OK</text>
+  <text x="346" y="193" class="mono cell">Factory_MES_Prod</text>
+  <text x="486" y="193" class="mono cell">default</text>
+
+  <!-- Row 2 -->
+  <rect x="34" y="204" width="582" height="30" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="40" y="210" width="38" height="18" rx="3" fill="#0d9488"/>
+  <text x="48" y="223" class="f btn">実行</text>
+  <text x="96" y="223" class="mono cmd">Db_Lookup</text>
+  <text x="234" y="223" class="mono ok">OK:1</text>
+  <text x="346" y="223" class="mono cell">spec_master</text>
+  <text x="486" y="223" class="mono cell">part_no=@p1</text>
+
+  <!-- Row 3 (Measurement Command) -->
+  <rect x="34" y="234" width="582" height="30" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="40" y="240" width="38" height="18" rx="3" fill="#2563eb"/>
+  <text x="48" y="253" class="f btn">実行</text>
+  <text x="96" y="253" class="mono" style="font-size:11px;font-weight:600;fill:#1d4ed8;">LxiRaw_Query</text>
+  <text x="234" y="253" class="mono ok">12.342</text>
+  <text x="346" y="253" class="mono cell">MEAS:VOLT:DC?</text>
+  <text x="486" y="253" class="mono cell">DMM_01</text>
+
+  <!-- Row 4 -->
+  <rect x="34" y="264" width="582" height="30" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="40" y="270" width="38" height="18" rx="3" fill="#0d9488"/>
+  <text x="48" y="283" class="f btn">実行</text>
+  <text x="96" y="283" class="mono cmd">Db_InsertRow</text>
+  <text x="234" y="283" class="mono ok">OK:1</text>
+  <text x="346" y="283" class="mono cell">qc_results</text>
+  <text x="486" y="283" class="mono cell">B4:G4 / B5:G5</text>
+
+  <!-- Row 5 -->
+  <rect x="34" y="294" width="582" height="30" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="40" y="300" width="38" height="18" rx="3" fill="#0d9488"/>
+  <text x="48" y="313" class="f btn">実行</text>
+  <text x="96" y="313" class="mono cmd">Db_InsertBlob</text>
+  <text x="234" y="313" class="mono ok">OK:184KB</text>
+  <text x="346" y="313" class="mono cell">qc_blobs</text>
+  <text x="486" y="313" class="mono cell">evidence.png</text>
+
+  <!-- Row 6 (Highlighted) -->
+  <rect x="34" y="324" width="582" height="30" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="40" y="330" width="38" height="18" rx="3" fill="#16a34a"/>
+  <text x="48" y="343" class="f btn">実行</text>
+  <text x="96" y="343" class="mono cmd">Db_SelectToRange</text>
+  <text x="234" y="343" class="mono ok">OK:5</text>
+  <text x="346" y="343" class="mono cell">SELECT ... @p1</text>
+  <text x="486" y="343" class="mono cell">H5 (HEADER:ON)</text>
+
+  <!-- Row 7 -->
+  <rect x="34" y="354" width="582" height="30" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="40" y="360" width="38" height="18" rx="3" fill="#0d9488"/>
+  <text x="48" y="373" class="f btn">実行</text>
+  <text x="96" y="373" class="mono cmd">Db_SyncQueue</text>
+  <text x="234" y="373" class="mono ok">SYNCED:0</text>
+  <text x="346" y="373" class="mono cell">Factory_MES_Prod</text>
+  <text x="486" y="373" class="mono cell">100</text>
+
+  <!-- Row 8 -->
+  <rect x="34" y="384" width="582" height="30" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="40" y="390" width="38" height="18" rx="3" fill="#0d9488"/>
+  <text x="48" y="403" class="f btn">実行</text>
+  <text x="96" y="403" class="mono cmd">Db_Close</text>
+  <text x="234" y="403" class="mono ok">OK</text>
+  <text x="346" y="403" class="mono cell">default</text>
+
+  <!-- Arrow from Db_SelectToRange to Right Table -->
+  <path d="M616,339 C628,339 628,260 640,260" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="640,255 649,260 640,265" fill="#0d9488"/>
+
+  <!-- Right Table: Auto-expanded 2D Array from DB -->
+  <rect x="650" y="148" width="302" height="266" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="650" y="148" width="302" height="26" fill="#0f766e"/>
+  <text x="660" y="165" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">過去ロット抽出結果（2次元配列自動展開）</text>
+
+  <rect x="650" y="174" width="302" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="658" y="190" class="f hdr">serial_no</text>
+  <text x="762" y="190" class="f hdr">volt (V)</text>
+  <text x="826" y="190" class="f hdr">判定</text>
+  <text x="880" y="190" class="f hdr">時刻</text>
+
+  <rect x="650" y="198" width="302" height="24" fill="#f0fdf4" stroke="#e2e8f0"/>
+  <text x="658" y="214" class="mono cell">SN-1201-0042</text>
+  <text x="766" y="214" class="mono cell">12.342</text>
+  <text x="826" y="214" class="mono ok">PASS</text>
+  <text x="876" y="214" class="mono cell">17:45:12</text>
+
+  <rect x="650" y="222" width="302" height="24" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="658" y="238" class="mono cell">SN-1201-0041</text>
+  <text x="766" y="238" class="mono cell">12.338</text>
+  <text x="826" y="238" class="mono ok">PASS</text>
+  <text x="876" y="238" class="mono cell">17:42:05</text>
+
+  <rect x="650" y="246" width="302" height="24" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="658" y="262" class="mono cell">SN-1201-0040</text>
+  <text x="766" y="262" class="mono cell">12.345</text>
+  <text x="826" y="262" class="mono ok">PASS</text>
+  <text x="876" y="262" class="mono cell">17:39:41</text>
+
+  <rect x="650" y="270" width="302" height="24" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="658" y="286" class="mono cell">SN-1201-0039</text>
+  <text x="766" y="286" class="mono" style="font-size:11px;font-weight:700;fill:#b91c1c;">11.890</text>
+  <text x="826" y="286" class="mono" style="font-size:11px;font-weight:700;fill:#b91c1c;">FAIL</text>
+  <text x="876" y="286" class="mono cell">17:36:18</text>
+
+  <rect x="650" y="294" width="302" height="24" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="658" y="310" class="mono cell">SN-1201-0038</text>
+  <text x="766" y="310" class="mono cell">12.331</text>
+  <text x="826" y="310" class="mono ok">PASS</text>
+  <text x="876" y="310" class="mono cell">17:33:02</text>
+
+  <!-- Summary KPI Box inside Right Panel -->
+  <rect x="660" y="330" width="282" height="72" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="672" y="350" class="f hdr">Excel 数式連動サマリ（規格 12.00〜12.50 V）</text>
+  <text x="672" y="370" class="mono cell">平均: 12.249 V  |  歩留まり: 80.0% (4/5)</text>
+  <text x="672" y="388" class="f" style="font-size:10px;fill:#0f766e;">※ 抽出直後に Excel グラフ・管理図へ自動反映</text>
+
+  <!-- Bottom Banner -->
+  <rect x="34" y="432" width="918" height="56" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="50" y="454" class="f" style="font-size:12px;font-weight:700;fill:#0f766e;">デュアル配置対応: 独立 DBAddIn としても、TermAddIn 同一シート内の計測・PLC シーケンス統合拡張としても動作</text>
+  <text x="50" y="474" class="f cell">※ LAN 断絶時はローカル SQLite へ自動退避 (QUEUED) するため、ネットワーク障害時でも製造ラインの検査を停止しません。</text>
+
+  <!-- Sheet Tab Bar -->
+  <path d="M14,500 H966 V520 A8,8 0 0 1 958,528 H22 A8,8 0 0 1 14,520 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="500" x2="966" y2="500" stroke="#cbd5e1"/>
+  <rect x="34" y="500" width="128" height="24" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="46" y="516" class="f hdr" style="fill:#0f766e;">トレーサビリティ</text>
+  <text x="176" y="516" class="f cell">管理図・Cpk</text>
+</svg>

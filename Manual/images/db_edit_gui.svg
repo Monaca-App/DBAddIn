@@ -1,94 +1,184 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="760" height="480" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" font-family="'Yu Gothic UI', 'Meiryo', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="510" viewBox="0 0 940 510">
   <defs>
-    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.16"/>
+    <filter id="winShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.18" />
     </filter>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+    <linearGradient id="toolGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <style>
+      .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'Consolas', 'BIZ UDGothic', 'MS Gothic', monospace; }
+      .tb-btn { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1; rx: 3; }
+      .lbl-3d { fill: #E2E8F0; stroke: #94A3B8; stroke-width: 1.2; }
+      .cbo-box { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1.1; rx: 2; }
+      .badge-circle { fill: #E8590C; stroke: #FFFFFF; stroke-width: 2; }
+      .badge-num { font-family: 'Segoe UI', 'Yu Gothic UI', sans-serif; font-size: 12.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+      .callout-box { fill: #FFFBEB; stroke: #F59E0B; stroke-width: 1.3; rx: 6; }
+      .callout-title { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 12px; font-weight: 700; fill: #92400E; }
+      .callout-txt { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 11px; fill: #451A03; }
+    </style>
   </defs>
 
-  <!-- ウィンドウ外枠 -->
-  <rect x="6" y="6" width="748" height="468" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- 背景 -->
+  <rect x="0" y="0" width="940" height="510" fill="#F8FAFC" rx="10" />
 
-  <!-- タイトルバー -->
-  <path d="M6,14 a8,8 0 0,1 8,-8 h732 a8,8 0 0,1 8,8 v26 h-748 z" fill="#1e293b"/>
-  <rect x="18" y="15" width="16" height="16" rx="3" fill="#2563eb"/>
-  <text x="26" y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">DB</text>
-  <text x="42" y="28" font-size="12" font-weight="bold" fill="#f8fafc">Monaca DB コマンド編集</text>
-  <!-- 最小化・最大化・閉じるボタン -->
-  <g fill="#94a3b8" font-size="12" text-anchor="middle">
-    <text x="676" y="27">—</text>
-    <text x="704" y="27">□</text>
-    <text x="734" y="27" fill="#f87171" font-weight="bold">×</text>
+  <!-- DBコマンドパラメータ編集ウィンドウ (CommonStandardEditForm 標準 552 x 452, ControlBox=false) -->
+  <g transform="translate(24, 28)" filter="url(#winShadow)">
+    <rect x="0" y="0" width="552" height="452" rx="6" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.5" />
+    <path d="M 0 6 Q 0 0 6 0 L 546 0 Q 552 0 552 6 L 552 30 L 0 30 Z" fill="url(#titleGrad)" />
+    <text x="14" y="20" class="ui" font-size="13" font-weight="700" fill="#FFFFFF">DB コマンドパラメータ編集</text>
+    <text x="410" y="20" class="ui" font-size="10.5" fill="#CCFBF1">※左端「終了」で閉じる設計</text>
+
+    <!-- 上段バー (ツールバー7要素 + 右側コマンド選択コンボ txtNowCommand) -->
+    <rect x="1" y="30" width="550" height="40" fill="url(#toolGrad)" stroke="#CBD5E1" stroke-width="1" />
+
+    <!-- ① 左側ツールバー (7要素: 終了 | 新規 追加 | 実行 ▼ 停止 表示切替[鍵]) -->
+    <g transform="translate(10, 36)">
+      <rect x="0" y="0" width="28" height="28" class="tb-btn" />
+      <rect x="6" y="6" width="11" height="16" fill="none" stroke="#475569" stroke-width="1.5" />
+      <path d="M 13 14 L 22 14 M 19 11 L 22 14 L 19 17" stroke="#DC2626" stroke-width="1.5" fill="none" />
+      <line x1="33" y1="3" x2="33" y2="25" stroke="#CBD5E1" stroke-width="1.2" />
+
+      <rect x="38" y="0" width="28" height="28" class="tb-btn" />
+      <rect x="45" y="5" width="14" height="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+      <path d="M 52 9 L 52 17 M 48 13 L 56 13" stroke="#16A34A" stroke-width="1.6" />
+
+      <rect x="70" y="0" width="28" height="28" class="tb-btn" />
+      <rect x="77" y="5" width="14" height="18" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />
+      <line x1="80" y1="18" x2="88" y2="18" stroke="#D97706" stroke-width="1.8" />
+      <line x1="103" y1="3" x2="103" y2="25" stroke="#CBD5E1" stroke-width="1.2" />
+
+      <rect x="108" y="0" width="28" height="28" class="tb-btn" />
+      <polygon points="117,7 129,14 117,21" fill="#16A34A" />
+
+      <rect x="138" y="0" width="18" height="28" class="tb-btn" />
+      <polygon points="143,12 151,12 147,17" fill="#334155" />
+
+      <rect x="160" y="0" width="28" height="28" class="tb-btn" />
+      <rect x="169" y="9" width="10" height="10" fill="#DC2626" />
+
+      <rect x="192" y="0" width="28" height="28" class="tb-btn" />
+      <rect x="200" y="13" width="12" height="10" rx="1.5" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
+      <path d="M 203 13 L 203 9 A 3 3 0 0 1 209 9 L 209 13" fill="none" stroke="#B45309" stroke-width="1.4" />
+    </g>
+
+    <!-- ② 右上コマンド選択コンボボックス (txtNowCommand) -->
+    <rect x="256" y="37" width="282" height="26" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4" rx="3" />
+    <text x="266" y="54" class="mono" font-size="12" font-weight="700" fill="#0F766E">Db_Lookup</text>
+    <rect x="516" y="38" width="21" height="24" fill="#CCFBF1" />
+    <polygon points="522,48 531,48 526.5,54" fill="#0F766E" />
+
+    <!-- ③ 中段 GroupBox: パラメータ (5段スロット + 省略CheckBox + 右端スクロールバー) -->
+    <rect x="14" y="84" width="524" height="182" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" />
+    <rect x="24" y="76" width="72" height="16" fill="#F3F4F6" />
+    <text x="28" y="88" class="ui" font-size="12" font-weight="700" fill="#1E293B">パラメータ</text>
+
+    <g transform="translate(26, 100)">
+      <rect x="0" y="0" width="154" height="24" class="lbl-3d" />
+      <text x="8" y="16" class="ui" font-size="11.5" fill="#0F172A">テーブル名</text>
+      <rect x="182" y="0" width="276" height="24" class="cbo-box" />
+      <text x="190" y="16" class="mono" font-size="11.5" fill="#0F172A">spec_master</text>
+      <polygon points="444,10 452,10 448,15" fill="#475569" />
+    </g>
+
+    <g transform="translate(26, 130)">
+      <rect x="0" y="0" width="154" height="24" class="lbl-3d" />
+      <text x="8" y="16" class="ui" font-size="11.5" fill="#0F172A">検索キー条件</text>
+      <rect x="182" y="0" width="276" height="24" class="cbo-box" />
+      <text x="190" y="16" class="mono" font-size="11.5" fill="#0F172A">part_no=@p1</text>
+      <polygon points="444,10 452,10 448,15" fill="#475569" />
+    </g>
+
+    <g transform="translate(26, 160)">
+      <rect x="0" y="0" width="154" height="24" class="lbl-3d" />
+      <text x="8" y="16" class="ui" font-size="11.5" fill="#0F172A">検索値セル</text>
+      <rect x="182" y="0" width="276" height="24" class="cbo-box" />
+      <text x="190" y="16" class="mono" font-size="11.5" fill="#0F172A">C2</text>
+      <polygon points="444,10 452,10 448,15" fill="#475569" />
+    </g>
+
+    <g transform="translate(26, 190)">
+      <rect x="0" y="0" width="154" height="24" class="lbl-3d" />
+      <text x="8" y="16" class="ui" font-size="11.5" fill="#0F172A">取得カラム一覧</text>
+      <rect x="161" y="5" width="14" height="14" rx="2" fill="#0D9488" />
+      <path d="M 164 12 L 167 15 L 172 8" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+      <rect x="182" y="0" width="276" height="24" class="cbo-box" />
+      <text x="190" y="16" class="mono" font-size="11.5" fill="#0F172A">lower_limit,upper_limit</text>
+      <polygon points="444,10 452,10 448,15" fill="#475569" />
+    </g>
+
+    <g transform="translate(26, 220)">
+      <rect x="0" y="0" width="154" height="24" class="lbl-3d" />
+      <text x="8" y="16" class="ui" font-size="11.5" fill="#0F172A">出力先開始セル</text>
+      <rect x="182" y="0" width="276" height="24" class="cbo-box" />
+      <text x="190" y="16" class="mono" font-size="11.5" fill="#0F172A">D2</text>
+      <polygon points="444,10 452,10 448,15" fill="#475569" />
+    </g>
+
+    <!-- ④ 右端パラメータ垂直スクロールバー (vsbParamScroll) -->
+    <rect x="502" y="100" width="22" height="144" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" />
+    <polygon points="513,105 508,112 518,112" fill="#475569" />
+    <rect x="504" y="120" width="18" height="48" rx="2" fill="#94A3B8" />
+    <polygon points="513,239 508,232 518,232" fill="#475569" />
+
+    <!-- ⑤ 下段: 結果項目ラベル + 結果データ表示枠 (txtEditText) -->
+    <rect x="14" y="278" width="524" height="26" class="lbl-3d" />
+    <text x="24" y="295" class="ui" font-size="11.5" font-weight="700" fill="#1E293B">DB 実行結果プレビュー (RESULT)</text>
+
+    <rect x="14" y="308" width="524" height="130" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
+    <text x="24" y="332" class="mono" font-size="12.5" font-weight="700" fill="#047857">OK: 4.85, 5.15 (spec_master)</text>
+    <text x="24" y="358" class="ui" font-size="11" fill="#64748B">（※「実行 ▶」で単発 DB 実行を行うと、IAnalysisEngine 経由で</text>
+    <text x="24" y="376" class="ui" font-size="11" fill="#64748B">　　取得・検証された応答データがここにリアルタイム表示されます）</text>
   </g>
 
-  <!-- 1行目: コマンド選択コンボ -->
-  <text x="22" y="68" font-size="12" font-weight="bold" fill="#0f172a">DB コマンド (全 14 種):</text>
-  <rect x="248" y="50" width="490" height="26" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
-  <text x="258" y="67" font-size="12" fill="#0f172a">Db_InsertRow</text>
-  <path d="M720,60 l5,6 l5,-6 z" fill="#475569"/>
-  <!-- 番号バッジ ① -->
-  <circle cx="725" cy="48" r="9" fill="#2563eb"/>
-  <text x="725" y="52" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">1</text>
+  <!-- 右側解説ボックス -->
+  <rect x="598" y="28" width="320" height="452" class="callout-box" />
+  <text x="614" y="52" class="callout-title">① 上部ツールバー（全7要素・標準共通）</text>
+  <text x="614" y="70" class="callout-txt">・終了（扉）：編集値を保持して画面を閉じる</text>
+  <text x="614" y="88" class="callout-txt">・新規／追加：結果表示枠の内容を新規保存・追記</text>
+  <text x="614" y="106" class="callout-txt">・実行▶／▼：単発テスト実行・メニューから選択</text>
+  <text x="614" y="124" class="callout-txt">・停止■：実行中クエリ・ウェイトの強制中断</text>
+  <text x="614" y="142" class="callout-txt">・鍵アイコン：Hide（非公開）コマンドの表示切替</text>
 
-  <!-- 2行目: コマンド概要 -->
-  <text x="22" y="96" font-size="12" fill="#1e40af">SQL 不要のノーコード 1 行登録（自動パラメータ化）</text>
+  <text x="614" y="176" class="callout-title">② コマンド選択コンボボックス</text>
+  <text x="614" y="194" class="callout-txt">・プロパティ「ファイル (シーケンス)」登録 CSV</text>
+  <text x="614" y="210" class="callout-txt">  および標準 14 DB コマンドから選択できます。</text>
 
-  <!-- 3〜7行目: Param 1 〜 Param 5 動的ガイド入力欄 -->
-  <g font-size="11.5">
-    <!-- Param 1 -->
-    <text x="22" y="128" fill="#0f172a">Param 1 (テーブル名 (例: qc_inspections)):</text>
-    <rect x="248" y="110" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-    <text x="256" y="126" fill="#0f172a">qc_inspections</text>
+  <text x="614" y="242" class="callout-title">③ パラメータ入力枠（5段スロット）</text>
+  <text x="614" y="260" class="callout-txt">・左枠にパラメータ表示名、右枠に直接入力と</text>
+  <text x="614" y="276" class="callout-txt">  候補選択の両対応コンボボックスを表示。</text>
+  <text x="614" y="294" class="callout-txt">・省略可能パラメータは中央チェックで有効切替。</text>
 
-    <!-- Param 2 -->
-    <text x="22" y="160" fill="#0f172a">Param 2 (カラム名範囲 (例: B5:H5)):</text>
-    <rect x="248" y="142" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-    <text x="256" y="158" fill="#0f172a">B5:H5</text>
+  <text x="614" y="330" class="callout-title">④ パラメータスクロールバー</text>
+  <text x="614" y="348" class="callout-txt">・引数が6個以上のとき右端に自動表示されます。</text>
+  <text x="614" y="364" class="callout-txt">  スクロール中も入力途中の値は自動保持されます。</text>
 
-    <!-- Param 3 -->
-    <text x="22" y="192" fill="#0f172a">Param 3 (値範囲 (例: B6:H6)):</text>
-    <rect x="248" y="174" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-    <text x="256" y="190" fill="#0f172a">B6:H6</text>
+  <text x="614" y="400" class="callout-title">⑤ 単発実行 結果プレビュー枠</text>
+  <text x="614" y="418" class="callout-txt">・結果格納先キーの表示名と取得データを確認可能。</text>
+  <text x="614" y="436" class="callout-txt">※誤操作防止のため右上「×」ボタンは非表示です。</text>
 
-    <!-- Param 4 -->
-    <text x="22" y="224" fill="#0f172a">Param 4 (オフライン退避 (ON/OFF)):</text>
-    <rect x="248" y="206" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-    <text x="256" y="222" fill="#0f172a">ON</text>
+  <!-- 番号バッジ -->
+  <g>
+    <circle cx="28" cy="64" r="11" class="badge-circle" />
+    <text x="28" y="64" class="badge-num">1</text>
 
-    <!-- Param 5 (無効) -->
-    <text x="22" y="256" fill="#94a3b8">Param 5:</text>
-    <rect x="248" y="238" width="490" height="24" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
-    <text x="256" y="254" fill="#94a3b8" font-style="italic">(このコマンドでは未使用)</text>
+    <circle cx="280" cy="56" r="11" class="badge-circle" />
+    <text x="280" y="56" class="badge-num">2</text>
+
+    <circle cx="28" cy="144" r="11" class="badge-circle" />
+    <text x="28" y="144" class="badge-num">3</text>
+
+    <circle cx="556" cy="144" r="11" class="badge-circle" />
+    <text x="556" y="144" class="badge-num">4</text>
+
+    <circle cx="28" cy="318" r="11" class="badge-circle" />
+    <text x="28" y="318" class="badge-num">5</text>
   </g>
-  <!-- 番号バッジ ② -->
-  <circle cx="725" cy="110" r="9" fill="#2563eb"/>
-  <text x="725" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">2</text>
-
-  <!-- 8行目: Excel シーケンス行プレビュー -->
-  <rect x="20" y="278" width="718" height="134" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="30" y="270" width="236" height="16" fill="#ffffff"/>
-  <text x="34" y="282" font-size="11.5" font-weight="bold" fill="#334155">Excel シーケンス行プレビュー（タブ区切り）</text>
-  <rect x="32" y="294" width="694" height="106" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="42" y="318" font-family="Consolas, monospace" font-size="12" fill="#0f172a">0&#160;&#160;&#160;Db_InsertRow&#160;&#160;&#160;&#160;&#160;&#160;qc_inspections&#160;&#160;&#160;B5:H5&#160;&#160;&#160;B6:H6&#160;&#160;&#160;ON</text>
-  <!-- 番号バッジ ③ -->
-  <circle cx="725" cy="278" r="9" fill="#2563eb"/>
-  <text x="725" y="282" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">3</text>
-
-  <!-- フッター -->
-  <path d="M6,426 h748 v40 a8,8 0 0,1 -8,8 h-732 a8,8 0 0,1 -8,-8 z" fill="#f8fafc"/>
-  <line x1="6" y1="426" x2="754" y2="426" stroke="#e2e8f0" stroke-width="1"/>
-
-  <!-- クリップボードへコピー ボタン -->
-  <rect x="476" y="435" width="160" height="30" rx="4" fill="#2563eb"/>
-  <text x="556" y="454" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">クリップボードへコピー</text>
-  <!-- 番号バッジ ④ -->
-  <circle cx="476" cy="435" r="9" fill="#0f172a"/>
-  <text x="476" y="439" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">4</text>
-
-  <!-- 閉じる ボタン -->
-  <rect x="646" y="435" width="96" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="694" y="454" text-anchor="middle" font-size="12" fill="#0f172a">閉じる</text>
-  <!-- 番号バッジ ⑤ -->
-  <circle cx="742" cy="435" r="9" fill="#0f172a"/>
-  <text x="742" y="439" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">5</text>
 </svg>

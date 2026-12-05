@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .sec { font-size: 11.5px; font-weight: 700; fill: #0f766e; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="760" height="400" fill="#eef2f6"/>
+  <rect x="14" y="12" width="732" height="376" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M22,12 H738 A8,8 0 0 1 746,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="746" y2="44" stroke="#cbd5e1"/>
+  <text x="28" y="32" class="f title">DB プロパティ設定 — [ORACLE] 拡張（Oracle Database (Managed)）</text>
+  <text x="726" y="32" class="f lbl">✕</text>
+
+  <rect x="28" y="54" width="136" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="38" y="71" class="f lbl">1. 接続プロファイル</text>
+  <rect x="168" y="54" width="128" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="178" y="71" class="f lbl">2. セキュリティ監査</text>
+  <rect x="300" y="54" width="126" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="310" y="71" class="f lbl">3. オフライン退避</text>
+  <rect x="430" y="54" width="144" height="26" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="444" y="71" class="f val" style="fill:#0f766e;">[ORACLE] 拡張</text>
+
+  <rect x="28" y="79" width="704" height="256" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <rect x="44" y="94" width="672" height="104" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="58" y="114" class="f sec">[oracle] 拡張プロバイダ固有情報（IDbProviderUiExtension 動的提供）</text>
+  <line x1="44" y1="122" x2="716" y2="122" stroke="#e2e8f0"/>
+  <text x="60" y="142" class="f lbl">表示名: <tspan class="val">Oracle Database (Managed)</tspan>   /   プロバイダ ID: <tspan class="mono val">oracle</tspan></text>
+  <text x="60" y="162" class="f lbl">ライセンスファイル: <tspan class="mono val">DBAddIn_Oracle.License</tspan></text>
+  <text x="60" y="182" class="f lbl">識別子クォート例: <tspan class="mono val">&quot;qc_results&quot;</tspan></text>
+
+  <rect x="44" y="210" width="672" height="94" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="58" y="230" class="f sec">SQL 方言アダプタ出力プレビュー（拡張側実装）</text>
+  <line x1="44" y1="238" x2="716" y2="238" stroke="#99f6e4"/>
+  <text x="60" y="262" class="mono val" style="fill:#0f766e;">LIMIT : SELECT * FROM &quot;qc_results&quot; FETCH FIRST 50 ROWS ONLY</text>
+  <text x="60" y="286" class="f lbl">※ パラメータ化 SQL・UPSERT 方言変換・DbEmulator 変換パイプラインを拡張 DLL 側で提供</text>
+
+
+  <rect x="520" y="346" width="114" height="28" rx="4" fill="#0d9488"/>
+  <text x="577" y="364" text-anchor="middle" class="f" style="font-size:11.5px;font-weight:700;fill:#ffffff;">OK (設定反映)</text>
+  <rect x="642" y="346" width="90" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="687" y="364" text-anchor="middle" class="f btn">キャンセル</text>
+</svg>

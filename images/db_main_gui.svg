@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .menu { font-size: 12px; fill: #334155; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .ok { font-size: 11px; font-weight: 700; fill: #15803d; }
+      .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="590" fill="#eef2f6"/>
+
+  <!-- Main Window -->
+  <rect x="14" y="12" width="952" height="566" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="966" y2="44" stroke="#cbd5e1"/>
+  <ellipse cx="32" cy="24" rx="8" ry="3.5" fill="#0d9488"/>
+  <path d="M24,24 V33 A8,3.5 0 0 0 40,33 V24" fill="#0f766e"/>
+  <text x="48" y="32" class="f title">Monaca DB — データベース連携・トレーサビリティ  [プロファイル: Factory_MES_Prod / PostgreSQL 16]</text>
+  <text x="900" y="32" class="f menu">—</text>
+  <rect x="920" y="22" width="10" height="10" fill="none" stroke="#475569" stroke-width="1.2"/>
+  <text x="944" y="32" class="f menu">✕</text>
+
+  <!-- Menu Bar (Monaca シリーズ共通「設定(S)」: 設定(S)... / 設定エラー履歴(H)...) -->
+  <rect x="15" y="45" width="950" height="24" fill="#ffffff"/>
+  <line x1="14" y1="69" x2="966" y2="69" stroke="#e2e8f0"/>
+  <text x="28" y="61" class="f menu">ファイル(F)</text>
+  <text x="100" y="61" class="f menu">接続(C)</text>
+  <text x="156" y="61" class="f menu">キュー(Q)</text>
+  <text x="220" y="61" class="f menu">設定(S)</text>
+  <text x="276" y="61" class="f menu">ヘルプ(H)</text>
+  <text x="692" y="61" class="f" style="font-size:10px;fill:#64748b;">設定(S) ➔ 共通設定(言語切替) / 設定エラー履歴</text>
+
+  <!-- Toolbar (Monaca Term 統一 32x32 立体アイコン専用 + ホバーツールポップアップ + 右端実行中 LED) -->
+  <rect x="15" y="70" width="950" height="36" fill="#f8fafc"/>
+  <line x1="14" y1="106" x2="966" y2="106" stroke="#cbd5e1"/>
+  <!-- 1. 終了 (Exit.png) -->
+  <rect x="24" y="73" width="30" height="30" rx="5" fill="#16a34a" stroke="#15803d"/>
+  <path d="M31,80 H38 V96 H31 M36,88 H46 M43,84 L47,88 L43,92" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="76" x2="60" y2="100" stroke="#cbd5e1"/>
+  <!-- 2. プロファイル選択・接続・切断 -->
+  <text x="68" y="92" class="f lbl">プロファイル:</text>
+  <rect x="138" y="76" width="160" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="146" y="92" class="mono" style="font-size:10px;fill:#0f172a;">Factory_MES_Prod ▾</text>
+  <rect x="306" y="73" width="30" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <ellipse cx="321" cy="88" rx="10" ry="5" fill="#1d4ed8"/>
+  <circle cx="321" cy="88" r="2.5" fill="#93c5fd"/>
+  <rect x="342" y="73" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <ellipse cx="357" cy="88" rx="10" ry="5" fill="#94a3b8"/>
+  <line x1="353" y1="81" x2="361" y2="95" stroke="#ffffff" stroke-width="2"/>
+  <line x1="378" y1="76" x2="378" y2="100" stroke="#cbd5e1"/>
+  <!-- 3. 編集・実行・プロパティ -->
+  <rect x="384" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+  <rect x="389" y="79" width="18" height="14" rx="2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <line x1="400" y1="95" x2="410" y2="85" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="420" y="73" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <circle cx="433" cy="88" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="433,83 444,88 433,93" fill="#16a34a" stroke="#15803d" stroke-width="1"/>
+  <rect x="456" y="73" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+  <circle cx="471" cy="88" r="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8"/>
+  <circle cx="471" cy="88" r="3" fill="#f8fafc"/>
+  <line x1="492" y1="76" x2="492" y2="100" stroke="#cbd5e1"/>
+  <!-- 4. 退避キュー追加・同期 -->
+  <rect x="498" y="73" width="30" height="30" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+  <path d="M504,82 H511 L513,84 H522 V96 H504 Z" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="534" y="73" width="30" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <path d="M542,88 H555 M551,83 L556,88 L551,93" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ツールポップアップ案内 -->
+  <rect x="576" y="77" width="254" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="584" y="92" class="f" style="font-size:10px;fill:#92400e;">32×32 立体アイコン（ホバーでポップアップ）</text>
+  <!-- 5. 右端：実行中 LED -->
+  <text x="846" y="92" class="f" style="font-size:10px;font-weight:600;fill:#15803d;">実行中 LED:</text>
+  <circle cx="932" cy="88" r="12" fill="#22c55e" stroke="#15803d" stroke-width="1.6"/>
+  <circle cx="928" cy="84" r="4" fill="#dcfce7" opacity="0.8"/>
+
+  <!-- Left Pane: Schema Browser -->
+  <rect x="24" y="116" width="320" height="422" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="138" class="f sec">テーブル・カラム スキーマブラウザ</text>
+  <line x1="24" y1="148" x2="344" y2="148" stroke="#e2e8f0"/>
+
+  <!-- Tree Items -->
+  <text x="36" y="170" class="mono val">▾ public (PostgreSQL 16.4)</text>
+  <text x="52" y="192" class="mono lbl">▸ 🗂 spec_master (規格マスタ)</text>
+
+  <rect x="44" y="200" width="288" height="24" rx="3" fill="#dbeafe"/>
+  <text x="52" y="216" class="mono" style="font-size:11px;font-weight:700;fill:#1d4ed8;">▾ 🗂 qc_results (検査実績)</text>
+
+  <text x="72" y="238" class="mono cell" style="font-size:11px;fill:#0f172a;">🔑 serial_no        VARCHAR(32)</text>
+  <text x="72" y="256" class="mono cell" style="font-size:11px;fill:#0f172a;">   part_no          VARCHAR(32)</text>
+  <text x="72" y="274" class="mono cell" style="font-size:11px;fill:#0f172a;">   volt_measured    NUMERIC(8,3)</text>
+  <text x="72" y="292" class="mono cell" style="font-size:11px;fill:#0f172a;">   led_status       VARCHAR(16)</text>
+  <text x="72" y="310" class="mono cell" style="font-size:11px;fill:#0f172a;">   judgement        VARCHAR(8)</text>
+  <text x="72" y="328" class="mono cell" style="font-size:11px;fill:#0f172a;">   measured_at      TIMESTAMPTZ</text>
+  <text x="72" y="346" class="mono cell" style="font-size:11px;fill:#0f172a;">   audit_sha256     CHAR(64)</text>
+
+  <text x="52" y="372" class="mono lbl">▸ 🗂 qc_blobs (波形・エビデンス画像)</text>
+  <text x="52" y="394" class="mono lbl">▸ 🗂 lot_summary_view (歩留まり統計)</text>
+
+  <rect x="38" y="488" width="292" height="36" rx="5" fill="#0d9488"/>
+  <text x="64" y="510" class="f hud">選択テーブルのヘッダ行を Excel へ展開</text>
+
+  <!-- Right Top Pane: Execution Telemetry / SQL Log -->
+  <rect x="356" y="116" width="600" height="224" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="370" y="138" class="f sec">直近コマンド実行ログ（パラメータ化 SQL・処理時間・監査ハッシュ）</text>
+  <line x1="356" y1="148" x2="956" y2="148" stroke="#e2e8f0"/>
+
+  <!-- Log Table Header -->
+  <rect x="366" y="156" width="580" height="22" fill="#f1f5f9"/>
+  <text x="374" y="171" class="f val">時刻</text>
+  <text x="458" y="171" class="f val">コマンド</text>
+  <text x="572" y="171" class="f val">対象 / パラメータ概要</text>
+  <text x="842" y="171" class="f val">結果 / 時間</text>
+
+  <text x="374" y="196" class="mono lbl">17:45:10.112</text>
+  <text x="458" y="196" class="mono" style="font-size:11px;font-weight:600;fill:#0f766e;">Db_Lookup</text>
+  <text x="572" y="196" class="mono lbl">spec_master (@p1='BRD-A100')</text>
+  <text x="842" y="196" class="mono ok">OK:1 (3.4ms)</text>
+
+  <rect x="366" y="204" width="580" height="22" fill="#f8fafc"/>
+  <text x="374" y="219" class="mono lbl">17:45:12.408</text>
+  <text x="458" y="219" class="mono" style="font-size:11px;font-weight:600;fill:#0f766e;">Db_InsertRow</text>
+  <text x="572" y="219" class="mono lbl">qc_results (SN-20261201-0042)</text>
+  <text x="842" y="219" class="mono ok">OK:1 (5.8ms)</text>
+
+  <text x="374" y="242" class="mono lbl">17:45:12.495</text>
+  <text x="458" y="242" class="mono" style="font-size:11px;font-weight:600;fill:#0f766e;">Db_InsertBlob</text>
+  <text x="572" y="242" class="mono lbl">qc_blobs (evidence_0042.png / 184KB)</text>
+  <text x="842" y="242" class="mono ok">OK (14.2ms)</text>
+
+  <rect x="366" y="250" width="580" height="22" fill="#f8fafc"/>
+  <text x="374" y="265" class="mono lbl">17:45:12.560</text>
+  <text x="458" y="265" class="mono" style="font-size:11px;font-weight:600;fill:#0f766e;">Db_SelectToRange</text>
+  <text x="572" y="265" class="mono lbl">過去50件抽出 ➔ H5:L55 展開</text>
+  <text x="842" y="265" class="mono ok">OK:50 (9.1ms)</text>
+
+  <rect x="366" y="286" width="580" height="42" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="378" y="304" class="mono" style="font-size:10px;fill:#166534;">監査 SHA-256 自動付与済: 9f4c2a8e71b3d0a5...c8194e2f (PC: LINE-PC01 / User: InspectorA)</text>
+  <text x="378" y="320" class="f lbl">※ すべての SQL は DbParameter 経由で実行され、生文字列結合による SQL インジェクションを防止</text>
+
+  <!-- Right Bottom Pane: Offline Store & Forward Queue Monitor -->
+  <rect x="356" y="350" width="600" height="188" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="370" y="372" class="f sec">オフライン耐性：Store &amp; Forward 退避キューモニター（ローカル SQLite WAL）</text>
+  <line x1="356" y1="382" x2="956" y2="382" stroke="#e2e8f0"/>
+
+  <!-- Metric Cards -->
+  <rect x="370" y="394" width="176" height="68" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="384" y="414" class="f lbl">送信完了 (SENT)</text>
+  <text x="384" y="446" class="mono" style="font-size:24px;font-weight:700;fill:#15803d;">1,248 件</text>
+
+  <rect x="560" y="394" width="176" height="68" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="574" y="414" class="f lbl">再送待ち (PENDING)</text>
+  <text x="574" y="446" class="mono" style="font-size:24px;font-weight:700;fill:#b45309;">0 件</text>
+
+  <rect x="750" y="394" width="192" height="68" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="764" y="414" class="f lbl">隔離エラー (FAILED)</text>
+  <text x="764" y="446" class="mono" style="font-size:24px;font-weight:700;fill:#b91c1c;">0 件</text>
+
+  <text x="370" y="484" class="f lbl">退避ストア: %APPDATA%\MonacaApp\DBAddIn\offline_queue.db（WAL モード / 冪等 UUID 保護）</text>
+  <rect x="370" y="496" width="186" height="30" rx="4" fill="#2563eb"/>
+  <text x="388" y="515" class="f hud">今すぐ再送 (Db_SyncQueue)</text>
+  <rect x="568" y="496" width="166" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="586" y="515" class="f btn">失敗レコード確認</text>
+
+  <!-- Status Bar -->
+  <path d="M14,548 H966 V570 A8,8 0 0 1 958,578 H22 A8,8 0 0 1 14,570 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="548" x2="966" y2="548" stroke="#cbd5e1"/>
+  <text x="26" y="567" class="f lbl">接続: Factory_MES_Prod (PostgreSQL / TLS)  |  Read-Only: OFF  |  ライセンス: 正規認証済 (DBAddIn.License)</text>
+</svg>

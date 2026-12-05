@@ -6,7 +6,7 @@
 機器の応答安定待ちやリレー整定時間待機などに使用され、旧 Term の `Term_WaitTime`（ミリ秒スリープ）等を共通基盤へ統合しています。
 
 > 💡 **補足**  
-> 本コマンドは共通基盤コマンドです。なお、目標日時・時刻または秒数指定待機には [`WaitTime`](./WaitTime.Md)（別名 `Analysis_Term_WaitTime` 等）、`Delay` 別名によるミリ秒待機には [`WaitMs`](./WaitMs.Md)、GPIB バス上の SRQ イベント待機には GPIB 専用コマンドの [`Gpib_Wait`](../../GpibAddIn/GPIB/Gpib_Wait.Md) を使用します。
+> 本コマンドは共通基盤コマンドです。なお、目標日時・時刻または秒数指定待機には [`WaitTime`](./WaitTime.Md)（別名 `Analysis_Term_WaitTime` 等）、`Delay` 別名によるミリ秒待機には [`WaitMs`](./WaitMs.Md)、GPIB バス上の SRQ イベント待機には GPIB 専用コマンドの [`Gpib_Wait`](https://github.com/Monaca-App/GpibAddIn/blob/main/Manual/GPIB/Gpib_Wait.Md) を使用します。
 
 ---
 

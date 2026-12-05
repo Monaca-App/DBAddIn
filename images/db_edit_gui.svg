@@ -1,51 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" font-family="Segoe UI, Meiryo, sans-serif">
-  <rect width="820" height="440" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <!-- Title Bar (No X button) -->
-  <rect x="0" y="0" width="820" height="34" rx="8" fill="#1e3a8a"/>
-  <rect x="0" y="20" width="820" height="14" fill="#1e3a8a"/>
-  <text x="16" y="22" fill="#ffffff" font-size="13" font-weight="700">DBコマンドパラメータ編集（誤破棄防止のため右上 × ボタン非表示）</text>
-  <!-- Toolbar (7 elements) -->
-  <rect x="0" y="34" width="820" height="44" fill="#eef2f6" stroke="#cbd5e1"/>
-  <rect x="10" y="42" width="60" height="28" rx="4" fill="#2563eb"/>
-  <text x="40" y="60" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">① 終了</text>
-  <rect x="76" y="42" width="60" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="106" y="60" text-anchor="middle" fill="#334155" font-size="11">② 新規</text>
-  <rect x="142" y="42" width="60" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="172" y="60" text-anchor="middle" fill="#334155" font-size="11">③ 追加</text>
-  <rect x="208" y="42" width="66" height="28" rx="4" fill="#16a34a"/>
-  <text x="241" y="60" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">④ 実行</text>
-  <rect x="282" y="42" width="280" height="28" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="292" y="60" fill="#0f172a" font-size="11" font-weight="700">⑤ Db_InsertRow（ノーコード1行登録） ▼</text>
-  <rect x="570" y="42" width="66" height="28" rx="4" fill="#fee2e2" stroke="#dc2626"/>
-  <text x="603" y="60" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="700">⑥ 停止</text>
-  <rect x="644" y="42" width="164" height="28" rx="4" fill="#fef9c3" stroke="#ca8a04"/>
-  <text x="726" y="60" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="700">⑦ 表示切替（公開のみ）</text>
-  <!-- Parameter Area -->
-  <rect x="14" y="90" width="792" height="214" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="26" y="112" fill="#1e293b" font-size="12" font-weight="700">パラメータ設定エリア（最大 5 段同時表示 ＋ スクロール対応）</text>
-  <!-- Row 1 -->
-  <text x="26" y="142" fill="#334155" font-size="11" font-weight="700">Param 1（テーブル名）</text>
-  <rect x="220" y="124" width="560" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="230" y="141" fill="#0f172a" font-size="11">inspection_results</text>
-  <!-- Row 2 -->
-  <text x="26" y="178" fill="#334155" font-size="11" font-weight="700">Param 2（カラム名範囲）</text>
-  <rect x="220" y="160" width="560" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="230" y="177" fill="#0f172a" font-size="11">B5:H5</text>
-  <!-- Row 3 -->
-  <text x="26" y="214" fill="#334155" font-size="11" font-weight="700">Param 3（値セル範囲）</text>
-  <rect x="220" y="196" width="560" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="230" y="213" fill="#0f172a" font-size="11">B6:H6</text>
-  <!-- Row 4 -->
-  <text x="26" y="250" fill="#334155" font-size="11" font-weight="700">Param 4（オフライン退避）</text>
-  <rect x="220" y="232" width="560" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
-  <text x="230" y="249" fill="#1e40af" font-size="11" font-weight="700">ON（LAN断絶時はローカルSQLiteキューへ自動退避） ▼</text>
-  <!-- Row 5 -->
-  <text x="26" y="286" fill="#94a3b8" font-size="11">Param 5（未使用）</text>
-  <rect x="220" y="268" width="560" height="24" rx="4" fill="#f1f5f9" stroke="#e2e8f0"/>
-  <!-- Result Box -->
-  <rect x="14" y="316" width="792" height="110" rx="6" fill="#0f172a" stroke="#334155"/>
-  <text x="26" y="338" fill="#93c5fd" font-size="11" font-weight="700">下部・結果／応答テキスト欄（単発実行結果・エラー詳細・監査ハッシュを表示）</text>
-  <text x="26" y="364" fill="#4ade80" font-size="12" font-family="Consolas, monospace">OK:1  (Profile=Factory_MES_Prod, 12ms, AuditHash=a4f9...8c2e)</text>
-  <text x="26" y="390" fill="#cbd5e1" font-size="11">※ 「新規」/「追加」ボタンでこの応答テキストを Shift_JIS ファイルへ保存・追記できます。</text>
-  <text x="26" y="410" fill="#cbd5e1" font-size="11">※ Excel アドインの「シーケンス配置」から開いた場合、「終了」を押すと選択セルへ 2 行 1 ステップが自動配置されます。</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="760" height="480" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" font-family="'Yu Gothic UI', 'Meiryo', sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- ウィンドウ外枠 -->
+  <rect x="6" y="6" width="748" height="468" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- タイトルバー -->
+  <path d="M6,14 a8,8 0 0,1 8,-8 h732 a8,8 0 0,1 8,8 v26 h-748 z" fill="#1e293b"/>
+  <rect x="18" y="15" width="16" height="16" rx="3" fill="#2563eb"/>
+  <text x="26" y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">DB</text>
+  <text x="42" y="28" font-size="12" font-weight="bold" fill="#f8fafc">Monaca DB コマンド編集</text>
+  <!-- 最小化・最大化・閉じるボタン -->
+  <g fill="#94a3b8" font-size="12" text-anchor="middle">
+    <text x="676" y="27">—</text>
+    <text x="704" y="27">□</text>
+    <text x="734" y="27" fill="#f87171" font-weight="bold">×</text>
+  </g>
+
+  <!-- 1行目: コマンド選択コンボ -->
+  <text x="22" y="68" font-size="12" font-weight="bold" fill="#0f172a">DB コマンド (全 14 種):</text>
+  <rect x="248" y="50" width="490" height="26" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="258" y="67" font-size="12" fill="#0f172a">Db_InsertRow</text>
+  <path d="M720,60 l5,6 l5,-6 z" fill="#475569"/>
+  <!-- 番号バッジ ① -->
+  <circle cx="725" cy="48" r="9" fill="#2563eb"/>
+  <text x="725" y="52" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">1</text>
+
+  <!-- 2行目: コマンド概要 -->
+  <text x="22" y="96" font-size="12" fill="#1e40af">SQL 不要のノーコード 1 行登録（自動パラメータ化）</text>
+
+  <!-- 3〜7行目: Param 1 〜 Param 5 動的ガイド入力欄 -->
+  <g font-size="11.5">
+    <!-- Param 1 -->
+    <text x="22" y="128" fill="#0f172a">Param 1 (テーブル名 (例: qc_inspections)):</text>
+    <rect x="248" y="110" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="256" y="126" fill="#0f172a">qc_inspections</text>
+
+    <!-- Param 2 -->
+    <text x="22" y="160" fill="#0f172a">Param 2 (カラム名範囲 (例: B5:H5)):</text>
+    <rect x="248" y="142" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="256" y="158" fill="#0f172a">B5:H5</text>
+
+    <!-- Param 3 -->
+    <text x="22" y="192" fill="#0f172a">Param 3 (値範囲 (例: B6:H6)):</text>
+    <rect x="248" y="174" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="256" y="190" fill="#0f172a">B6:H6</text>
+
+    <!-- Param 4 -->
+    <text x="22" y="224" fill="#0f172a">Param 4 (オフライン退避 (ON/OFF)):</text>
+    <rect x="248" y="206" width="490" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="256" y="222" fill="#0f172a">ON</text>
+
+    <!-- Param 5 (無効) -->
+    <text x="22" y="256" fill="#94a3b8">Param 5:</text>
+    <rect x="248" y="238" width="490" height="24" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="256" y="254" fill="#94a3b8" font-style="italic">(このコマンドでは未使用)</text>
+  </g>
+  <!-- 番号バッジ ② -->
+  <circle cx="725" cy="110" r="9" fill="#2563eb"/>
+  <text x="725" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">2</text>
+
+  <!-- 8行目: Excel シーケンス行プレビュー -->
+  <rect x="20" y="278" width="718" height="134" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="30" y="270" width="236" height="16" fill="#ffffff"/>
+  <text x="34" y="282" font-size="11.5" font-weight="bold" fill="#334155">Excel シーケンス行プレビュー（タブ区切り）</text>
+  <rect x="32" y="294" width="694" height="106" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="42" y="318" font-family="Consolas, monospace" font-size="12" fill="#0f172a">0&#160;&#160;&#160;Db_InsertRow&#160;&#160;&#160;&#160;&#160;&#160;qc_inspections&#160;&#160;&#160;B5:H5&#160;&#160;&#160;B6:H6&#160;&#160;&#160;ON</text>
+  <!-- 番号バッジ ③ -->
+  <circle cx="725" cy="278" r="9" fill="#2563eb"/>
+  <text x="725" y="282" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">3</text>
+
+  <!-- フッター -->
+  <path d="M6,426 h748 v40 a8,8 0 0,1 -8,8 h-732 a8,8 0 0,1 -8,-8 z" fill="#f8fafc"/>
+  <line x1="6" y1="426" x2="754" y2="426" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- クリップボードへコピー ボタン -->
+  <rect x="476" y="435" width="160" height="30" rx="4" fill="#2563eb"/>
+  <text x="556" y="454" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">クリップボードへコピー</text>
+  <!-- 番号バッジ ④ -->
+  <circle cx="476" cy="435" r="9" fill="#0f172a"/>
+  <text x="476" y="439" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">4</text>
+
+  <!-- 閉じる ボタン -->
+  <rect x="646" y="435" width="96" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="694" y="454" text-anchor="middle" font-size="12" fill="#0f172a">閉じる</text>
+  <!-- 番号バッジ ⑤ -->
+  <circle cx="742" cy="435" r="9" fill="#0f172a"/>
+  <text x="742" y="439" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">5</text>
 </svg>

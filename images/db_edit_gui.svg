@@ -36,37 +36,34 @@
     <text x="14" y="20" class="ui" font-size="13" font-weight="700" fill="#FFFFFF">DB コマンドパラメータ編集</text>
     <text x="410" y="20" class="ui" font-size="10.5" fill="#CCFBF1">※左端「終了」で閉じる設計</text>
 
-    <!-- 上段バー (ツールバー7要素 + 右側コマンド選択コンボ txtNowCommand) -->
+    <!-- 上段バー (ツールバー5要素: 閉じる | 再読込 コピー | 実行 全表示切替 + 右側コマンド選択コンボ) -->
     <rect x="1" y="30" width="550" height="40" fill="url(#toolGrad)" stroke="#CBD5E1" stroke-width="1" />
 
-    <!-- ① 左側ツールバー (7要素: 終了 | 新規 追加 | 実行 ▼ 停止 表示切替[鍵]) -->
+    <!-- ① 左側ツールバー (5要素: 閉じる | 再読込 コピー | 実行 全表示切替) -->
     <g transform="translate(10, 36)">
+      <!-- 1. 閉じる (Exit) -->
       <rect x="0" y="0" width="28" height="28" class="tb-btn" />
-      <rect x="6" y="6" width="11" height="16" fill="none" stroke="#475569" stroke-width="1.5" />
-      <path d="M 13 14 L 22 14 M 19 11 L 22 14 L 19 17" stroke="#DC2626" stroke-width="1.5" fill="none" />
-      <line x1="33" y1="3" x2="33" y2="25" stroke="#CBD5E1" stroke-width="1.2" />
+      <rect x="5" y="5" width="12" height="18" rx="1.5" fill="#16A34A" stroke="#15803D" stroke-width="1.2" />
+      <path d="M 12 14 L 22 14 M 19 11 L 22 14 L 19 17" stroke="#FFFFFF" stroke-width="1.6" fill="none" />
+      <line x1="34" y1="3" x2="34" y2="25" stroke="#CBD5E1" stroke-width="1.2" />
 
-      <rect x="38" y="0" width="28" height="28" class="tb-btn" />
-      <rect x="45" y="5" width="14" height="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
-      <path d="M 52 9 L 52 17 M 48 13 L 56 13" stroke="#16A34A" stroke-width="1.6" />
+      <!-- 2. 再読込 (Sync) / コピー (Copy) -->
+      <rect x="40" y="0" width="28" height="28" class="tb-btn" />
+      <path d="M 54 7 A 7 7 0 1 1 48 11 M 48 7 L 48 11 L 52 11" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 
-      <rect x="70" y="0" width="28" height="28" class="tb-btn" />
-      <rect x="77" y="5" width="14" height="18" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />
-      <line x1="80" y1="18" x2="88" y2="18" stroke="#D97706" stroke-width="1.8" />
-      <line x1="103" y1="3" x2="103" y2="25" stroke="#CBD5E1" stroke-width="1.2" />
+      <rect x="72" y="0" width="28" height="28" class="tb-btn" />
+      <rect x="79" y="6" width="11" height="13" rx="1" fill="#FFFFFF" stroke="#475569" stroke-width="1.3" />
+      <rect x="83" y="9" width="11" height="13" rx="1" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.3" />
+      <line x1="106" y1="3" x2="106" y2="25" stroke="#CBD5E1" stroke-width="1.2" />
 
-      <rect x="108" y="0" width="28" height="28" class="tb-btn" />
-      <polygon points="117,7 129,14 117,21" fill="#16A34A" />
+      <!-- 3. 実行 (Start) / 全表示切替 (Search) -->
+      <rect x="112" y="0" width="28" height="28" class="tb-btn" />
+      <circle cx="125" cy="14" r="7" fill="#CBD5E1" stroke="#475569" stroke-width="1.3" />
+      <polygon points="124,9 134,14 124,19" fill="#16A34A" stroke="#15803D" stroke-width="0.8" />
 
-      <rect x="138" y="0" width="18" height="28" class="tb-btn" />
-      <polygon points="143,12 151,12 147,17" fill="#334155" />
-
-      <rect x="160" y="0" width="28" height="28" class="tb-btn" />
-      <rect x="169" y="9" width="10" height="10" fill="#DC2626" />
-
-      <rect x="192" y="0" width="28" height="28" class="tb-btn" />
-      <rect x="200" y="13" width="12" height="10" rx="1.5" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
-      <path d="M 203 13 L 203 9 A 3 3 0 0 1 209 9 L 209 13" fill="none" stroke="#B45309" stroke-width="1.4" />
+      <rect x="144" y="0" width="28" height="28" class="tb-btn" />
+      <circle cx="156" cy="12" r="5.5" fill="none" stroke="#0284C7" stroke-width="1.8" />
+      <line x1="160" y1="16" x2="165" y2="21" stroke="#0284C7" stroke-width="2" stroke-linecap="round" />
     </g>
 
     <!-- ② 右上コマンド選択コンボボックス (txtNowCommand) -->

@@ -44,15 +44,34 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Scalar", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 065, Db_Scalar, "SELECT COUNT(*) FROM inspection_results WHERE lot_no=@p1", "$LOT$"
-,SEQUENCE, 999, Exit
+; [12/14] Db_Scalar : 集計関数・対象列・条件パラメータから集計 SELECT を組み立て実行
+COMMAND, "Cmd_Db_Scalar", "RESULT"
+,PARAM, FUNC, List, "集計関数", "COUNT", "AVG", "MAX", "MIN", "SUM"
+,PARAM, TARGET_COL, Text, "集計対象カラム (* または列名)", "*"
+,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
+,PARAM, KEY_COL, Text, "絞り込みカラム名", "part_no"
+,PARAM, KEY_VAL, Text, "絞り込み条件値", "PN-1001"
+,PARAM, RESULT, Work, "実行結果(スカラー値)", ""
+,SEQUENCE, 010, Db_Scalar, "SELECT $FUNC$($TARGET_COL$) FROM $TABLE$ WHERE $KEY_COL$=@p1", "$KEY_VAL$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`FUNC`** （`List`／集計関数／既定値: `COUNT`／選択肢: `COUNT` / `AVG` / `MAX` / `MIN` / `SUM`）: 単一スカラー集計に使用する SQL 集計関数をリストから選択します。
+  * **`COUNT`** （既定）: 条件に一致するレコード件数を数えます（`TARGET_COL` に `*` を指定可能）。
+  * **`AVG`**: 指定した数値カラムの平均値を算出します（`NULL` は除外して計算）。
+  * **`MAX`**: 指定したカラムの最大値（数値・日時・文字列の最大）を取得します。
+  * **`MIN`**: 指定したカラムの最小値（数値・日時・文字列の最小）を取得します。
+  * **`SUM`**: 指定した数値カラムの合計値を算出します。
+* **`TARGET_COL`** （`Text`／集計対象カラム (* または列名)／既定値: `*`）: 集計対象とするカラム名（`COUNT` 時は `*` 可）を指定します。
+* **`TABLE`** （`Text`／対象テーブル名／既定値: `qc_results`）: 操作対象とするテーブル名を指定します。
+* **`KEY_COL`** （`Text`／絞り込みカラム名／既定値: `part_no`）: 検索・絞り込み・更新・紐づけの条件に使用するキーカラム名を指定します。
+* **`KEY_VAL`** （`Text`／絞り込み条件値／既定値: `PN-1001`）: 条件キーカラムと照合する検索・対象値を指定します（パラメータ化 `@p1` / `@p2` として安全にバインド）。
+* **`RESULT`** （`Work`／実行結果(スカラー値)）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

@@ -45,15 +45,28 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Begin", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
-,SEQUENCE, 999, Exit
+; [3/14] Db_Begin : トランザクション開始
+COMMAND, "Cmd_Db_Begin", "RESULT"
+,PARAM, SESSION, Text, "セッション別名", "default"
+,PARAM, ISOLATION, List, "分離レベル", "ReadCommitted", "ReadUncommitted", "RepeatableRead", "Serializable", "Snapshot"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_Begin, "$SESSION$", "$ISOLATION$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`SESSION`** （`Text`／セッション別名／既定値: `default`）: 操作対象とする DB 接続のセッション別名を指定します（複数 DB 同時接続時に識別）。
+* **`ISOLATION`** （`List`／分離レベル／既定値: `ReadCommitted`／選択肢: `ReadCommitted` / `ReadUncommitted` / `RepeatableRead` / `Serializable` / `Snapshot`）: トランザクションの分離レベルをリストから選択します。
+  * **`ReadCommitted`** （既定・推奨）: 他トランザクションが確定（`COMMIT`）済みのデータのみを読み取ります。未確定データの誤読（ダーティリード）を防ぎ、性能と整合性のバランスが最も良い標準設定です。
+  * **`ReadUncommitted`**: 他トランザクションの未確定データも読み取ります。ロック待ちが少なく高速ですが、後からロールバックされる不確定値を読む可能性があるため、厳密な検査記録には非推奨です。
+  * **`RepeatableRead`**: 同一トランザクション内で同じ行を何度読み取っても常に同じ値になることを保証します。処理途中で他から値が書き換わるのを防ぎたい照合・集計に適しています。
+  * **`Serializable`**: 複数トランザクションを 1 つずつ順番に実行したのと同じ結果になる最も厳格な分離レベルです。整合性は最高ですが、ロック競合や待機が発生しやすくなります。
+  * **`Snapshot`**: トランザクション開始時点の静止スナップショットを参照します。読み取りと書き込みが互いにブロックし合いにくく、同時アクセスが多い環境で有効です（※接続先 DB 側の対応が必要です）。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

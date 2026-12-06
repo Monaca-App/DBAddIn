@@ -48,15 +48,33 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_SelectToRange", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 050, Db_SelectToRange, "SELECT * FROM inspection_results WHERE lot_no=@p1", "A12", "1000", "ON", "$LOT$"
-,SEQUENCE, 999, Exit
+; [9/14] Db_SelectToRange : テーブル・列・条件パラメータから SELECT を組み立て Excel へ一括展開
+COMMAND, "Cmd_Db_SelectToRange", "RESULT"
+,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
+,PARAM, COLS, Text, "取得カラム一覧 (* または列名)", "serial_no, part_no, volt_measured, judgement"
+,PARAM, KEY_COL, Text, "絞り込みカラム名", "part_no"
+,PARAM, KEY_VAL, Text, "絞り込み条件値", "PN-1001"
+,PARAM, ORDER_COL, Text, "並び替え (例: id DESC)", "id DESC"
+,PARAM, OUT_CELL, Text, "出力先開始セル", "A40"
+,PARAM, MAX_ROWS, Text, "最大取得行数", "100"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_SelectToRange, "SELECT $COLS$ FROM $TABLE$ WHERE $KEY_COL$=@p1 ORDER BY $ORDER_COL$", "$OUT_CELL$", "$MAX_ROWS$", "ON", "$KEY_VAL$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`TABLE`** （`Text`／対象テーブル名／既定値: `qc_results`）: 操作対象とするテーブル名を指定します。
+* **`COLS`** （`Text`／取得カラム一覧 (* または列名)／既定値: `serial_no, part_no, volt_measured, judgement`）: 取得するカラム名をカンマ区切り（または `*`）で指定します。
+* **`KEY_COL`** （`Text`／絞り込みカラム名／既定値: `part_no`）: 検索・絞り込み・更新・紐づけの条件に使用するキーカラム名を指定します。
+* **`KEY_VAL`** （`Text`／絞り込み条件値／既定値: `PN-1001`）: 条件キーカラムと照合する検索・対象値を指定します（パラメータ化 `@p1` / `@p2` として安全にバインド）。
+* **`ORDER_COL`** （`Text`／並び替え (例: id DESC)／既定値: `id DESC`）: 抽出結果の並び替え条件（例: `id DESC`）を指定します。
+* **`OUT_CELL`** （`Text`／出力先開始セル／既定値: `A40`）: 取得結果を展開する Excel シートの開始セル番地を指定します。
+* **`MAX_ROWS`** （`Text`／最大取得行数／既定値: `100`）: シートへ一括展開する最大行数を指定します。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

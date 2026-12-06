@@ -45,15 +45,23 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Open", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 010, Db_Open, "Factory_MES_Prod", "default"
-,SEQUENCE, 999, Exit
+; [1/14] Db_Open : DPAPI 保護プロファイルを用いて DB 接続を確立
+COMMAND, "Cmd_Db_Open", "RESULT"
+,PARAM, PROFILE, Text, "接続プロファイル名", "Local_Factory_QC"
+,PARAM, SESSION, Text, "セッション別名", "default"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_Open, "$PROFILE$", "$SESSION$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`PROFILE`** （`Text`／接続プロファイル名／既定値: `Local_Factory_QC`）: プロパティ設定画面で DPAPI 暗号化登録済みの接続プロファイル名を指定します。
+* **`SESSION`** （`Text`／セッション別名／既定値: `default`）: 操作対象とする DB 接続のセッション別名を指定します（複数 DB 同時接続時に識別）。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

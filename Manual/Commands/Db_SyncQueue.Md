@@ -45,15 +45,23 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_SyncQueue", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 075, Db_SyncQueue, "Factory_MES_Prod", "100"
-,SEQUENCE, 999, Exit
+; [14/14] Db_SyncQueue : ローカル SQLite 退避キューの本番 DB 冪等再送
+COMMAND, "Cmd_Db_SyncQueue", "RESULT"
+,PARAM, PROFILE, Text, "再送先プロファイル名", "Local_Factory_QC"
+,PARAM, BATCH_SIZE, Text, "1回の再送件数上限", "100"
+,PARAM, RESULT, Work, "同期結果", ""
+,SEQUENCE, 010, Db_SyncQueue, "$PROFILE$", "$BATCH_SIZE$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`PROFILE`** （`Text`／再送先プロファイル名／既定値: `Local_Factory_QC`）: プロパティ設定画面で DPAPI 暗号化登録済みの接続プロファイル名を指定します。
+* **`BATCH_SIZE`** （`Text`／1回の再送件数上限／既定値: `100`）: 1 回の同期実行で本番 DB へ再送する最大レコード件数を指定します。
+* **`RESULT`** （`Work`／同期結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

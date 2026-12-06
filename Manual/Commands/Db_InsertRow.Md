@@ -47,15 +47,29 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_InsertRow", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 040, Db_InsertRow, "inspection_results", "B5:H5", "B6:H6", "ON"
-,SEQUENCE, 999, Exit
+; [7/14] Db_InsertRow : ヘッダ行と値行からノーコード 1 行登録 (退避キュー対応)
+COMMAND, "Cmd_Db_InsertRow", "RESULT"
+,PARAM, TABLE, Text, "登録先テーブル名", "qc_results"
+,PARAM, HDR_RANGE, Text, "カラム名セル範囲", "CmdParams!A16:E16"
+,PARAM, VAL_RANGE, Text, "値セル範囲", "CmdParams!A17:E17"
+,PARAM, OFFLINE_Q, List, "オフライン退避", "ON", "OFF"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_InsertRow, "$TABLE$", "$HDR_RANGE$", "$VAL_RANGE$", "$OFFLINE_Q$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`TABLE`** （`Text`／登録先テーブル名／既定値: `qc_results`）: 操作対象とするテーブル名を指定します。
+* **`HDR_RANGE`** （`Text`／カラム名セル範囲／既定値: `CmdParams!A16:E16`）: テーブルのカラム名が並んだ Excel ヘッダ行のセル範囲を指定します。
+* **`VAL_RANGE`** （`Text`／値セル範囲／既定値: `CmdParams!A17:E17`）: 登録・更新する値が並んだ Excel データ行のセル範囲を指定します。
+* **`OFFLINE_Q`** （`List`／オフライン退避／既定値: `ON`／選択肢: `ON` / `OFF`）: ネットワーク断絶時にローカル SQLite へ自動退避するかどうかをリストから選択します。
+  * **`ON`** （既定・推奨）: 登録時にネットワーク断やタイムアウトが発生した場合、SQL・パラメータ・一意の `record_uuid` をローカル SQLite（WAL モード）の退避キューへ自動保存し、結果セルへ `QUEUED:<id>` を返して検査ラインの停止を回避します。
+  * **`OFF`**: オフライン退避を行わず、接続障害やタイムアウトが発生した時点でそのままエラーを返却して停止します（即座に異常を検知してラインを止めたい厳格運用向け）。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

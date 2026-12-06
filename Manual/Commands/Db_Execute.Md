@@ -44,15 +44,29 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Execute", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 060, Db_Execute, "UPDATE lot_status SET state=@p1 WHERE lot_no=@p2", "DONE", "$LOT$"
-,SEQUENCE, 999, Exit
+; [11/14] Db_Execute : テーブル・更新列・条件パラメータから UPDATE を組み立て実行
+COMMAND, "Cmd_Db_Execute", "RESULT"
+,PARAM, TABLE, Text, "更新テーブル名", "qc_results"
+,PARAM, SET_COL, Text, "更新するカラム名", "judgement"
+,PARAM, SET_VAL, Text, "新しい設定値", "OK"
+,PARAM, KEY_COL, Text, "条件キーカラム名", "serial_no"
+,PARAM, KEY_VAL, Text, "条件キー値", "SN-CMD-0001"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_Execute, "UPDATE $TABLE$ SET $SET_COL$=@p1 WHERE $KEY_COL$=@p2", "$SET_VAL$", "$KEY_VAL$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`TABLE`** （`Text`／更新テーブル名／既定値: `qc_results`）: 操作対象とするテーブル名を指定します。
+* **`SET_COL`** （`Text`／更新するカラム名／既定値: `judgement`）: 値を更新する対象のカラム名を指定します。
+* **`SET_VAL`** （`Text`／新しい設定値／既定値: `OK`）: 更新対象カラムへ設定する新しい値を指定します（`@p1` として安全にバインド）。
+* **`KEY_COL`** （`Text`／条件キーカラム名／既定値: `serial_no`）: 検索・絞り込み・更新・紐づけの条件に使用するキーカラム名を指定します。
+* **`KEY_VAL`** （`Text`／条件キー値／既定値: `SN-CMD-0001`）: 条件キーカラムと照合する検索・対象値を指定します（パラメータ化 `@p1` / `@p2` として安全にバインド）。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

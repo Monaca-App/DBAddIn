@@ -1,0 +1,63 @@
+; ======================================================================
+; [4. 基本コマンドの呼び出しによる トランザクション]
+; 事前登録: DB_All14Commands_Sample.csv (基本コマンド Cmd_Db_*) を併用
+; 生の Db_* 呼び出しゼロ: すべて Param_Set / Call / Param_Get で基本コマンドを呼び出し
+; 文字コード: Shift-JIS (CP932) / 改行コード: CRLF
+; ======================================================================
+
+COMMAND, "DB_Tx_CommitBatch", "RESULT"
+; [正常コミット] 登録 (Cmd_Db_InsertRow) と判定更新 (Cmd_Db_Execute) を 1 トランザクションで一括確定
+,PARAM, SN, Text, "シリアル番号", "SN-TX-0001"
+,PARAM, HDR_RANGE, Text, "ヘッダセル範囲", "CmdParams!A16:E16"
+,PARAM, VAL_RANGE, Text, "値セル範囲", "CmdParams!A17:E17"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Begin", "default", "SESSION", "ReadCommitted", "ISOLATION"
+,SEQUENCE, 020, Call, "Cmd_Db_Begin"
+,SEQUENCE, 030, Param_Set, "Cmd_Db_InsertRow", "qc_results", "TABLE", "$HDR_RANGE$", "HDR_RANGE", "$VAL_RANGE$", "VAL_RANGE", "OFF", "OFFLINE_Q"
+,SEQUENCE, 040, Call, "Cmd_Db_InsertRow"
+,SEQUENCE, 050, Param_Set, "Cmd_Db_Execute", "qc_results", "TABLE", "judgement", "SET_COL", "OK", "SET_VAL", "serial_no", "KEY_COL", "$SN$", "KEY_VAL"
+,SEQUENCE, 060, Call, "Cmd_Db_Execute"
+,SEQUENCE, 070, Param_Set, "Cmd_Db_Commit", "default", "SESSION"
+,SEQUENCE, 080, Call, "Cmd_Db_Commit"
+,SEQUENCE, 090, Param_Get, "Cmd_Db_Commit", "RESULT", "RESULT"
+,SEQUENCE, 100, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Tx_RollbackDemo", "RESULT"
+; [異常時ロールバック体験] 仮登録後に Cmd_Db_Rollback で取消し、Cmd_Db_Scalar の件数 0 を Param_Get で回収
+,PARAM, SN, Text, "仮登録するシリアル番号", "SN-ROLLBACK-9999"
+,PARAM, HDR_RANGE, Text, "ヘッダセル範囲", "CmdParams!A16:E16"
+,PARAM, VAL_RANGE, Text, "値セル範囲", "CmdParams!A17:E17"
+,PARAM, RESULT, Work, "実行結果(件数0)", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Begin", "default", "SESSION", "ReadCommitted", "ISOLATION"
+,SEQUENCE, 020, Call, "Cmd_Db_Begin"
+,SEQUENCE, 030, Param_Set, "Cmd_Db_InsertRow", "qc_results", "TABLE", "$HDR_RANGE$", "HDR_RANGE", "$VAL_RANGE$", "VAL_RANGE", "OFF", "OFFLINE_Q"
+,SEQUENCE, 040, Call, "Cmd_Db_InsertRow"
+,SEQUENCE, 050, Param_Set, "Cmd_Db_Rollback", "default", "SESSION"
+,SEQUENCE, 060, Call, "Cmd_Db_Rollback"
+,SEQUENCE, 070, Param_Set, "Cmd_Db_Scalar", "COUNT", "FUNC", "*", "TARGET_COL", "qc_results", "TABLE", "serial_no", "KEY_COL", "$SN$", "KEY_VAL"
+,SEQUENCE, 080, Call, "Cmd_Db_Scalar"
+,SEQUENCE, 090, Param_Get, "Cmd_Db_Scalar", "RESULT", "RESULT"
+,SEQUENCE, 100, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Safety_ReadOnlyCheck", "RESULT"
+; [Read-Only ガード検証] 閲覧専用プロファイルへの更新ブロック結果を Param_Get で回収
+,PARAM, RO_PROFILE, Text, "閲覧専用プロファイル (Read-Only ON)", "MES_SqlServer_ReadOnly"
+,PARAM, RESULT, Work, "実行結果(ブロック確認)", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Open", "$RO_PROFILE$", "PROFILE", "ro_check", "SESSION"
+,SEQUENCE, 020, Call, "Cmd_Db_Open"
+,SEQUENCE, 030, Param_Set, "Cmd_Db_Execute", "qc_results", "TABLE", "judgement", "SET_COL", "NG", "SET_VAL", "serial_no", "KEY_COL", "DUMMY_NEVER_UPDATED", "KEY_VAL"
+,SEQUENCE, 040, Call, "Cmd_Db_Execute"
+,SEQUENCE, 050, Param_Get, "Cmd_Db_Execute", "RESULT", "RESULT"
+,SEQUENCE, 060, Param_Set, "Cmd_Db_Close", "ro_check", "SESSION"
+,SEQUENCE, 070, Call, "Cmd_Db_Close"
+,SEQUENCE, 080, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Safety_SyncQueue", "RESULT"
+; [Store & Forward 退避キュー同期] Param_Set / Call / Param_Get で Cmd_Db_SyncQueue を呼び出し
+,PARAM, PROFILE, Text, "再送先プロファイル", "Local_Factory_QC"
+,PARAM, BATCH_SIZE, Text, "1回の再送件数上限", "100"
+,PARAM, RESULT, Work, "同期結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_SyncQueue", "$PROFILE$", "PROFILE", "$BATCH_SIZE$", "BATCH_SIZE"
+,SEQUENCE, 020, Call, "Cmd_Db_SyncQueue"
+,SEQUENCE, 030, Param_Get, "Cmd_Db_SyncQueue", "RESULT", "RESULT"
+,SEQUENCE, 040, Exit, "$RESULT$", 0

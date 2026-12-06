@@ -44,15 +44,27 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Query", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 055, Db_Query, "SELECT status,val FROM results WHERE serial_no=@p1", "$SN$"
-,SEQUENCE, 999, Exit
+; [10/14] Db_Query : テーブル・列・条件パラメータから SELECT を組み立て 1 行照会
+COMMAND, "Cmd_Db_Query", "RESULT"
+,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
+,PARAM, COLS, Text, "取得カラム一覧", "serial_no, judgement, volt_measured"
+,PARAM, KEY_COL, Text, "検索キーカラム名", "serial_no"
+,PARAM, KEY_VAL, Text, "検索キー値", "SN-CMD-0001"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_Query, "SELECT $COLS$ FROM $TABLE$ WHERE $KEY_COL$=@p1", "$KEY_VAL$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`TABLE`** （`Text`／対象テーブル名／既定値: `qc_results`）: 操作対象とするテーブル名を指定します。
+* **`COLS`** （`Text`／取得カラム一覧／既定値: `serial_no, judgement, volt_measured`）: 取得するカラム名をカンマ区切り（または `*`）で指定します。
+* **`KEY_COL`** （`Text`／検索キーカラム名／既定値: `serial_no`）: 検索・絞り込み・更新・紐づけの条件に使用するキーカラム名を指定します。
+* **`KEY_VAL`** （`Text`／検索キー値／既定値: `SN-CMD-0001`）: 条件キーカラムと照合する検索・対象値を指定します（パラメータ化 `@p1` / `@p2` として安全にバインド）。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

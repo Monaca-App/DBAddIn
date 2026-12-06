@@ -48,15 +48,29 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Lookup", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 030, Db_Lookup, "spec_master", "part_no=@p1", "$PART_NO$", "upper_limit,lower_limit", "C5"
-,SEQUENCE, 999, Exit
+; [6/14] Db_Lookup : 規格マスタ等から条件一致の 1 行を取得し指定セルへ横展開
+COMMAND, "Cmd_Db_Lookup", "RESULT"
+,PARAM, TABLE, Text, "参照テーブル名", "spec_master"
+,PARAM, KEY_COL, Text, "検索キーカラム名", "part_no"
+,PARAM, KEY_VAL, Text, "検索キー値", "PN-1001"
+,PARAM, COLS, Text, "取得カラム一覧 (カンマ区切り)", "lower_limit,upper_limit"
+,PARAM, OUT_CELL, Text, "出力先開始セル", "B38"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_Lookup, "$TABLE$", "$KEY_COL$=@p1", "$KEY_VAL$", "$COLS$", "$OUT_CELL$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`TABLE`** （`Text`／参照テーブル名／既定値: `spec_master`）: 操作対象とするテーブル名を指定します。
+* **`KEY_COL`** （`Text`／検索キーカラム名／既定値: `part_no`）: 検索・絞り込み・更新・紐づけの条件に使用するキーカラム名を指定します。
+* **`KEY_VAL`** （`Text`／検索キー値／既定値: `PN-1001`）: 条件キーカラムと照合する検索・対象値を指定します（パラメータ化 `@p1` / `@p2` として安全にバインド）。
+* **`COLS`** （`Text`／取得カラム一覧 (カンマ区切り)／既定値: `lower_limit,upper_limit`）: 取得するカラム名をカンマ区切り（または `*`）で指定します。
+* **`OUT_CELL`** （`Text`／出力先開始セル／既定値: `B38`）: 取得結果を展開する Excel シートの開始セル番地を指定します。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

@@ -47,15 +47,27 @@
 
 ### スクリプト記述例
 
+※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+
 ```csv
-COMMAND, "Sample_Db_Upsert", "RESULT"
-; DPAPI 保護プロファイルを用いた実行例
-,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "品番", "MNC-2026A"
-,PARAM, LOT, Text, "ロット番号", "LOT-2026-001"
-,SEQUENCE, 045, Db_Upsert, "inspection_results", "serial_no", "B5:H5", "B6:H6"
-,SEQUENCE, 999, Exit
+; [8/14] Db_Upsert : キー一致で更新・未存在で新規登録
+COMMAND, "Cmd_Db_Upsert", "RESULT"
+,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
+,PARAM, KEY_COL, Text, "一意キーカラム名", "serial_no"
+,PARAM, HDR_RANGE, Text, "カラム名セル範囲", "CmdParams!A16:E16"
+,PARAM, VAL_RANGE, Text, "値セル範囲", "CmdParams!A17:E17"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_Upsert, "$TABLE$", "$KEY_COL$", "$HDR_RANGE$", "$VAL_RANGE$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
 ```
+
+#### サンプル内パラメータ説明
+
+* **`TABLE`** （`Text`／対象テーブル名／既定値: `qc_results`）: 操作対象とするテーブル名を指定します。
+* **`KEY_COL`** （`Text`／一意キーカラム名／既定値: `serial_no`）: 検索・絞り込み・更新・紐づけの条件に使用するキーカラム名を指定します。
+* **`HDR_RANGE`** （`Text`／カラム名セル範囲／既定値: `CmdParams!A16:E16`）: テーブルのカラム名が並んだ Excel ヘッダ行のセル範囲を指定します。
+* **`VAL_RANGE`** （`Text`／値セル範囲／既定値: `CmdParams!A17:E17`）: 登録・更新する値が並んだ Excel データ行のセル範囲を指定します。
+* **`RESULT`** （`Work`／実行結果）: コマンドの実行結果（`OK`・件数・取得値・`QUEUED:<id>` 等）を格納するワーク変数です。
 
 ### 実行時の挙動・変数変化
 

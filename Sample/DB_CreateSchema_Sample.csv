@@ -1,0 +1,71 @@
+; ======================================================================
+; [2. 基本コマンドの呼び出しによる スキーマ定義]
+; 事前登録: DB_All14Commands_Sample.csv (基本コマンド Cmd_Db_*) を併用
+; 生の Db_* 呼び出しゼロ: すべて Param_Set / Call / Param_Get で基本コマンドを呼び出し
+; 文字コード: Shift-JIS (CP932) / 改行コード: CRLF
+; ======================================================================
+
+COMMAND, "DB_Schema_CreateTable", "RESULT"
+,PARAM, TABLE, Text, "テーブル名", "qc_results"
+,PARAM, PK_COL, Text, "主キー定義", "id INTEGER PRIMARY KEY AUTOINCREMENT"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_CreateTable", "$TABLE$", "TABLE", "$PK_COL$", "PK_COL"
+,SEQUENCE, 020, Call, "Cmd_Db_Execute_CreateTable"
+,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_CreateTable", "RESULT", "RESULT"
+,SEQUENCE, 040, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Schema_AddColumn", "RESULT"
+,PARAM, TABLE, Text, "テーブル名", "qc_results"
+,PARAM, COL_NAME, Text, "追加するカラム名", "serial_no"
+,PARAM, DATA_TYPE, List, "共通論理データ型", "Text", "Int", "Decimal", "DateTime", "Blob", "Bool"
+,PARAM, CONSTRAINT, Text, "制約・既定値 (任意)", "NOT NULL DEFAULT ''"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_AddColumn", "$TABLE$", "TABLE", "$COL_NAME$", "COL_NAME", "$DATA_TYPE$", "DATA_TYPE", "$CONSTRAINT$", "CONSTRAINT"
+,SEQUENCE, 020, Call, "Cmd_Db_Execute_AddColumn"
+,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_AddColumn", "RESULT", "RESULT"
+,SEQUENCE, 040, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Schema_DropColumn", "RESULT"
+,PARAM, TABLE, Text, "テーブル名", "qc_results"
+,PARAM, COL_NAME, Text, "削除するカラム名", "inspected_at"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_DropColumn", "$TABLE$", "TABLE", "$COL_NAME$", "COL_NAME"
+,SEQUENCE, 020, Call, "Cmd_Db_Execute_DropColumn"
+,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_DropColumn", "RESULT", "RESULT"
+,SEQUENCE, 040, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Schema_CreateIndex", "RESULT"
+,PARAM, IDX_NAME, Text, "インデックス名", "idx_qc_serial"
+,PARAM, TABLE, Text, "テーブル名", "qc_results"
+,PARAM, COL_EXPR, Text, "対象カラム式", "serial_no"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_CreateIndex", "$IDX_NAME$", "IDX_NAME", "$TABLE$", "TABLE", "$COL_EXPR$", "COL_EXPR"
+,SEQUENCE, 020, Call, "Cmd_Db_Execute_CreateIndex"
+,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_CreateIndex", "RESULT", "RESULT"
+,SEQUENCE, 040, Exit, "$RESULT$", 0
+
+COMMAND, "DB_Schema_Build_QcResults", "RESULT"
+; [一括構築] Param_Set / Call / Param_Get で基本コマンドと 1 カラム追加部品を連続実行
+,PARAM, PROFILE, Text, "接続プロファイル", "Local_Factory_QC"
+,PARAM, TABLE, Text, "作成テーブル名", "qc_results"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Param_Set, "Cmd_Db_Open", "$PROFILE$", "PROFILE", "default", "SESSION"
+,SEQUENCE, 020, Call, "Cmd_Db_Open"
+,SEQUENCE, 030, Param_Set, "Cmd_Db_Begin", "default", "SESSION", "ReadCommitted", "ISOLATION"
+,SEQUENCE, 040, Call, "Cmd_Db_Begin"
+,SEQUENCE, 050, Param_Set, "DB_Schema_CreateTable", "$TABLE$", "TABLE"
+,SEQUENCE, 060, Call, "DB_Schema_CreateTable"
+,SEQUENCE, 070, Param_Set, "DB_Schema_AddColumn", "$TABLE$", "TABLE", "serial_no", "COL_NAME", "Text", "DATA_TYPE", "NOT NULL DEFAULT ''", "CONSTRAINT"
+,SEQUENCE, 080, Call, "DB_Schema_AddColumn"
+,SEQUENCE, 090, Param_Set, "DB_Schema_AddColumn", "$TABLE$", "TABLE", "part_no", "COL_NAME", "Text", "DATA_TYPE", "NOT NULL DEFAULT ''", "CONSTRAINT"
+,SEQUENCE, 100, Call, "DB_Schema_AddColumn"
+,SEQUENCE, 110, Param_Set, "DB_Schema_AddColumn", "$TABLE$", "TABLE", "volt_measured", "COL_NAME", "Decimal", "DATA_TYPE", "NOT NULL DEFAULT 0", "CONSTRAINT"
+,SEQUENCE, 120, Call, "DB_Schema_AddColumn"
+,SEQUENCE, 130, Param_Set, "DB_Schema_CreateIndex", "idx_qc_serial", "IDX_NAME", "$TABLE$", "TABLE", "serial_no", "COL_EXPR"
+,SEQUENCE, 140, Call, "DB_Schema_CreateIndex"
+,SEQUENCE, 150, Param_Set, "Cmd_Db_Commit", "default", "SESSION"
+,SEQUENCE, 160, Call, "Cmd_Db_Commit"
+,SEQUENCE, 170, Param_Get, "Cmd_Db_Commit", "RESULT", "RESULT"
+,SEQUENCE, 180, Param_Set, "Cmd_Db_Close", "default", "SESSION"
+,SEQUENCE, 190, Call, "Cmd_Db_Close"
+,SEQUENCE, 200, Exit, "$RESULT$", 0

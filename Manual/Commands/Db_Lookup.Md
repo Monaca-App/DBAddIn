@@ -48,7 +48,7 @@
 
 ### スクリプト記述例
 
-※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+※付属サンプル `Sample/DB_All14Commands_Sample.csv` 収録の定義です。
 
 ```csv
 ; [6/14] Db_Lookup : 規格マスタ等から条件一致の 1 行を取得し指定セルへ横展開
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## 🧪 ユニットテスト仕様
 
-本コマンドが依存するコアエンジンおよびセキュリティガードは `Apr/DB/DB.Tests`（`DB.Tests.exe`）によって自動検証されます。
+本コマンドが依存するコアエンジンおよびセキュリティガードは 自動回帰テストスイート（DBAddIn 検証テスト）によって自動検証されます。
 
 ### テスト実行前提条件
 

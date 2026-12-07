@@ -7,7 +7,7 @@ SQL ベテラン向けに、接続中の DB 拡張プロバイダ（SQLite / SQL
 * **拡張側への分散実装・固有文法チェック（Zero-Hardcode）**: `Db_NativeSql` の構文検証（`ValidateAndResolveNativeSql`）およびテンプレート提供（`GetNativeSqlTemplates`）は本体へハードコードせず、全 9 種の各 DB 拡張 DLL（`DbAnalysis.*`）側へ分散実装されています（例：Oracle 単一 SQL の末尾 `;` 事前検出、SQLite の `PRAGMA` 書き込み判定、DuckDB の `SUMMARIZE`、InfluxDB の `InfluxQL` / `Flux` 判定等）。
 * **プロバイダ一致ガード**: 第 1 引数で対象プロバイダ（例：`postgresql`）を明示指定することで、別の DB へ誤送信する事故を防止します（`*` 指定時は接続中プロバイダ無条件許可）。
 * **Read-Only ガード連携**: Read-Only プロファイルでは各拡張が許可する読み取り系ネイティブ文のみ実行でき、更新系・DDL 系ネイティブ SQL は自動ブロックします。
-* **各拡張配下のサンプル CSV**: 各拡張プロジェクトの `Sample/` フォルダ（`Apr/DB/ExtAnalysis/DbAnalysis.<拡張>/Sample/*_NativeSql_Sample.csv`）に拡張別の実行サンプルを配置しています。
+* **各拡張配下のサンプル CSV**: 各拡張プロジェクトの `Sample/` フォルダ（`Sample/*_NativeSql_Sample.csv`）に拡張別の実行サンプルを配置しています。
 * **`DB.exe` GUI 連携**: `DB.exe` の SQL コンソール上にある「拡張直接SQL」ボタンおよび「拡張例▼」テンプレート（導入済み拡張 DLL から動的取得）から対話的にも直接送信できます。
 
 ---

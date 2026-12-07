@@ -44,7 +44,7 @@
 
 ### スクリプト記述例
 
-※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+※付属サンプル `Sample/DB_All14Commands_Sample.csv` 収録の定義です。
 
 ```csv
 ; [10/14] Db_Query : テーブル・列・条件パラメータから SELECT を組み立て 1 行照会
@@ -116,7 +116,7 @@ sequenceDiagram
 
 ## 🧪 ユニットテスト仕様
 
-本コマンドが依存するコアエンジンおよびセキュリティガードは `Apr/DB/DB.Tests`（`DB.Tests.exe`）によって自動検証されます。
+本コマンドが依存するコアエンジンおよびセキュリティガードは 自動回帰テストスイート（DBAddIn 検証テスト）によって自動検証されます。
 
 ### テスト実行前提条件
 

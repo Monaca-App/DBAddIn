@@ -48,7 +48,7 @@
 
 ### スクリプト記述例
 
-※付属サンプル `Apr/DB/DBAddIn/Sample/DB_All14Commands_Sample.csv` 収録の定義です。
+※付属サンプル `Sample/DB_All14Commands_Sample.csv` 収録の定義です。
 
 ```csv
 ; [13/14] Db_InsertBlob : 画像・波形・PDF ファイルをバイナリ保存
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## 🧪 ユニットテスト仕様
 
-本コマンドが依存するコアエンジンおよびセキュリティガードは `Apr/DB/DB.Tests`（`DB.Tests.exe`）によって自動検証されます。
+本コマンドが依存するコアエンジンおよびセキュリティガードは 自動回帰テストスイート（DBAddIn 検証テスト）によって自動検証されます。
 
 ### テスト実行前提条件
 

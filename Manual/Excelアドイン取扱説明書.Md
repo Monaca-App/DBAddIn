@@ -51,7 +51,7 @@ Excel 上部の **「アドイン」** タブへ、共通 **「ツール」** �
 | :--- | :--- |
 | **ツール起動** | 図中 ③ の「タスク番号の選択」ダイアログ（`P1`〜`P10`）で選択した DBAddIn メイン画面（スキーマブラウザ・SQL ログ・退避キューモニター）を起動・前面表示します。 |
 | **シーケンス配置** | タスク番号選択後、 **[コマンド編集画面](./コマンド編集画面取扱説明書.Md)** をモーダル表示します。コマンドとパラメータを設定して **`終了`** を押すと、選択セルへ 2 行 1 ステップのシーケンス行が自動生成されます。 |
-| **環境起動配置** | 「使い方」シート等の任意セルへ、ワンクリックで DBAddIn 環境を起動できる 2 行×3 列の環境起動ブロックを配置します。 |
+| **環境起動配置** | 「使い方」シート等の任意セルへ、ワンクリックで `DbEmulator.exe`（`MonacaBtn_EnvB_*`）および `DB.exe`（`MonacaBtn_EnvD_*`）を起動できる 2 行×3 列の環境起動ブロックを配置します。`DB 起動` ブロックの **オプション** セルにプロファイル名（例：`Local_Factory_QC`）またはプロファイル XML ファイル名（例：`DB_SQLite_Profile_Sample.xml`）を指定すると、`DB.exe --profile="..."` として自動読込・アクティブ選択されます。 |
 
 ---
 
@@ -78,7 +78,9 @@ Excel 上部の **「アドイン」** タブへ、共通 **「ツール」** �
 
 ---
 
-## 5. 設定自動保存・除外キャッシュ・32bit / 64bit 運用留意事項
+## 5. 設定自動保存・除外キャッシュ・DbEmulator 連携・32bit / 64bit 運用留意事項
 
 * **除外キャッシュ**: シーケンスボタンを持たない通常の `.xlsx` ブックは `%USERPROFILE%\Desktop\Monaca\IgnoredWorkbooks.txt` に自動登録され、2 回目以降のオープン時走査を 0ms でスキップします。
-* **32bit / 64bit 留意事項**: `SQLite` / `SqlServer` / `PostgreSQL` / `MySQL` / `Oracle` / `InfluxDB` は Excel 32bit / 64bit 両対応です。`ODBC` および `Access` は **Excel と同一ビット数（32bit または 64bit）の ODBC ドライバ／ACE エンジン** を導入してください。
+* **DbEmulator ドライバーエミュレート自動連携（ODBC ドライバ不要）**: 外部 ODBC ドライバ（SQLite3 ODBC Driver 等）が未導入の PC でも、あらかじめ `DbEmulator`（「使い方」シートの `DbEmulator 起動` ボタンまたはスタートメニュー）を起動しておくと、`Db_Open` 実行時に自動的に `DbEmulator`（NamedPipe `MonacaDbEmulator_Driver`）へフォールバック接続し、結果セルへ `CONNECTED (DbEmulator): <プロファイル名>` と表示されます。全 9 DB プロバイダ・全 14 コマンド（`CmdParams!A16:E16` 等のセル範囲パラメータ自動展開を含む）を実機 DB なしで動作確認できます。
+* **実行ログの出力先**: Excel シートからのコマンド実行結果およびエラー詳細は、`%USERPROFILE%\Desktop\Monaca\info.log`（`Setting.xml` のログ設定準拠）へ自動記録されます。
+* **32bit / 64bit 留意事項**: `SQLite` / `SqlServer` / `PostgreSQL` / `MySQL` / `Oracle` / `InfluxDB` は Excel 32bit / 64bit 両対応です。実データベースへ直接接続する場合の `ODBC` および `Access` は **Excel と同一ビット数（32bit または 64bit）の ODBC ドライバ／ACE エンジン** を導入してください。

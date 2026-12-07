@@ -26,7 +26,11 @@
 | 引数1 | `Param1` | 接続プロファイル名（必須） | 固定値または `$PARAMキー$` 動的置換対応 |
 | 引数2 | `Param2` | セッション別名（任意、既定 default） | 固定値または `$PARAMキー$` 動的置換対応 |
 
-* **結果セル戻り値**: `OK / ERR:...`
+* **結果セル戻り値**: `CONNECTED: <プロファイル名>` / `CONNECTED (DbEmulator): <プロファイル名>` / `ERR:...`
+
+> [!TIP]
+> **外部 ODBC ドライバ未導入環境での動作（DbEmulator 自動フォールバック）**  
+> 実 DB 用の ODBC ドライバが未導入の PC でも、あらかじめ `DbEmulator` を起動しておくと、`Db_Open` が自動的に `DbEmulator` のドライバーエミュレート待受（`MonacaDbEmulator_Driver`）へ切り替えて接続します（戻り値: `CONNECTED (DbEmulator): <プロファイル名>`）。
 
 ---
 
@@ -119,7 +123,7 @@ sequenceDiagram
 
 * **実行トリガー**: `DB.Tests.exe` による自動回帰テストスイート実行
 * **有効化条件**: 一時ディレクトリ上で完結し、外部実 DB サーバ不要で実行可能であること
-* **検証結果出力**: 標準出力へ `ALL_DBADDIN_TESTS_PASSED=4` を出力し、異常時は `Trace.TraceError` および非 0 終了コードを記録
+* **検証結果出力**: 標準出力へ `ALL_DBADDIN_TESTS_PASSED=5` を出力し、異常時は `Trace.TraceError` および非 0 終了コードを記録
 
 ### テストケース一覧
 

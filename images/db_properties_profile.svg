@@ -67,13 +67,18 @@
   <text x="64" y="314" class="mono val">ReadOnly_Report</text>
   <text x="64" y="330" class="f lbl">Oracle / 🔒 参照専用ガード有効</text>
 
-  <!-- Profile List Buttons -->
-  <rect x="52" y="432" width="76" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="68" y="450" class="f btn">＋ 追加</text>
-  <rect x="136" y="432" width="76" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="156" y="450" class="f btn">複製</text>
-  <rect x="220" y="432" width="80" height="28" rx="4" fill="#ffffff" stroke="#fca5a5"/>
-  <text x="242" y="450" class="f btn" style="fill:#b91c1c;">削除</text>
+  <!-- Profile List Buttons (Row 1: 追加 / 複製 / 削除, Row 2: 読込 / 書出 XML) -->
+  <rect x="52" y="398" width="76" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="68" y="416" class="f btn">＋ 追加</text>
+  <rect x="136" y="398" width="76" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="156" y="416" class="f btn">複製</text>
+  <rect x="220" y="398" width="80" height="28" rx="4" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="242" y="416" class="f btn" style="fill:#b91c1c;">削除</text>
+
+  <rect x="52" y="434" width="120" height="28" rx="4" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="74" y="452" class="f btn" style="fill:#0f766e;">読込 (XML)</text>
+  <rect x="180" y="434" width="120" height="28" rx="4" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="202" y="452" class="f btn" style="fill:#0f766e;">書出 (XML)</text>
 
   <!-- Right: Profile Detail Editor -->
   <rect x="324" y="98" width="554" height="376" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>

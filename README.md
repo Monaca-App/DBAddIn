@@ -10,17 +10,17 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-VSTO%20Add--In%20%2B%20DB%20Addons-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planned%20(In%20Design)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Active%20(v0.9.7)-brightgreen.svg)]()
 
 ## 📖 概要
 
 **DBAddIn** は、製造・検査・研究開発現場において **「品番別の規格上限・下限マスタ取得 ➔ 計測器・PLC・カメラによる自動検査 ➔ 測定値・合否・波形・エビデンス画像のトレーサビリティ DB 自動登録 ➔ 過去ロット統計抽出」** を、VBA マクロを一切書かずに安全な標準 `.xlsx` シートから一気通貫で実現する Excel VSTO アドイン兼スタンドアロンツール（`DB.exe`）です。
 
-[TermAddIn](https://github.com/Monaca-App/TermAddIn) と完全同一の **本体基盤 ＋ DB 別独立アドオン（選択購入型）** アーキテクチャを採用しており、共通の 14 コマンド・Windows DPAPI 暗号化プロファイル・Read-Only ガード・監査 SHA-256 ハッシュ・LAN 断絶時のローカル SQLite 自動退避キュー（Store & Forward）を本体基盤へ集約した上で、現場で利用するデータベースのアドオンだけを選択導入できます。
+[TermAddIn](https://github.com/Monaca-App/TermAddIn) と完全同一の **本体基盤 ＋ DB 別独立アドオン（選択購入型）** アーキテクチャを採用しており、共通の 15 コマンド・Windows DPAPI 暗号化プロファイル・Read-Only ガード・監査 SHA-256 ハッシュ・LAN 断絶時の DPAPI 暗号化 XML 自動退避キュー（Store & Forward）を本体基盤へ集約した上で、現場で利用するデータベースのアドオンだけを選択導入できます。
 
 > [!NOTE]
 > **公開ステータスおよび詳細マニュアルのご案内**  
-> 本製品は現在設計・開発中の公開予定製品です。各種取扱説明書は **[データベース操作基本](./Manual/データベース操作基本.Md)** ・ **[Excelアドイン取扱説明書](./Manual/Excelアドイン取扱説明書.Md)** ・ **[メイン画面取扱説明書](./Manual/メイン画面取扱説明書.Md)** ・ **[プロパティ設定画面取扱説明書](./Manual/プロパティ設定画面取扱説明書.Md)** ・ **[コマンド編集画面取扱説明書](./Manual/コマンド編集画面取扱説明書.Md)** ・ **[マクロスクリプト取扱説明書](./Manual/マクロスクリプト取扱説明書.Md)** を、システム設計の詳細は **DBAddIn設計仕様書.md** をご参照ください。
+> 本製品は **Active (v0.9.7)** 製品です。各種取扱説明書は **[データベース操作基本](./Manual/データベース操作基本.Md)** ・ **[Excelアドイン取扱説明書](./Manual/Excelアドイン取扱説明書.Md)** ・ **[メイン画面取扱説明書](./Manual/メイン画面取扱説明書.Md)** ・ **[プロパティ設定画面取扱説明書](./Manual/プロパティ設定画面取扱説明書.Md)** ・ **[コマンド編集画面取扱説明書](./Manual/コマンド編集画面取扱説明書.Md)** ・ **[マクロスクリプト取扱説明書](./Manual/マクロスクリプト取扱説明書.Md)** を、システム設計の詳細は **DBAddIn設計仕様書.md** をご参照ください。
 
 > [!IMPORTANT]
 > ### 💡 本アドイン最大の設計思想・特長
@@ -28,7 +28,7 @@
 >
 > * **標準 `.xlsx` 形式のまま完全動作**: ActiveX ボタンはアドイン側から動的バインドされるため、マクロ有効ブック（`.xlsm`）への変換やセキュリティ警告の心配なく安全に運用・共有できます。
 > * **3 重の安全ガード機構**: 認証情報は Windows DPAPI でローカル暗号化保存（Excel シートにはプロファイル名のみ記述）、全 SQL はパラメータ化クエリ強制（SQL インジェクション根絶）、さらにプロファイル単位の Read-Only ガードと SHA-256 監査証跡ハッシュに対応します。
-> * **オフライン耐性（Store & Forward 退避キュー）**: 工場 LAN 瞬断時はローカル SQLite（WAL モード）へ自動退避してライン停止を回避し、復旧後に冪等キー付きで自動再送（重複登録ゼロ）します。
+> * **オフライン耐性（Store & Forward 退避キュー）**: 工場 LAN 瞬断時は DPAPI 暗号化 XML ファイル（`%APPDATA%\MonacaApp\DBAddIn\offline_queue.dat`）へ自動退避してライン停止を回避し、復旧後に冪等キー付きで自動再送（重複登録ゼロ）します。
 
 ```mermaid
 flowchart TD
@@ -60,7 +60,7 @@ flowchart TD
 * オプションの監査ハッシュを有効化すると、記録時刻・PC 名・OS ユーザー名・全カラム値から算出した SHA-256 ハッシュを自動付与でき、ISO 9001 / IATF 16949 準拠の改ざん検知要件に対応します。
 
 ### 4. ネットワーク断絶時もラインを止めない Store & Forward 退避キュー
-* 登録実行時にネットワーク障害やタイムアウトが発生した場合、SQL・パラメータ・一意の `record_uuid` をローカル SQLite キューへ自動退避し、結果セルへ `QUEUED:<id>` を返して後続検査を継続できます。
+* 登録実行時にネットワーク障害やタイムアウトが発生した場合、SQL・パラメータ・一意の `record_uuid` を DPAPI 暗号化 XML 退避キュー（`%APPDATA%\MonacaApp\DBAddIn\offline_queue.dat`）へ自動退避し、結果セルへ `QUEUED:<id>` を返して後続検査を継続できます。
 * ネットワーク復旧後は `Db_SyncQueue` またはバックグラウンド再送により順序保証・重複防止付きで本番 DB へ同期されます。
 
 ---
@@ -77,7 +77,11 @@ flowchart TD
 | **RDB** | **Phase 2** | **`DBAddIn_MySQL`** | MySQL / MariaDB | `DBAddIn_MySQL.License` | 中小製造業・Web 連携・組込み系検査システム向け | [詳細を見る](https://github.com/Monaca-App/DBAddIn_MySQL) |
 | **RDB** | **Phase 2** | **`DBAddIn_Oracle`** | Oracle Database（マネージド単体） | `DBAddIn_Oracle.License` | 大手製造業・半導体工場の基幹 MES 連携（Oracle Client 導入不要） | [詳細を見る](https://github.com/Monaca-App/DBAddIn_Oracle) |
 | **Analytics** | **Phase 3** | **`DBAddIn_DuckDB`** | DuckDB | `DBAddIn_DuckDB.License` | 大量波形・CSV・Parquet ファイルの超高速集計・分析 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_DuckDB) |
-| **Analytics** | **Phase 3** | **`DBAddIn_InfluxDB`** | InfluxDB（Line Protocol / Flux） | `DBAddIn_InfluxDB.License` | 温度・電圧・振動などの長時間時系列ロギング・Grafana 可視化連携 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_InfluxDB) |
+| **Analytics** | **Phase 3** | **`DBAddIn_InfluxDB`** | InfluxDB（Pure C# HTTP/REST：Line Protocol / Flux） | `DBAddIn_InfluxDB.License` | 温度・電圧・振動などの長時間時系列ロギング・Grafana 可視化連携 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_InfluxDB) |
+
+> [!NOTE]
+> **正規 DB ドライバ別途導入 ＋ `DbEmulator` ドライバエミュレート方式**:
+> 実データベースへ接続する場合は、各ベンダ正規ドライバ（.NET データプロバイダ DLL［GAC または `Drivers\` フォルダ配置］、もしくは正規 ODBC ドライバ）を別途インストールしてください（`SqlServer` は .NET 標準ドライバ、`InfluxDB` は追加ドライバ不要の HTTP/REST 直結）。正規ドライバが未導入の環境でも、`DbEmulator` を起動しておくことで全 9 種の DB ドライバを自動シミュレートして動作確認できます。
 
 ---
 
@@ -94,11 +98,11 @@ flowchart TD
 | 7 | **`Db_Upsert`** | シリアル番号・ロット番号等をキーに、存在すれば更新・無ければ新規登録 |
 | 8 | **`Db_Lookup`** | 規格マスタ（上限・下限・試験条件）を 1 行取得して指定セルへ展開 |
 | 9 | **`Db_SelectToRange`** | 抽出結果を Excel 2 次元配列で高速一括展開（過去ロット一覧・統計表作成） |
-| 10 | **`Db_Query`** | 汎用パラメータ化 `SELECT` 実行（JSON 文字列または単一行 CSV 返却） |
+| 10 | **`Db_Query`** | 汎用パラメータ化 `SELECT` 実行（ヘッダなし TSV 返却） |
 | 11 | **`Db_Execute`** | Read-Only ガード非適用時のみ実行可能なパラメータ化更新 SQL（`INSERT` / `UPDATE` / `DELETE`） |
 | 12 | **`Db_Scalar`** | 件数・平均・最大値・最新連番などの単一スカラー値取得 |
 | 13 | **`Db_InsertBlob`** | オシロ波形・エビデンス画像・成績書 PDF を DB へバイナリ保存 |
-| 14 | **`Db_SyncQueue`** | ローカル SQLite に退避された未送信レコードを本番 DB へ冪等キー付き一括再送 |
+| 14 | **`Db_SyncQueue`** | DPAPI 暗号化 XML 退避キュー（`offline_queue.dat`）に退避された未送信レコードを本番 DB へ冪等キー付き一括再送 |
 | 15 | **`Db_NativeSql`** | SQL ベテラン向け：各 DB 拡張固有のネイティブ SQL（`PRAGMA` / `EXPLAIN ANALYZE` / `EXEC` / `read_parquet` 等）を拡張側固有文法チェック＋プロバイダ一致ガード付きで直接送信 |
 
 ---
@@ -132,17 +136,17 @@ flowchart TD
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須ランタイム** | .NET Framework 4.8 ／ Visual Studio 2010 Tools for Office Runtime (VSTO ランタイム) |
-| **認証情報保護** | Windows 標準 DPAPI（`%APPDATA%\MonacaApp\DBAddIn\profiles.json` に暗号化保存） |
-| **試用・オフライン検証** | 同梱 SQLite サンプル DB（`sample_qc.db`）により外部 DB サーバ不要で即時試用可能 |
+| **認証情報保護** | Windows 標準 DPAPI（`%APPDATA%\MonacaApp\DBAddIn\profiles.xml` に暗号化保存） |
+| **試用・オフライン検証** | SQLite アドオン（`:memory:` / ローカル `.db` ファイル即時作成、`Apr/DB/ExtAnalysis/DbAnalysis.SQLite/Sample/` サンプル資材）または `DbEmulator` により外部 DB サーバ不要で即時試用可能 |
 
 ---
 
-## 💳 ライセンス体系・試用条件（予定）
+## 💳 ライセンス体系・試用条件
 
-* **DB 別選択購入型ライセンス**: [TermAddIn](https://github.com/Monaca-App/TermAddIn) と同様、本体基盤は無償同梱とし、利用する DB アドオンごとに個別のライセンスファイル（`DBAddIn_<Db>.License`）を選択導入できる体系を予定しています。
+* **DB 別選択購入型ライセンス**: [TermAddIn](https://github.com/Monaca-App/TermAddIn) と同様、本体基盤は無償同梱とし、利用する DB アドオンごとに個別のライセンスファイル（`DBAddIn_<Db>.License`）を選択導入できる体系を採用しています。
 * **10 分間の期間限定試用モード**: ライセンス未配置または無効な状態でも、起動から **10 分間（600 秒）** は全 15 コマンドを動作確認できます（10 分超過後は未保有 DB アドオンのコマンド実行のみスルーし結果セルへ `"NOP"` を転記）。
 * **完全なファイル互換性**: 試用環境やノート PC で作成した `.xlsx` シーケンスシートは、ライセンス有りの本番検査 PC へ移行するだけでそのまま制限なく実行できます。
-* **価格・決済窓口**: 正式リリースに合わせて本ページおよび各 DB アドオンページへ掲載予定です。
+* **価格・決済窓口**: 各 DB アドオンの詳細は本ページおよび各 DB アドオンページをご参照ください。
 
 ---
 

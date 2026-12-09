@@ -8,8 +8,8 @@
       .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
       .lbl { font-size: 11px; fill: #334155; }
       .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
-      .tab { font-size: 11px; fill: #475569; }
-      .taba { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .tab { font-size: 10.5px; fill: #475569; }
+      .taba { font-size: 10.5px; font-weight: 700; fill: #0f766e; }
       .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
       .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
     </style>
@@ -27,84 +27,54 @@
   <text x="32" y="34" class="f title">プロパティ設定 — DBAddIn（セキュリティ・監査証跡タブ）</text>
   <text x="880" y="34" class="f lbl">✕</text>
 
-  <!-- Tabs (共通 5 タブ: 第 3 タブアクティブ) -->
-  <rect x="28" y="56" width="156" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="40" y="74" class="f tab">ファイル (シーケンス)</text>
-  <rect x="188" y="56" width="142" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="200" y="74" class="f tab">接続プロファイル</text>
-  <rect x="334" y="55" width="136" height="30" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
-  <rect x="335" y="55" width="134" height="3" rx="1.5" fill="#0d9488"/>
-  <text x="346" y="75" class="f taba">セキュリティ・監査</text>
-  <rect x="474" y="56" width="142" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="486" y="74" class="f tab">オフライン退避キュー</text>
-  <rect x="620" y="56" width="146" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="632" y="74" class="f tab">アドオン・ライセンス</text>
+  <!-- Tabs (番号付き 5 タブ: 第 3 タブアクティブ) -->
+  <rect x="28" y="56" width="140" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="98" y="74" text-anchor="middle" class="f tab">ファイル (シーケンス)</text>
+  <rect x="172" y="56" width="180" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="262" y="74" text-anchor="middle" class="f tab">1. 接続プロファイル (DPAPI)</text>
+  <rect x="356" y="55" width="144" height="30" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="357" y="55" width="142" height="3" rx="1.5" fill="#0d9488"/>
+  <text x="428" y="75" text-anchor="middle" class="f taba">2. セキュリティ・監査</text>
+  <rect x="504" y="56" width="158" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="583" y="74" text-anchor="middle" class="f tab">3. オフライン退避キュー</text>
+  <rect x="666" y="56" width="212" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="772" y="74" text-anchor="middle" class="f tab">4. DB 別アドオン・ライセンス管理</text>
 
   <!-- Panel -->
   <rect x="28" y="84" width="864" height="384" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
 
-  <!-- Left: Security Guard -->
-  <rect x="42" y="98" width="412" height="356" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="56" y="120" class="f sec">1. SQL インジェクション防止・実行ガード設定</text>
-  <line x1="42" y1="128" x2="454" y2="128" stroke="#e2e8f0"/>
+  <!-- Security & Audit Controls -->
+  <rect x="46" y="98" width="828" height="186" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="64" y="120" class="f sec">セキュリティガード ＆ 監査証跡オプション</text>
+  <line x1="46" y1="130" x2="874" y2="130" stroke="#e2e8f0"/>
 
-  <rect x="56" y="142" width="14" height="14" rx="2" fill="#0d9488"/>
-  <text x="59" y="153" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
-  <text x="78" y="153" class="f val">パラメータ化クエリ (DbParameter) を強制（解除不可）</text>
+  <rect x="64" y="144" width="16" height="16" rx="2" fill="#ffffff" stroke="#64748b"/>
+  <text x="90" y="156" class="f val">参照専用ガード (Read-Only モード：INSERT / UPDATE / DELETE / DDL を拒否)</text>
 
-  <rect x="56" y="168" width="14" height="14" rx="2" fill="#0d9488"/>
-  <text x="59" y="179" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
-  <text x="78" y="179" class="f val">DDL 実行（DROP / ALTER / TRUNCATE）を完全禁止</text>
+  <rect x="64" y="174" width="16" height="16" rx="2" fill="#0d9488"/>
+  <text x="68" y="186" class="f" style="font-size:11px;fill:#ffffff;">✓</text>
+  <text x="90" y="186" class="f val">SHA-256 監査ハッシュを有効化（実行 SQL・時刻・実行結果を改ざん検知ハッシュ化）</text>
 
-  <rect x="56" y="194" width="14" height="14" rx="2" fill="#ffffff" stroke="#64748b"/>
-  <text x="78" y="205" class="f val">参照専用モード (Read-Only：SELECT / WITH のみ許可)</text>
+  <text x="64" y="218" class="f lbl">許可テーブル ホワイトリスト (カンマ区切り・空欄=全テーブル許可)</text>
+  <rect x="64" y="226" width="600" height="26" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="74" y="243" class="mono lbl">inspection_logs, production_results, alarm_history</text>
+  <rect x="678" y="225" width="176" height="28" rx="4" fill="#f1f5f9" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="766" y="243" text-anchor="middle" class="f btn" style="fill:#0f766e;">🔍 改ざん検証実行</text>
+  <text x="64" y="270" class="f" style="font-size:10px;fill:#64748b;">※ ホワイトリスト外のテーブルへのアクセスは実行前にブロックされます。監査ログのハッシュ連鎖を即時検証可能です。</text>
 
-  <text x="56" y="236" class="f lbl">書き込み許可テーブル（ホワイトリスト・任意）</text>
-  <rect x="56" y="244" width="382" height="58" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="66" y="264" class="mono val">qc_results, qc_blobs, lot_history</text>
-  <text x="66" y="284" class="f lbl">※ 空欄時は全テーブル許可。指定時は対象外テーブルへの書込を拒否</text>
-
-  <text x="56" y="324" class="f lbl">識別子バリデーション規則（テーブル名 / カラム名）</text>
-  <rect x="56" y="332" width="382" height="24" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="66" y="348" class="mono lbl">^[A-Za-z_][A-Za-z0-9_\.]*$  (QuoteIdentifier 自動適用)</text>
-
-  <rect x="56" y="372" width="382" height="68" rx="5" fill="#ecfdf5" stroke="#10b981"/>
-  <text x="68" y="392" class="f val" style="fill:#047857;">🔒 認証情報保護ステータス (Windows DPAPI)</text>
-  <text x="68" y="410" class="f lbl">スコープ: CurrentUser（他 PC / 他ユーザーへのコピー復号不可）</text>
-  <text x="68" y="426" class="f lbl">対象プロファイル: 4 件すべて暗号化保存済</text>
-
-  <!-- Right: Audit Trail & SHA-256 Hash -->
-  <rect x="466" y="98" width="412" height="356" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="480" y="120" class="f sec">2. 監査証跡・改ざん検知ハッシュ（ISO 9001 / IATF 16949）</text>
-  <line x1="466" y1="128" x2="878" y2="128" stroke="#e2e8f0"/>
-
-  <rect x="480" y="142" width="14" height="14" rx="2" fill="#0d9488"/>
-  <text x="483" y="153" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
-  <text x="502" y="153" class="f val">登録レコードへ SHA-256 改ざん検知ハッシュを自動付与</text>
-
-  <text x="480" y="182" class="f lbl">ハッシュ格納カラム名</text>
-  <rect x="616" y="167" width="246" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="624" y="183" class="mono val">audit_sha256</text>
-
-  <text x="480" y="214" class="f lbl">タイムスタンプカラム</text>
-  <rect x="616" y="199" width="246" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="624" y="215" class="mono val">measured_at  (ISO 8601 ミリ秒)</text>
-
-  <text x="480" y="246" class="f lbl">ハッシュ算出要素</text>
-  <rect x="480" y="254" width="382" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="490" y="274" class="mono lbl">SHA256(timestamp | pc_name | user_name |</text>
-  <text x="490" y="292" class="mono lbl">       table_name | col1=val1 | col2=val2 ...)</text>
-
-  <text x="480" y="334" class="f sec">改ざん検証ユーティリティ（監査チェック）</text>
-  <rect x="480" y="344" width="382" height="96" rx="5" fill="#eff6ff" stroke="#60a5fa"/>
-  <text x="492" y="364" class="f lbl">指定テーブルの直近 1,000 件のハッシュ整合性を一括検証します。</text>
-  <rect x="492" y="376" width="166" height="28" rx="4" fill="#2563eb"/>
-  <text x="508" y="394" class="f hud">🛡 今すぐ整合性検証</text>
-  <text x="492" y="424" class="f" style="font-size:11px;font-weight:700;fill:#15803d;">前回結果: 1,248 / 1,248 件 一致（改ざん検出 0 件）</text>
+  <!-- Policy Description Label -->
+  <rect x="46" y="294" width="828" height="160" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="64" y="318" class="f sec" style="fill:#0f766e;">組み込みセキュリティポリシー（常時強制・解除不可）</text>
+  <line x1="64" y1="328" x2="856" y2="328" stroke="#99f6e4"/>
+  <text x="64" y="348" class="f lbl">• SQL インジェクション防止: すべての標準 DB コマンドはパラメータ化クエリ (DbParameter) を強制適用します。</text>
+  <text x="64" y="370" class="f lbl">• 危険構文ブロック: DROP / ALTER / TRUNCATE 等の破壊的 DDL 構文および WHERE 句なしの更新・削除を検出拒否します。</text>
+  <text x="64" y="392" class="f lbl">• 認証情報保護 (Windows DPAPI): 接続パスワードは CurrentUser スコープで暗号化保存され、.xlsx へ平文保存しません。</text>
+  <text x="64" y="414" class="f lbl">• 監査ログ出力 (ISO 9001 / IATF 16949): SHA-256 監査ハッシュ有効時、実行ごとの証跡をコンソール監査ログへ記録します。</text>
+  <text x="64" y="438" class="f" style="font-size:10.5px;fill:#047857;">※ 設定変更は「保存して閉じる」押下後に即時反映され、コンソール下段ステータスバーに表示されます。</text>
 
   <!-- Footer -->
-  <rect x="694" y="482" width="94" height="30" rx="4" fill="#0d9488"/>
-  <text x="731" y="501" class="f hud">OK</text>
+  <rect x="668" y="482" width="120" height="30" rx="4" fill="#0d9488"/>
+  <text x="728" y="501" text-anchor="middle" class="f hud">保存して閉じる</text>
   <rect x="798" y="482" width="94" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="816" y="501" class="f btn">キャンセル</text>
+  <text x="845" y="501" text-anchor="middle" class="f btn">キャンセル</text>
 </svg>

@@ -31,22 +31,32 @@
   <text x="92" y="62" class="f rib">ホーム</text>
   <text x="144" y="62" class="f rib">挿入</text>
   <text x="188" y="62" class="f rib">データ</text>
-  <rect x="236" y="48" width="98" height="22" rx="3" fill="#ffffff"/>
-  <text x="250" y="63" class="f" style="font-size:11px;font-weight:700;fill:#0f766e;">Monaca DB</text>
+  <rect x="236" y="48" width="84" height="22" rx="3" fill="#ffffff"/>
+  <text x="253" y="63" class="f" style="font-size:11px;font-weight:700;fill:#185c37;">アドイン</text>
 
-  <!-- Ribbon Toolbar -->
+  <!-- Ribbon Toolbar (アドイン タブ: ツール + DB制御 4ボタン) -->
   <rect x="15" y="70" width="950" height="44" fill="#f8fafc"/>
   <line x1="14" y1="114" x2="966" y2="114" stroke="#cbd5e1"/>
-  <rect x="28" y="78" width="92" height="28" rx="4" fill="#0d9488"/>
-  <text x="38" y="96" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">▶ 一括実行</text>
-  <rect x="128" y="78" width="110" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="138" y="96" class="f cell">🗂 スキーマ画面</text>
-  <rect x="246" y="78" width="108" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="256" y="96" class="f cell">⚙ プロファイル</text>
-  <rect x="362" y="78" width="118" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="372" y="96" class="f cell">🔄 キュー再送 (0)</text>
-  <rect x="716" y="78" width="236" height="28" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
-  <text x="728" y="96" class="f" style="font-size:11px;font-weight:600;fill:#0f766e;">DPAPI 認証隔離・SQL 注入防止済</text>
+  <!-- ツール (共通) -->
+  <rect x="22" y="74" width="174" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="29" y="96" class="f" style="font-size:10px;font-weight:700;fill:#475569;">ツール</text>
+  <rect x="66" y="79" width="60" height="26" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="96" y="96" text-anchor="middle" class="f" style="font-size:10px;fill:#0f172a;">Start配置</text>
+  <rect x="130" y="79" width="60" height="26" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="160" y="96" text-anchor="middle" class="f" style="font-size:10px;fill:#0f172a;">スタイル他</text>
+  <!-- DB制御 (4ボタン) -->
+  <rect x="202" y="74" width="496" height="36" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="210" y="96" class="f" style="font-size:10px;font-weight:700;fill:#1d4ed8;">DB制御</text>
+  <rect x="252" y="79" width="102" height="26" rx="4" fill="#0d9488"/>
+  <text x="303" y="96" text-anchor="middle" class="f" style="font-size:10.5px;font-weight:700;fill:#ffffff;">DBコンソール</text>
+  <rect x="360" y="79" width="110" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="415" y="96" text-anchor="middle" class="f" style="font-size:10.5px;fill:#0f172a;">退避キュー同期</text>
+  <rect x="476" y="79" width="104" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="528" y="96" text-anchor="middle" class="f" style="font-size:10.5px;fill:#0f172a;">シーケンス配置</text>
+  <rect x="586" y="79" width="104" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="638" y="96" text-anchor="middle" class="f" style="font-size:10.5px;fill:#0f172a;">環境起動配置</text>
+  <rect x="710" y="78" width="242" height="28" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="722" y="96" class="f" style="font-size:11px;font-weight:600;fill:#0f766e;">DPAPI 認証隔離・SQL 注入防止済</text>
 
   <!-- Column Headers -->
   <rect x="15" y="115" width="950" height="22" fill="#f1f5f9"/>
@@ -125,7 +135,7 @@
   <rect x="40" y="360" width="38" height="18" rx="3" fill="#0d9488"/>
   <text x="48" y="373" class="f btn">実行</text>
   <text x="96" y="373" class="mono cmd">Db_SyncQueue</text>
-  <text x="234" y="373" class="mono ok">SYNCED:0</text>
+  <text x="234" y="373" class="mono ok" style="font-size:8.5px;">SYNCED=0, REMAINING=0</text>
   <text x="346" y="373" class="mono cell">Factory_MES_Prod</text>
   <text x="486" y="373" class="mono cell">100</text>
 
@@ -191,7 +201,7 @@
   <!-- Bottom Banner -->
   <rect x="34" y="432" width="918" height="56" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
   <text x="50" y="454" class="f" style="font-size:12px;font-weight:700;fill:#0f766e;">デュアル配置対応: 独立 DBAddIn としても、TermAddIn 同一シート内の計測・PLC シーケンス統合拡張としても動作</text>
-  <text x="50" y="474" class="f cell">※ LAN 断絶時はローカル SQLite へ自動退避 (QUEUED) するため、ネットワーク障害時でも製造ラインの検査を停止しません。</text>
+  <text x="50" y="474" class="f cell">※ LAN 断絶時は DPAPI 暗号化退避キューへ自動退避 (QUEUED) するため、ネットワーク障害時でも製造ラインの検査を停止しません。</text>
 
   <!-- Sheet Tab Bar -->
   <path d="M14,500 H966 V520 A8,8 0 0 1 958,528 H22 A8,8 0 0 1 14,520 Z" fill="#f1f5f9"/>

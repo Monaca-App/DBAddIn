@@ -4,7 +4,7 @@
   <!-- Excel Title Bar -->
   <rect x="0" y="0" width="920" height="34" rx="8" fill="#185c37"/>
   <rect x="0" y="20" width="920" height="14" fill="#185c37"/>
-  <text x="18" y="22" fill="#ffffff" font-size="13" font-weight="700">Microsoft Excel (.xlsx) — DBAddIn リボン構成 ＆ タスク選択ダイアログ</text>
+  <text x="18" y="22" fill="#ffffff" font-size="13" font-weight="700">Microsoft Excel (.xlsx) — DBAddIn リボン構成 ＆ インプロセス直接起動</text>
   <!-- Ribbon Tabs -->
   <rect x="0" y="34" width="920" height="28" fill="#eef2f6"/>
   <text x="20" y="53" fill="#475569" font-size="12">ファイル</text>
@@ -32,35 +32,39 @@
   <rect x="310" y="80" width="72" height="68" rx="4" fill="#f3e8ff" stroke="#9333ea"/>
   <text x="346" y="112" text-anchor="middle" fill="#7e22ce" font-size="11" font-weight="700">テレメトリ</text>
   <text x="346" y="128" text-anchor="middle" fill="#7e22ce" font-size="11" font-weight="700">分析</text>
-  <!-- Group 2: DB制御 -->
-  <rect x="404" y="70" width="250" height="102" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="480" y="165" fill="#1d4ed8" font-size="11" font-weight="700">② DB制御（DBAddIn専用）</text>
-  <rect x="416" y="80" width="70" height="68" rx="4" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="451" y="112" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">ツール</text>
-  <text x="451" y="128" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">起動</text>
-  <rect x="494" y="80" width="70" height="68" rx="4" fill="#2563eb"/>
-  <text x="529" y="112" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">シーケンス</text>
-  <text x="529" y="128" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">配置</text>
-  <rect x="572" y="80" width="70" height="68" rx="4" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="607" y="112" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">環境起動</text>
-  <text x="607" y="128" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">配置</text>
-  <!-- Task Dialog -->
-  <rect x="676" y="70" width="230" height="252" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <rect x="676" y="70" width="230" height="28" rx="6" fill="#1e293b"/>
-  <text x="688" y="89" fill="#ffffff" font-size="11" font-weight="700">③ タスク番号の選択（DB.exe）</text>
-  <text x="690" y="118" fill="#334155" font-size="11">制御対象の DB タスクを選択:</text>
-  <rect x="690" y="128" width="202" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
-  <text x="700" y="145" fill="#1e40af" font-size="11" font-weight="700">P1 : Monaca DB (既定)</text>
-  <rect x="690" y="160" width="202" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="700" y="176" fill="#475569" font-size="11">P2 : Monaca DB-2</text>
-  <rect x="690" y="190" width="202" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="700" y="206" fill="#475569" font-size="11">P3 〜 P10 : 多重セッション</text>
-  <rect x="748" y="280" width="68" height="28" rx="4" fill="#2563eb"/>
-  <text x="782" y="298" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">OK</text>
-  <rect x="824" y="280" width="68" height="28" rx="4" fill="#e2e8f0"/>
-  <text x="858" y="298" text-anchor="middle" fill="#334155" font-size="11">キャンセル</text>
+  <!-- Group 2: DB制御 (4ボタン) -->
+  <rect x="400" y="70" width="266" height="102" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="533" y="165" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">② DB制御（DBAddIn専用・4ボタン）</text>
+  <rect x="408" y="80" width="58" height="68" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="437" y="112" text-anchor="middle" fill="#1e40af" font-size="10.5" font-weight="700">DB</text>
+  <text x="437" y="128" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="700">コンソール</text>
+  <rect x="472" y="80" width="58" height="68" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="501" y="112" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">退避キュー</text>
+  <text x="501" y="128" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700">同期</text>
+  <rect x="536" y="80" width="58" height="68" rx="4" fill="#2563eb"/>
+  <text x="565" y="112" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">シーケンス</text>
+  <text x="565" y="128" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">配置</text>
+  <rect x="600" y="80" width="58" height="68" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="629" y="112" text-anchor="middle" fill="#1e40af" font-size="10.5" font-weight="700">環境起動</text>
+  <text x="629" y="128" text-anchor="middle" fill="#1e40af" font-size="10.5" font-weight="700">配置</text>
+  <!-- Direct In-Process Launch Card -->
+  <rect x="676" y="70" width="232" height="252" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="676" y="70" width="232" height="28" rx="6" fill="#0f766e"/>
+  <text x="688" y="89" fill="#ffffff" font-size="11" font-weight="700">③ インプロセス直接起動</text>
+  <rect x="688" y="108" width="208" height="44" rx="4" fill="#f0fdfa" stroke="#14b8a6"/>
+  <text x="792" y="126" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">単一コンソール画面表示</text>
+  <text x="792" y="143" text-anchor="middle" fill="#115e59" font-size="10">（タスク選択ダイアログなし）</text>
+  <text x="690" y="174" fill="#1e293b" font-size="10.5" font-weight="700">「DBコンソール」押下時の挙動:</text>
+  <text x="690" y="194" fill="#334155" font-size="10.5">• Excel プロセス内で直接起動</text>
+  <text x="690" y="214" fill="#334155" font-size="10.5">• 単一コンソール画面を即時表示</text>
+  <text x="690" y="234" fill="#334155" font-size="10.5">• 接続先はコンソール上部コンボで</text>
+  <text x="698" y="249" fill="#334155" font-size="10.5">DPAPI プロファイルを動的切替</text>
+  <text x="690" y="270" fill="#334155" font-size="10.5">• 複数 DB は内部セッション別名で</text>
+  <text x="698" y="285" fill="#334155" font-size="10.5">同時接続（多重起動不要・高安定）</text>
+  <rect x="688" y="295" width="208" height="19" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="792" y="308" text-anchor="middle" fill="#1d4ed8" font-size="9.5" font-weight="700">インプロセス統合アーキテクチャ</text>
   <!-- Bottom Note -->
-  <rect x="12" y="194" width="642" height="128" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="12" y="194" width="654" height="128" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="26" y="218" fill="#0f172a" font-size="12" font-weight="700">④ 4 列制御ブロック ＆ 2 行 1 ステップ・シーケンス構成（標準 .xlsx・VBA 不要）</text>
   <rect x="26" y="232" width="110" height="32" fill="#dcfce7" stroke="#16a34a"/>
   <text x="81" y="253" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">[ Start ]</text>

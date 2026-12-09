@@ -109,11 +109,15 @@
   <rect x="280" y="118" width="676" height="244" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
   <rect x="288" y="110" width="268" height="16" fill="#ffffff"/>
   <text x="292" y="122" class="f sec">パラメータ化 SQL 実行 &amp; SHA-256 監査ハッシュログ</text>
-  <!-- SQL Input Bar -->
-  <rect x="288" y="132" width="564" height="26" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="294" y="149" class="mono cell">SELECT serial_no, part_no, volt_measured, judgement FROM qc_inspections LIMIT 50</text>
-  <rect x="856" y="132" width="92" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="902" y="149" text-anchor="middle" class="f btn">▶ SQL 実行</text>
+  <!-- SQL Input Bar (計3ボタン: ▶ SQL 実行 / 拡張直接SQL / 拡張例▼) -->
+  <rect x="288" y="132" width="400" height="26" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="294" y="149" class="mono cell">SELECT serial_no, volt_measured FROM qc_inspections LIMIT 50</text>
+  <rect x="692" y="132" width="84" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="734" y="149" text-anchor="middle" class="f btn">▶ SQL 実行</text>
+  <rect x="780" y="132" width="94" height="26" rx="3" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="827" y="149" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">拡張直接SQL</text>
+  <rect x="878" y="132" width="70" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="913" y="149" text-anchor="middle" class="f btn">拡張例▼</text>
   <!-- 5-Column Log Grid -->
   <rect x="288" y="164" width="660" height="190" fill="#ffffff" stroke="#64748b"/>
   <rect x="289" y="165" width="658" height="24" fill="#f1f5f9"/>

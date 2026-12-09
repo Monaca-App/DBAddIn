@@ -8,17 +8,18 @@
   <rect x="24" y="54" width="236" height="30" rx="6" fill="#059669"/>
   <text x="142" y="74" fill="#FFFFFF" font-size="12.5" font-weight="bold" text-anchor="middle">1. Excel マクロシート</text>
   <rect x="38" y="98" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
-  <text x="48" y="114" fill="#065F46" font-size="11" font-weight="bold">DB_Connect("Prod_PG")</text>
+  <text x="48" y="114" fill="#065F46" font-size="11" font-weight="bold">Db_Open("Prod_PG")</text>
   <text x="48" y="128" fill="#475569" font-size="10">接続プロファイル確立</text>
   <rect x="38" y="144" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
-  <text x="48" y="160" fill="#065F46" font-size="11" font-weight="bold">DB_BeginTran / DB_Exec</text>
+  <text x="48" y="160" fill="#065F46" font-size="11" font-weight="bold">Db_Begin / Db_Execute</text>
   <text x="48" y="174" fill="#475569" font-size="10">パラメータ化 SQL / TX 制御</text>
   <rect x="38" y="190" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
-  <text x="48" y="206" fill="#065F46" font-size="11" font-weight="bold">DB_QueryToRange("A5")</text>
+  <text x="48" y="206" fill="#065F46" font-size="11" font-weight="bold">Db_SelectToRange("A5")</text>
   <text x="48" y="220" fill="#475569" font-size="10">SELECT 結果をシートへ高速展開</text>
   <rect x="38" y="236" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
-  <text x="48" y="252" fill="#065F46" font-size="11" font-weight="bold">DB_Commit / DB_Disconnect</text>
+  <text x="48" y="252" fill="#065F46" font-size="11" font-weight="bold">Db_Commit / Db_Close</text>
   <text x="48" y="266" fill="#475569" font-size="10">確定・切断・オフライン自動キュー</text>
+  <text x="142" y="294" fill="#065F46" font-size="9.5" text-anchor="middle">全 15 DB コマンド（Db_Lookup / Db_InsertRow 等）</text>
   <text x="142" y="312" fill="#047857" font-size="10.5" text-anchor="middle">※ 共通 Core 64 コマンドと混在記述可</text>
 
   <!-- Arrow 1 -->

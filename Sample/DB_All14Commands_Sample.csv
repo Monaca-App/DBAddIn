@@ -1,10 +1,10 @@
 ; ======================================================================
-; [1. 基本コマンド] DBAddIn 全 14 コマンド 独立マクロスクリプトサンプル集
+; [1. 基本コマンド] DBAddIn 全 15 コマンド 独立マクロスクリプトサンプル集
 ; SQL の知識不要: パラメータはテーブル名・カラム名・値のみ指定し、SEQUENCE 内で SQL を組み立て
 ; 文字コード: Shift-JIS (CP932) / 改行コード: CRLF
 ; ======================================================================
 
-; [1/14] Db_Open : DPAPI 保護プロファイルを用いて DB 接続を確立
+; [1/15] Db_Open : DPAPI 保護プロファイルを用いて DB 接続を確立
 COMMAND, "Cmd_Db_Open", "RESULT"
 ,PARAM, PROFILE, Text, "接続プロファイル名", "Local_Factory_QC"
 ,PARAM, SESSION, Text, "セッション別名", "default"
@@ -12,14 +12,14 @@ COMMAND, "Cmd_Db_Open", "RESULT"
 ,SEQUENCE, 010, Db_Open, "$PROFILE$", "$SESSION$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [2/14] Db_Close : DB 接続を安全にクローズ・プール返却
+; [2/15] Db_Close : DB 接続を安全にクローズ・プール返却
 COMMAND, "Cmd_Db_Close", "RESULT"
 ,PARAM, SESSION, Text, "セッション別名", "default"
 ,PARAM, RESULT, Work, "実行結果", ""
 ,SEQUENCE, 010, Db_Close, "$SESSION$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [3/14] Db_Begin : トランザクション開始
+; [3/15] Db_Begin : トランザクション開始
 COMMAND, "Cmd_Db_Begin", "RESULT"
 ,PARAM, SESSION, Text, "セッション別名", "default"
 ,PARAM, ISOLATION, List, "分離レベル", "ReadCommitted", "ReadUncommitted", "RepeatableRead", "Serializable", "Snapshot"
@@ -27,21 +27,21 @@ COMMAND, "Cmd_Db_Begin", "RESULT"
 ,SEQUENCE, 010, Db_Begin, "$SESSION$", "$ISOLATION$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [4/14] Db_Commit : トランザクション確定
+; [4/15] Db_Commit : トランザクション確定
 COMMAND, "Cmd_Db_Commit", "RESULT"
 ,PARAM, SESSION, Text, "セッション別名", "default"
 ,PARAM, RESULT, Work, "実行結果", ""
 ,SEQUENCE, 010, Db_Commit, "$SESSION$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [5/14] Db_Rollback : トランザクション取り消し
+; [5/15] Db_Rollback : トランザクション取り消し
 COMMAND, "Cmd_Db_Rollback", "RESULT"
 ,PARAM, SESSION, Text, "セッション別名", "default"
 ,PARAM, RESULT, Work, "実行結果", ""
 ,SEQUENCE, 010, Db_Rollback, "$SESSION$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [6/14] Db_Lookup : 規格マスタ等から条件一致の 1 行を取得し指定セルへ横展開
+; [6/15] Db_Lookup : 規格マスタ等から条件一致の 1 行を取得し指定セルへ横展開
 COMMAND, "Cmd_Db_Lookup", "RESULT"
 ,PARAM, TABLE, Text, "参照テーブル名", "spec_master"
 ,PARAM, KEY_COL, Text, "検索キーカラム名", "part_no"
@@ -52,7 +52,7 @@ COMMAND, "Cmd_Db_Lookup", "RESULT"
 ,SEQUENCE, 010, Db_Lookup, "$TABLE$", "$KEY_COL$=@p1", "$KEY_VAL$", "$COLS$", "$OUT_CELL$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [7/14] Db_InsertRow : ヘッダ行と値行からノーコード 1 行登録 (退避キュー対応)
+; [7/15] Db_InsertRow : ヘッダ行と値行からノーコード 1 行登録 (退避キュー対応)
 COMMAND, "Cmd_Db_InsertRow", "RESULT"
 ,PARAM, TABLE, Text, "登録先テーブル名", "qc_results"
 ,PARAM, HDR_RANGE, Text, "カラム名セル範囲", "CmdParams!A16:E16"
@@ -62,7 +62,7 @@ COMMAND, "Cmd_Db_InsertRow", "RESULT"
 ,SEQUENCE, 010, Db_InsertRow, "$TABLE$", "$HDR_RANGE$", "$VAL_RANGE$", "$OFFLINE_Q$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [8/14] Db_Upsert : キー一致で更新・未存在で新規登録
+; [8/15] Db_Upsert : キー一致で更新・未存在で新規登録
 COMMAND, "Cmd_Db_Upsert", "RESULT"
 ,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
 ,PARAM, KEY_COL, Text, "一意キーカラム名", "serial_no"
@@ -72,7 +72,7 @@ COMMAND, "Cmd_Db_Upsert", "RESULT"
 ,SEQUENCE, 010, Db_Upsert, "$TABLE$", "$KEY_COL$", "$HDR_RANGE$", "$VAL_RANGE$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [9/14] Db_SelectToRange : テーブル・列・条件パラメータから SELECT を組み立て Excel へ一括展開
+; [9/15] Db_SelectToRange : テーブル・列・条件パラメータから SELECT を組み立て Excel へ一括展開
 COMMAND, "Cmd_Db_SelectToRange", "RESULT"
 ,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
 ,PARAM, COLS, Text, "取得カラム一覧 (* または列名)", "serial_no, part_no, volt_measured, judgement"
@@ -85,7 +85,7 @@ COMMAND, "Cmd_Db_SelectToRange", "RESULT"
 ,SEQUENCE, 010, Db_SelectToRange, "SELECT $COLS$ FROM $TABLE$ WHERE $KEY_COL$=@p1 ORDER BY $ORDER_COL$", "$OUT_CELL$", "$MAX_ROWS$", "ON", "$KEY_VAL$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [10/14] Db_Query : テーブル・列・条件パラメータから SELECT を組み立て 1 行照会
+; [10/15] Db_Query : テーブル・列・条件パラメータから SELECT を組み立て 1 行照会
 COMMAND, "Cmd_Db_Query", "RESULT"
 ,PARAM, TABLE, Text, "対象テーブル名", "qc_results"
 ,PARAM, COLS, Text, "取得カラム一覧", "serial_no, judgement, volt_measured"
@@ -95,7 +95,7 @@ COMMAND, "Cmd_Db_Query", "RESULT"
 ,SEQUENCE, 010, Db_Query, "SELECT $COLS$ FROM $TABLE$ WHERE $KEY_COL$=@p1", "$KEY_VAL$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [11/14] Db_Execute : テーブル・更新列・条件パラメータから UPDATE を組み立て実行
+; [11/15] Db_Execute : テーブル・更新列・条件パラメータから UPDATE を組み立て実行
 COMMAND, "Cmd_Db_Execute", "RESULT"
 ,PARAM, TABLE, Text, "更新テーブル名", "qc_results"
 ,PARAM, SET_COL, Text, "更新するカラム名", "judgement"
@@ -106,7 +106,7 @@ COMMAND, "Cmd_Db_Execute", "RESULT"
 ,SEQUENCE, 010, Db_Execute, "UPDATE $TABLE$ SET $SET_COL$=@p1 WHERE $KEY_COL$=@p2", "$SET_VAL$", "$KEY_VAL$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [12/14] Db_Scalar : 集計関数・対象列・条件パラメータから集計 SELECT を組み立て実行
+; [12/15] Db_Scalar : 集計関数・対象列・条件パラメータから集計 SELECT を組み立て実行
 COMMAND, "Cmd_Db_Scalar", "RESULT"
 ,PARAM, FUNC, List, "集計関数", "COUNT", "AVG", "MAX", "MIN", "SUM"
 ,PARAM, TARGET_COL, Text, "集計対象カラム (* または列名)", "*"
@@ -117,7 +117,7 @@ COMMAND, "Cmd_Db_Scalar", "RESULT"
 ,SEQUENCE, 010, Db_Scalar, "SELECT $FUNC$($TARGET_COL$) FROM $TABLE$ WHERE $KEY_COL$=@p1", "$KEY_VAL$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [13/14] Db_InsertBlob : 画像・波形・PDF ファイルをバイナリ保存
+; [13/15] Db_InsertBlob : 画像・波形・PDF ファイルをバイナリ保存
 COMMAND, "Cmd_Db_InsertBlob", "RESULT"
 ,PARAM, TABLE, Text, "保存先テーブル名", "evidences"
 ,PARAM, BLOB_COL, Text, "バイナリカラム名", "image_blob"
@@ -128,7 +128,7 @@ COMMAND, "Cmd_Db_InsertBlob", "RESULT"
 ,SEQUENCE, 010, Db_InsertBlob, "$TABLE$", "$BLOB_COL$", "$FILE_PATH$", "$KEY_COL$=@p1", "$KEY_VAL$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; [14/14] Db_SyncQueue : ローカル SQLite 退避キューの本番 DB 冪等再送
+; [14/15] Db_SyncQueue : ローカル退避キュー（DPAPI 暗号化 offline_queue.dat）の本番 DB 冪等再送
 COMMAND, "Cmd_Db_SyncQueue", "RESULT"
 ,PARAM, PROFILE, Text, "再送先プロファイル名", "Local_Factory_QC"
 ,PARAM, BATCH_SIZE, Text, "1回の再送件数上限", "100"
@@ -136,7 +136,15 @@ COMMAND, "Cmd_Db_SyncQueue", "RESULT"
 ,SEQUENCE, 010, Db_SyncQueue, "$PROFILE$", "$BATCH_SIZE$"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
-; --- [11b?11f] Db_Execute 用途別基本部品 (DELETE / DDL: パラメータから SQL 自動組み立て) ---
+; [15/15] Db_NativeSql : プロバイダ固有のネイティブ SQL / PRAGMA / ストアド等を直接実行
+COMMAND, "Cmd_Db_NativeSql", "RESULT"
+,PARAM, PROVIDER, Text, "対象プロバイダ (* で自動判定)", "sqlite"
+,PARAM, NATIVE_SQL, Text, "ネイティブ SQL 文", "PRAGMA journal_mode;"
+,PARAM, MODE, List, "実行モード", "Auto", "Query", "Scalar", "NonQuery"
+,PARAM, RESULT, Work, "実行結果", ""
+,SEQUENCE, 010, Db_NativeSql, "$PROVIDER$", "$NATIVE_SQL$", "$MODE$"
+,SEQUENCE, 020, Exit, "$RESULT$", 0
+; --- [11b-11f] Db_Execute 用途別基本部品 (DELETE / DDL: パラメータから SQL 自動組み立て) ---
 COMMAND, "Cmd_Db_Execute_Delete", "RESULT"
 ,PARAM, TABLE, Text, "削除対象テーブル名", "qc_results"
 ,PARAM, KEY_COL, Text, "条件キーカラム名", "serial_no"

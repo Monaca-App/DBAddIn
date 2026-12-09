@@ -128,7 +128,7 @@ sequenceDiagram
 
 * **実行トリガー**: `DB.Tests.exe` による自動回帰テストスイート実行
 * **有効化条件**: 一時ディレクトリ上で完結し、外部実 DB サーバ不要で実行可能であること
-* **検証結果出力**: 標準出力へ `ALL_DBADDIN_TESTS_PASSED=4` を出力し、異常時は `Trace.TraceError` および非 0 終了コードを記録
+* **検証結果出力**: 標準出力へ `ALL_DBADDIN_TESTS_PASSED=5` を出力し、異常時は `Trace.TraceError` および非 0 終了コードを記録
 
 ### テストケース一覧
 

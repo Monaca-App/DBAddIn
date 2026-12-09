@@ -8,8 +8,8 @@
       .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
       .lbl { font-size: 11px; fill: #334155; }
       .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
-      .tab { font-size: 11px; fill: #475569; }
-      .taba { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .tab { font-size: 10.5px; fill: #475569; }
+      .taba { font-size: 10.5px; font-weight: 700; fill: #0f766e; }
       .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
       .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
       .ok { font-size: 10px; font-weight: 700; fill: #15803d; }
@@ -30,102 +30,116 @@
   <text x="32" y="34" class="f title">プロパティ設定 — DBAddIn（DB 別独立アドオン・ライセンス管理タブ）</text>
   <text x="880" y="34" class="f lbl">✕</text>
 
-  <!-- Tabs (共通 5 タブ: 第 5 タブアクティブ) -->
-  <rect x="28" y="56" width="156" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="40" y="74" class="f tab">ファイル (シーケンス)</text>
-  <rect x="188" y="56" width="142" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="200" y="74" class="f tab">接続プロファイル</text>
-  <rect x="334" y="56" width="136" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="346" y="74" class="f tab">セキュリティ・監査</text>
-  <rect x="474" y="56" width="142" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="486" y="74" class="f tab">オフライン退避キュー</text>
-  <rect x="620" y="55" width="146" height="30" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
-  <rect x="621" y="55" width="144" height="3" rx="1.5" fill="#0d9488"/>
-  <text x="632" y="75" class="f taba">アドオン・ライセンス</text>
+  <!-- Tabs (番号付き 5 タブ: 第 5 タブアクティブ) -->
+  <rect x="28" y="56" width="140" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="98" y="74" text-anchor="middle" class="f tab">ファイル (シーケンス)</text>
+  <rect x="172" y="56" width="180" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="262" y="74" text-anchor="middle" class="f tab">1. 接続プロファイル (DPAPI)</text>
+  <rect x="356" y="56" width="144" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="428" y="74" text-anchor="middle" class="f tab">2. セキュリティ・監査</text>
+  <rect x="504" y="56" width="158" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="583" y="74" text-anchor="middle" class="f tab">3. オフライン退避キュー</text>
+  <rect x="666" y="55" width="212" height="30" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="667" y="55" width="210" height="3" rx="1.5" fill="#0d9488"/>
+  <text x="772" y="75" text-anchor="middle" class="f taba">4. DB 別アドオン・ライセンス管理</text>
 
   <!-- Panel -->
   <rect x="28" y="84" width="864" height="384" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="44" y="108" class="f sec">動的ロード済み DB アドオン ＆ ライセンス認証ステータス（IDbProviderAddon）</text>
+  <text x="44" y="108" class="f sec">動的ロード済み DB アドオン ＆ ライセンス認証ステータス（IDbProviderAddon・6 列一覧）</text>
 
-  <!-- Table Header -->
-  <rect x="44" y="118" width="832" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="54" y="134" class="f val">アドオン名</text>
-  <text x="204" y="134" class="f val">プラグイン DLL</text>
-  <text x="380" y="134" class="f val">DLL 導入</text>
-  <text x="466" y="134" class="f val">正規ライセンスファイル</text>
-  <text x="668" y="134" class="f val">認証ステータス</text>
-  <text x="794" y="134" class="f val">有効期限</text>
+  <!-- Table Header (6 列: プロバイダ ID / 対象データベース / アドオン DLL / DLL 状態 / ライセンスファイル / 認証状態) -->
+  <rect x="44" y="114" width="832" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="54" y="130" class="f val">プロバイダ ID</text>
+  <text x="150" y="130" class="f val">対象データベース</text>
+  <text x="296" y="130" class="f val">アドオン DLL</text>
+  <text x="480" y="130" class="f val">DLL 状態</text>
+  <text x="562" y="130" class="f val">ライセンスファイル</text>
+  <text x="752" y="130" class="f val">認証状態</text>
 
-  <!-- Rows -->
-  <rect x="44" y="142" width="832" height="28" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="54" y="160" class="mono val">DBAddIn_SQLite</text>
-  <text x="204" y="160" class="mono lbl">DbAnalysis.SQLite.dll</text>
-  <rect x="380" y="148" width="54" height="16" rx="3" fill="#dcfce7"/><text x="390" y="160" class="f ok">導入済</text>
-  <text x="466" y="160" class="mono lbl">DBAddIn_SQLite.License</text>
-  <rect x="668" y="148" width="76" height="16" rx="3" fill="#dcfce7"/><text x="678" y="160" class="f ok">✔ 正規有効</text>
-  <text x="794" y="160" class="mono lbl">永久 (一括)</text>
+  <!-- Rows (9 DB Providers) -->
+  <rect x="44" y="138" width="832" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="157" class="mono val">sqlite</text>
+  <text x="150" y="157" class="f lbl">SQLite 3</text>
+  <text x="296" y="157" class="mono lbl">DbAnalysis.SQLite.dll</text>
+  <rect x="480" y="145" width="54" height="16" rx="3" fill="#dcfce7"/><text x="490" y="157" class="f ok">導入済</text>
+  <text x="562" y="157" class="mono lbl">DBAddIn_SQLite.License</text>
+  <rect x="752" y="145" width="76" height="16" rx="3" fill="#dcfce7"/><text x="762" y="157" class="f ok">✔ 正規有効</text>
 
-  <rect x="44" y="170" width="832" height="28" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="54" y="188" class="mono val">DBAddIn_PostgreSQL</text>
-  <text x="204" y="188" class="mono lbl">DbAnalysis.PostgreSQL.dll</text>
-  <rect x="380" y="176" width="54" height="16" rx="3" fill="#dcfce7"/><text x="390" y="188" class="f ok">導入済</text>
-  <text x="466" y="188" class="mono lbl">DBAddIn_PostgreSQL.License</text>
-  <rect x="668" y="176" width="76" height="16" rx="3" fill="#dcfce7"/><text x="678" y="188" class="f ok">✔ 正規有効</text>
-  <text x="794" y="188" class="mono lbl">2027-11-30</text>
+  <rect x="44" y="168" width="832" height="30" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="54" y="187" class="mono val">access</text>
+  <text x="150" y="187" class="f lbl">Microsoft Access</text>
+  <text x="296" y="187" class="mono lbl">DbAnalysis.Access.dll</text>
+  <rect x="480" y="175" width="54" height="16" rx="3" fill="#dcfce7"/><text x="490" y="187" class="f ok">導入済</text>
+  <text x="562" y="187" class="mono lbl">DBAddIn_Access.License</text>
+  <rect x="752" y="175" width="96" height="16" rx="3" fill="#fef3c7"/><text x="760" y="187" class="f tr">⏱ 10分試用中</text>
 
-  <rect x="44" y="198" width="832" height="28" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="54" y="216" class="mono val">DBAddIn_SqlServer</text>
-  <text x="204" y="216" class="mono lbl">DbAnalysis.SqlServer.dll</text>
-  <rect x="380" y="204" width="54" height="16" rx="3" fill="#dcfce7"/><text x="390" y="216" class="f ok">導入済</text>
-  <text x="466" y="216" class="mono lbl">DBAddIn_SqlServer.License</text>
-  <rect x="668" y="204" width="108" height="16" rx="3" fill="#fef3c7"/><text x="676" y="216" class="f tr">⏱ 10分試用中</text>
-  <text x="794" y="216" class="mono lbl">残り 08:42</text>
+  <rect x="44" y="198" width="832" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="217" class="mono val">odbc</text>
+  <text x="150" y="217" class="f lbl">ODBC 汎用</text>
+  <text x="296" y="217" class="mono lbl">DbAnalysis.ODBC.dll</text>
+  <rect x="480" y="205" width="54" height="16" rx="3" fill="#dcfce7"/><text x="490" y="217" class="f ok">導入済</text>
+  <text x="562" y="217" class="mono lbl">DBAddIn_ODBC.License</text>
+  <rect x="752" y="205" width="96" height="16" rx="3" fill="#fef3c7"/><text x="760" y="217" class="f tr">⏱ 10分試用中</text>
 
-  <rect x="44" y="226" width="832" height="28" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="54" y="244" class="mono val">DBAddIn_ODBC</text>
-  <text x="204" y="244" class="mono lbl">DbAnalysis.ODBC.dll</text>
-  <rect x="380" y="232" width="54" height="16" rx="3" fill="#dcfce7"/><text x="390" y="244" class="f ok">導入済</text>
-  <text x="466" y="244" class="mono lbl">DBAddIn_ODBC.License</text>
-  <rect x="668" y="232" width="108" height="16" rx="3" fill="#fef3c7"/><text x="676" y="244" class="f tr">⏱ 10分試用中</text>
-  <text x="794" y="244" class="mono lbl">残り 08:42</text>
+  <rect x="44" y="228" width="832" height="30" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="54" y="247" class="mono val">sqlserver</text>
+  <text x="150" y="247" class="f lbl">SQL Server</text>
+  <text x="296" y="247" class="mono lbl">DbAnalysis.SqlServer.dll</text>
+  <rect x="480" y="235" width="54" height="16" rx="3" fill="#dcfce7"/><text x="490" y="247" class="f ok">導入済</text>
+  <text x="562" y="247" class="mono lbl">DBAddIn_SqlServer.License</text>
+  <rect x="752" y="235" width="96" height="16" rx="3" fill="#fef3c7"/><text x="760" y="247" class="f tr">⏱ 10分試用中</text>
 
-  <rect x="44" y="254" width="832" height="28" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="54" y="272" class="mono lbl">DBAddIn_MySQL</text>
-  <text x="204" y="272" class="mono lbl">DbAnalysis.MySQL.dll</text>
-  <rect x="380" y="260" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="390" y="272" class="f no">未導入</text>
-  <text x="466" y="272" class="mono lbl">DBAddIn_MySQL.License</text>
-  <text x="674" y="272" class="f no">―</text>
-  <text x="794" y="272" class="f no">―</text>
+  <rect x="44" y="258" width="832" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="277" class="mono val">postgresql</text>
+  <text x="150" y="277" class="f lbl">PostgreSQL</text>
+  <text x="296" y="277" class="mono lbl">DbAnalysis.PostgreSQL.dll</text>
+  <rect x="480" y="265" width="54" height="16" rx="3" fill="#dcfce7"/><text x="490" y="277" class="f ok">導入済</text>
+  <text x="562" y="277" class="mono lbl">DBAddIn_PostgreSQL.License</text>
+  <rect x="752" y="265" width="76" height="16" rx="3" fill="#dcfce7"/><text x="762" y="277" class="f ok">✔ 正規有効</text>
 
-  <rect x="44" y="282" width="832" height="28" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="54" y="300" class="mono lbl">DBAddIn_Oracle</text>
-  <text x="204" y="300" class="mono lbl">DbAnalysis.Oracle.dll</text>
-  <rect x="380" y="288" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="390" y="300" class="f no">未導入</text>
-  <text x="466" y="300" class="mono lbl">DBAddIn_Oracle.License</text>
-  <text x="674" y="300" class="f no">―</text>
-  <text x="794" y="300" class="f no">―</text>
+  <rect x="44" y="288" width="832" height="30" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="54" y="307" class="mono lbl">mysql</text>
+  <text x="150" y="307" class="f lbl">MySQL / MariaDB</text>
+  <text x="296" y="307" class="mono lbl">DbAnalysis.MySQL.dll</text>
+  <rect x="480" y="295" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="490" y="307" class="f no">未導入</text>
+  <text x="562" y="307" class="mono lbl">DBAddIn_MySQL.License</text>
+  <text x="758" y="307" class="f no">―</text>
 
-  <rect x="44" y="310" width="832" height="28" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="54" y="328" class="mono lbl">DBAddIn_Access / DuckDB / InfluxDB</text>
-  <text x="274" y="328" class="mono lbl">(その他拡張アドオン)</text>
-  <rect x="380" y="316" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="390" y="328" class="f no">未導入</text>
-  <text x="466" y="328" class="mono lbl">DBAddIn_&lt;Db&gt;.License</text>
-  <text x="674" y="328" class="f no">―</text>
-  <text x="794" y="328" class="f no">―</text>
+  <rect x="44" y="318" width="832" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="337" class="mono lbl">oracle</text>
+  <text x="150" y="337" class="f lbl">Oracle Database</text>
+  <text x="296" y="337" class="mono lbl">DbAnalysis.Oracle.dll</text>
+  <rect x="480" y="325" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="490" y="337" class="f no">未導入</text>
+  <text x="562" y="337" class="mono lbl">DBAddIn_Oracle.License</text>
+  <text x="758" y="337" class="f no">―</text>
 
-  <!-- Info Box -->
-  <rect x="44" y="354" width="832" height="58" rx="5" fill="#f0fdfa" stroke="#5eead4"/>
-  <text x="58" y="374" class="f val" style="fill:#0f766e;">選択購入型アドオン方式（RSA-2048 署名 ＋ PC名・ユーザー名ノードロック）</text>
-  <text x="58" y="394" class="f lbl">※ 未保有アドオンは起動から 10 分間試用可能（超過後は未保有 DB のコマンドのみ "NOP" スルー。保有済 DB は継続動作）。</text>
+  <rect x="44" y="348" width="832" height="30" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="54" y="367" class="mono lbl">duckdb</text>
+  <text x="150" y="367" class="f lbl">DuckDB</text>
+  <text x="296" y="367" class="mono lbl">DbAnalysis.DuckDB.dll</text>
+  <rect x="480" y="355" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="490" y="367" class="f no">未導入</text>
+  <text x="562" y="367" class="mono lbl">DBAddIn_DuckDB.License</text>
+  <text x="758" y="367" class="f no">―</text>
 
-  <rect x="44" y="424" width="176" height="30" rx="4" fill="#2563eb"/>
-  <text x="58" y="443" class="f hud">📂 ライセンスフォルダを開く</text>
-  <rect x="230" y="424" width="136" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="248" y="443" class="f btn">🔄 再スキャン</text>
+  <rect x="44" y="378" width="832" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="397" class="mono lbl">influxdb</text>
+  <text x="150" y="397" class="f lbl">InfluxDB</text>
+  <text x="296" y="397" class="mono lbl">DbAnalysis.InfluxDB.dll</text>
+  <rect x="480" y="385" width="54" height="16" rx="3" fill="#f1f5f9"/><text x="490" y="397" class="f no">未導入</text>
+  <text x="562" y="397" class="mono lbl">DBAddIn_InfluxDB.License</text>
+  <text x="758" y="397" class="f no">―</text>
+
+  <!-- Bottom Action Bar (再スキャン / ライセンスフォルダを開く) -->
+  <rect x="44" y="420" width="832" height="38" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="56" y="426" width="112" height="26" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="112" y="443" text-anchor="middle" class="f btn" style="fill:#0f766e;">↻ 再スキャン</text>
+  <rect x="178" y="426" width="186" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="271" y="443" text-anchor="middle" class="f btn">📁 ライセンスフォルダを開く</text>
+  <text x="380" y="443" class="f" style="font-size:10px;fill:#64748b;">アドオン DLL / .License ファイル配置後、「再スキャン」で即時認識</text>
 
   <!-- Footer -->
-  <rect x="694" y="482" width="94" height="30" rx="4" fill="#0d9488"/>
-  <text x="731" y="501" class="f hud">OK</text>
+  <rect x="668" y="482" width="120" height="30" rx="4" fill="#0d9488"/>
+  <text x="728" y="501" text-anchor="middle" class="f hud">保存して閉じる</text>
   <rect x="798" y="482" width="94" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="816" y="501" class="f btn">キャンセル</text>
+  <text x="845" y="501" text-anchor="middle" class="f btn">キャンセル</text>
 </svg>

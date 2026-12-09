@@ -29,12 +29,13 @@
   <!-- 背景 -->
   <rect x="0" y="0" width="940" height="510" fill="#F8FAFC" rx="10" />
 
-  <!-- DBコマンドパラメータ編集ウィンドウ (CommonStandardEditForm 標準 552 x 452, ControlBox=false) -->
+  <!-- DBコマンドパラメータ編集ウィンドウ (CommonStandardEditForm 標準 552 x 452, ControlBox=true) -->
   <g transform="translate(24, 28)" filter="url(#winShadow)">
     <rect x="0" y="0" width="552" height="452" rx="6" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.5" />
     <path d="M 0 6 Q 0 0 6 0 L 546 0 Q 552 0 552 6 L 552 30 L 0 30 Z" fill="url(#titleGrad)" />
     <text x="14" y="20" class="ui" font-size="13" font-weight="700" fill="#FFFFFF">DB コマンドパラメータ編集</text>
-    <text x="410" y="20" class="ui" font-size="10.5" fill="#CCFBF1">※左端「終了」で閉じる設計</text>
+    <rect x="524" y="6" width="20" height="18" rx="3" fill="#0F766E" stroke="#99F6E4" stroke-width="0.8" />
+    <text x="534" y="19" text-anchor="middle" class="ui" font-size="12" font-weight="700" fill="#FFFFFF">✕</text>
 
     <!-- 上段バー (ツールバー5要素: 閉じる | 再読込 コピー | 実行 全表示切替 + 右側コマンド選択コンボ) -->
     <rect x="1" y="30" width="550" height="40" fill="url(#toolGrad)" stroke="#CBD5E1" stroke-width="1" />
@@ -137,16 +138,16 @@
 
   <!-- 右側解説ボックス -->
   <rect x="598" y="28" width="320" height="452" class="callout-box" />
-  <text x="614" y="52" class="callout-title">① 上部ツールバー（全7要素・標準共通）</text>
-  <text x="614" y="70" class="callout-txt">・終了（扉）：編集値を保持して画面を閉じる</text>
-  <text x="614" y="88" class="callout-txt">・新規／追加：結果表示枠の内容を新規保存・追記</text>
-  <text x="614" y="106" class="callout-txt">・実行▶／▼：単発テスト実行・メニューから選択</text>
-  <text x="614" y="124" class="callout-txt">・停止■：実行中クエリ・ウェイトの強制中断</text>
-  <text x="614" y="142" class="callout-txt">・鍵アイコン：Hide（非公開）コマンドの表示切替</text>
+  <text x="614" y="52" class="callout-title">① 上部ツールバー（実 5 要素）</text>
+  <text x="614" y="70" class="callout-txt">・閉じる（扉）：編集値を保持して画面を閉じる</text>
+  <text x="614" y="88" class="callout-txt">・再読込：シート現在行のコマンド・引数を再取得</text>
+  <text x="614" y="106" class="callout-txt">・TSV コピー：結果表示枠をクリップボードへコピー</text>
+  <text x="614" y="124" class="callout-txt">・実行▶：単発 DB コマンドのテスト実行</text>
+  <text x="614" y="142" class="callout-txt">・全表示切替（虫眼鏡）：全コマンド表示切替</text>
 
   <text x="614" y="176" class="callout-title">② コマンド選択コンボボックス</text>
   <text x="614" y="194" class="callout-txt">・プロパティ「ファイル (シーケンス)」登録 CSV</text>
-  <text x="614" y="210" class="callout-txt">  および標準 14 DB コマンドから選択できます。</text>
+  <text x="614" y="210" class="callout-txt">  および標準 15 DB コマンドから選択できます。</text>
 
   <text x="614" y="242" class="callout-title">③ パラメータ入力枠（5段スロット）</text>
   <text x="614" y="260" class="callout-txt">・左枠にパラメータ表示名、右枠に直接入力と</text>
@@ -159,7 +160,7 @@
 
   <text x="614" y="400" class="callout-title">⑤ 単発実行 結果プレビュー枠</text>
   <text x="614" y="418" class="callout-txt">・結果格納先キーの表示名と取得データを確認可能。</text>
-  <text x="614" y="436" class="callout-txt">※誤操作防止のため右上「×」ボタンは非表示です。</text>
+  <text x="614" y="436" class="callout-txt">※右上「×」ボタン（ControlBox=true）からも閉じられます。</text>
 
   <!-- 番号バッジ -->
   <g>

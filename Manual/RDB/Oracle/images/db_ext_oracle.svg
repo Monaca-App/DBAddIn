@@ -21,14 +21,18 @@
   <text x="28" y="32" class="f title">DB プロパティ設定 — [ORACLE] 拡張（Oracle Database (Managed)）</text>
   <text x="726" y="32" class="f lbl">✕</text>
 
-  <rect x="28" y="54" width="136" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="38" y="71" class="f lbl">1. 接続プロファイル</text>
-  <rect x="168" y="54" width="128" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="178" y="71" class="f lbl">2. セキュリティ監査</text>
-  <rect x="300" y="54" width="126" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="310" y="71" class="f lbl">3. オフライン退避</text>
-  <rect x="430" y="54" width="144" height="26" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="444" y="71" class="f val" style="fill:#0f766e;">[ORACLE] 拡張</text>
+  <rect x="28" y="54" width="106" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="81" y="71" text-anchor="middle" class="f lbl" style="font-size:9.5px;">ファイル(シーケンス)</text>
+  <rect x="137" y="54" width="108" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="191" y="71" text-anchor="middle" class="f lbl" style="font-size:9.5px;">1. 接続プロファイル</text>
+  <rect x="248" y="54" width="110" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="303" y="71" text-anchor="middle" class="f lbl" style="font-size:9.5px;">2. セキュリティ・監査</text>
+  <rect x="361" y="54" width="100" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="411" y="71" text-anchor="middle" class="f lbl" style="font-size:9.5px;">3. オフライン退避</text>
+  <rect x="464" y="54" width="96" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="512" y="71" text-anchor="middle" class="f lbl" style="font-size:9.5px;">4. アドオン管理</text>
+  <rect x="563" y="54" width="169" height="26" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="647" y="71" text-anchor="middle" class="f val" style="font-size:10px;fill:#0f766e;">[ORACLE] 拡張</text>
 
   <rect x="28" y="79" width="704" height="256" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
 
@@ -42,12 +46,12 @@
   <rect x="44" y="210" width="672" height="94" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
   <text x="58" y="230" class="f sec">SQL 方言アダプタ出力プレビュー（拡張側実装）</text>
   <line x1="44" y1="238" x2="716" y2="238" stroke="#99f6e4"/>
-  <text x="60" y="262" class="mono val" style="fill:#0f766e;">LIMIT : SELECT * FROM &quot;qc_results&quot; FETCH FIRST 50 ROWS ONLY</text>
-  <text x="60" y="286" class="f lbl">※ パラメータ化 SQL・UPSERT 方言変換・DbEmulator 変換パイプラインを拡張 DLL 側で提供</text>
+  <text x="60" y="262" class="mono val" style="font-size:10.5px;fill:#0f766e;">LIMIT : SELECT * FROM &quot;qc_results&quot; FETCH FIRST 50 ROWS ONLY</text>
+  <text x="60" y="286" class="mono val" style="font-size:10.5px;fill:#0f766e;">UPSERT: MERGE INTO &quot;qc_results&quot; t USING (...) s ON (t.&quot;id&quot;=s.&quot;id&quot;) WHEN MATCHED ...</text>
 
 
-  <rect x="520" y="346" width="114" height="28" rx="4" fill="#0d9488"/>
-  <text x="577" y="364" text-anchor="middle" class="f" style="font-size:11.5px;font-weight:700;fill:#ffffff;">OK (設定反映)</text>
+  <rect x="514" y="346" width="120" height="28" rx="4" fill="#0d9488"/>
+  <text x="574" y="364" text-anchor="middle" class="f" style="font-size:11.5px;font-weight:700;fill:#ffffff;">保存して閉じる</text>
   <rect x="642" y="346" width="90" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="687" y="364" text-anchor="middle" class="f btn">キャンセル</text>
 </svg>

@@ -1,3 +1,8 @@
+; ==============================================================================
+; DB Macro Script: DB_CreateSchema_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 ; ======================================================================
 ; [2. 基本コマンドの呼び出しによる スキーマ定義]
 ; 事前登録: DB_All14Commands_Sample.csv (基本コマンド Cmd_Db_*) を併用
@@ -9,6 +14,7 @@ COMMAND, "DB_Schema_CreateTable", "RESULT"
 ,PARAM, TABLE, Text, "テーブル名", "qc_results"
 ,PARAM, PK_COL, Text, "主キー定義", "id INTEGER PRIMARY KEY AUTOINCREMENT"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_CreateTable", "$TABLE$", "TABLE", "$PK_COL$", "PK_COL"
 ,SEQUENCE, 020, Call, "Cmd_Db_Execute_CreateTable"
 ,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_CreateTable", "RESULT", "RESULT"
@@ -20,6 +26,7 @@ COMMAND, "DB_Schema_AddColumn", "RESULT"
 ,PARAM, DATA_TYPE, List, "共通論理データ型", "Text", "Int", "Decimal", "DateTime", "Blob", "Bool"
 ,PARAM, CONSTRAINT, Text, "制約・既定値 (任意)", "NOT NULL DEFAULT ''"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_AddColumn", "$TABLE$", "TABLE", "$COL_NAME$", "COL_NAME", "$DATA_TYPE$", "DATA_TYPE", "$CONSTRAINT$", "CONSTRAINT"
 ,SEQUENCE, 020, Call, "Cmd_Db_Execute_AddColumn"
 ,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_AddColumn", "RESULT", "RESULT"
@@ -29,6 +36,7 @@ COMMAND, "DB_Schema_DropColumn", "RESULT"
 ,PARAM, TABLE, Text, "テーブル名", "qc_results"
 ,PARAM, COL_NAME, Text, "削除するカラム名", "inspected_at"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_DropColumn", "$TABLE$", "TABLE", "$COL_NAME$", "COL_NAME"
 ,SEQUENCE, 020, Call, "Cmd_Db_Execute_DropColumn"
 ,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_DropColumn", "RESULT", "RESULT"
@@ -39,6 +47,7 @@ COMMAND, "DB_Schema_CreateIndex", "RESULT"
 ,PARAM, TABLE, Text, "テーブル名", "qc_results"
 ,PARAM, COL_EXPR, Text, "対象カラム式", "serial_no"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Execute_CreateIndex", "$IDX_NAME$", "IDX_NAME", "$TABLE$", "TABLE", "$COL_EXPR$", "COL_EXPR"
 ,SEQUENCE, 020, Call, "Cmd_Db_Execute_CreateIndex"
 ,SEQUENCE, 030, Param_Get, "Cmd_Db_Execute_CreateIndex", "RESULT", "RESULT"
@@ -49,6 +58,7 @@ COMMAND, "DB_Schema_Build_QcResults", "RESULT"
 ,PARAM, PROFILE, Text, "接続プロファイル", "Local_Factory_QC"
 ,PARAM, TABLE, Text, "作成テーブル名", "qc_results"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Open", "$PROFILE$", "PROFILE", "default", "SESSION"
 ,SEQUENCE, 020, Call, "Cmd_Db_Open"
 ,SEQUENCE, 030, Param_Set, "Cmd_Db_Begin", "default", "SESSION", "ReadCommitted", "ISOLATION"

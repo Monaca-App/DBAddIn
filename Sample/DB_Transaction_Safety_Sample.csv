@@ -1,3 +1,8 @@
+; ==============================================================================
+; DB Macro Script: DB_Transaction_Safety_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 ; ======================================================================
 ; [4. 基本コマンドの呼び出しによる トランザクション]
 ; 事前登録: DB_All14Commands_Sample.csv (基本コマンド Cmd_Db_*) を併用
@@ -11,6 +16,7 @@ COMMAND, "DB_Tx_CommitBatch", "RESULT"
 ,PARAM, HDR_RANGE, Text, "ヘッダセル範囲", "CmdParams!A16:E16"
 ,PARAM, VAL_RANGE, Text, "値セル範囲", "CmdParams!A17:E17"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Begin", "default", "SESSION", "ReadCommitted", "ISOLATION"
 ,SEQUENCE, 020, Call, "Cmd_Db_Begin"
 ,SEQUENCE, 030, Param_Set, "Cmd_Db_InsertRow", "qc_results", "TABLE", "$HDR_RANGE$", "HDR_RANGE", "$VAL_RANGE$", "VAL_RANGE", "OFF", "OFFLINE_Q"
@@ -28,6 +34,7 @@ COMMAND, "DB_Tx_RollbackDemo", "RESULT"
 ,PARAM, HDR_RANGE, Text, "ヘッダセル範囲", "CmdParams!A16:E16"
 ,PARAM, VAL_RANGE, Text, "値セル範囲", "CmdParams!A17:E17"
 ,PARAM, RESULT, Work, "実行結果(件数0)", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Begin", "default", "SESSION", "ReadCommitted", "ISOLATION"
 ,SEQUENCE, 020, Call, "Cmd_Db_Begin"
 ,SEQUENCE, 030, Param_Set, "Cmd_Db_InsertRow", "qc_results", "TABLE", "$HDR_RANGE$", "HDR_RANGE", "$VAL_RANGE$", "VAL_RANGE", "OFF", "OFFLINE_Q"
@@ -43,6 +50,7 @@ COMMAND, "DB_Safety_ReadOnlyCheck", "RESULT"
 ; [Read-Only ガード検証] 閲覧専用プロファイルへの更新ブロック結果を Param_Get で回収
 ,PARAM, RO_PROFILE, Text, "閲覧専用プロファイル (Read-Only ON)", "MES_SqlServer_ReadOnly"
 ,PARAM, RESULT, Work, "実行結果(ブロック確認)", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_Open", "$RO_PROFILE$", "PROFILE", "ro_check", "SESSION"
 ,SEQUENCE, 020, Call, "Cmd_Db_Open"
 ,SEQUENCE, 030, Param_Set, "Cmd_Db_Execute", "qc_results", "TABLE", "judgement", "SET_COL", "NG", "SET_VAL", "serial_no", "KEY_COL", "DUMMY_NEVER_UPDATED", "KEY_VAL"
@@ -57,6 +65,7 @@ COMMAND, "DB_Safety_SyncQueue", "RESULT"
 ,PARAM, PROFILE, Text, "再送先プロファイル", "Local_Factory_QC"
 ,PARAM, BATCH_SIZE, Text, "1回の再送件数上限", "100"
 ,PARAM, RESULT, Work, "同期結果", ""
+
 ,SEQUENCE, 010, Param_Set, "Cmd_Db_SyncQueue", "$PROFILE$", "PROFILE", "$BATCH_SIZE$", "BATCH_SIZE"
 ,SEQUENCE, 020, Call, "Cmd_Db_SyncQueue"
 ,SEQUENCE, 030, Param_Get, "Cmd_Db_SyncQueue", "RESULT", "RESULT"

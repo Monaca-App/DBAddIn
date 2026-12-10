@@ -1,8 +1,14 @@
-ï»¿COMMAND, "DB_FactoryQC_Traceability", "RESULT"
-; æ¤œæŸ»å·¥ç¨‹ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£ä¸€æ°—é€šè²«ã‚µãƒ³ãƒ—ãƒ«ï¼ˆè¦æ ¼ç…§ä¼š -> çµæœç™»éŒ² -> é€€é¿åŒæœŸ -> é›†è¨ˆå±•é–‹ï¼‰
-,PARAM, PROFILE, Text, "æ¥ç¶šãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«", "Local_Factory_QC"
-,PARAM, SN, Text, "ã‚·ãƒªã‚¢ãƒ«ç•ªå·", "SN-20261204-0001"
-,PARAM, PART_NO, Text, "å“ç•ª", "MNC-2026A"
+; ==============================================================================
+; DB Macro Script: DB_FactoryQC_Traceability
+; ¶¬AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
+COMMAND, "DB_FactoryQC_Traceability", "RESULT"
+; ŒŸ¸H’öƒgƒŒ[ƒTƒrƒŠƒeƒBˆê‹C’ÊŠÑƒTƒ“ƒvƒ‹i‹KŠiÆ‰ï -> Œ‹‰Ê“o˜^ -> ‘Ş”ğ“¯Šú -> WŒv“WŠJj
+,PARAM, PROFILE, Text, "Ú‘±ƒvƒƒtƒ@ƒCƒ‹", "Local_Factory_QC"
+,PARAM, SN, Text, "ƒVƒŠƒAƒ‹”Ô†", "SN-20261204-0001"
+,PARAM, PART_NO, Text, "•i”Ô", "MNC-2026A"
+
 ,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
 ,SEQUENCE, 020, Db_Lookup, "spec_master", "part_no=@p1", "$PART_NO$", "lower_limit,upper_limit", "C5"
 ,SEQUENCE, 030, Db_Begin, "default", "ReadCommitted"

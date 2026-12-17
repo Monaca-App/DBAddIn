@@ -1,0 +1,17 @@
+; ==============================================================================
+; DB Macro Script: DB_SpcControlChart_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象システム: DBAddIn 取得データ管理図 (UCL/LCL) グラフ自動連動サンプル
+; ==============================================================================
+
+COMMAND, "DB_SpcControlChart_Sample", "RESULT"
+; ロット測定実績を Excel シートへ抽出し管理図 (平均・σ・UCL/LCL) グラフ生成の元表を作成する
+,PARAM, PROFILE, Text, "接続プロファイル", "Local_Factory_QC"
+,PARAM, SELECT_SQL, Text, "抽出クエリ", "SELECT serial_no, part_no, volt_measured, judgement FROM qc_inspections LIMIT 50"
+,PARAM, OUT_CELL, Text, "結果展開先セル", "G12"
+,PARAM, MAX_ROWS, Number, "最大取得行数", "50"
+
+,SEQUENCE, 010, Db_Open, "$", "default"
+,SEQUENCE, 020, Db_SelectToRange, "$", "$", "$", "ON"
+,SEQUENCE, 030, Db_Close, "default"
+,SEQUENCE, 040, Exit

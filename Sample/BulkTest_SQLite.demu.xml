@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DbEmulatorConfig>
+  <Channel Name="BulkTest_SQLite_Channel" Mode="VirtualInMemory" BindAddress="127.0.0.1" Port="15411" SourceDialect="Sqlite" TargetDialect="Sqlite" BackendProfileName="BulkTest_SQLite" PresetName="Factory_QC" AccessArch="Auto" />
+</DbEmulatorConfig>

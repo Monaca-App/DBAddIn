@@ -1,0 +1,18 @@
+; ==============================================================================
+; DB Macro Script: DB_AutoSchema_Setup_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象システム: DBAddIn スキーマ差分チェック・CREATE TABLE 安全生成後データ記録検証
+; ==============================================================================
+
+COMMAND, "DB_AutoSchema_Setup_Sample", "RESULT"
+; DbAutoSchemaDialog で安全生成したテーブルへ初期測定データを登録し SELECT 確認する
+,PARAM, PROFILE, Text, "接続プロファイル", "Local_Factory_QC"
+,PARAM, TABLE_NAME, Text, "作成済みテーブル名", "qc_inspections"
+,PARAM, HEADER_RANGE, Text, "見出し行セル範囲", "SchemaDef!B2:G2"
+,PARAM, VALUE_RANGE, Text, "初期値セル範囲", "SchemaDef!B3:G3"
+
+,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
+,SEQUENCE, 020, Db_InsertRow, "$TABLE_NAME$", "$HEADER_RANGE$", "$VALUE_RANGE$", "ON"
+,SEQUENCE, 030, Db_SelectToRange, "SELECT serial_no, part_no, volt_measured, retry_count, is_pass, inspected_at FROM qc_inspections LIMIT 20", "G12", "20", "ON"
+,SEQUENCE, 040, Db_Close, "default"
+,SEQUENCE, 050, Exit

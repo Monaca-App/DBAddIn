@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 610" width="940" height="610">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sec { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 10.8px; fill: #334155; }
+      .val { font-size: 10.8px; font-weight: 600; fill: #0f172a; }
+      .btnw { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .prev { font-size: 9.8px; fill: #1e293b; }
+      .note { font-size: 10.3px; fill: #334155; }
+      .note-b { font-size: 10.3px; font-weight: 700; fill: #1e40af; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="940" height="610" fill="#eef2f6"/>
+
+  <!-- Wizard Dialog -->
+  <rect x="16" y="14" width="654" height="580" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M24,14 H662 A8,8 0 0 1 670,22 V44 H16 V22 A8,8 0 0 1 24,14 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="44" x2="670" y2="44" stroke="#cbd5e1"/>
+  <text x="30" y="33" class="f title">測定データ記録シート新規作成ウィザード</text>
+  <text x="650" y="33" text-anchor="middle" class="f lbl">×</text>
+
+  <!-- 1. Header Description -->
+  <text x="28" y="64" class="f" style="font-size:10.8px;font-weight:700;fill:#1e40af;">DB 接続（Db_Open）＋ 測定値登録（Db_InsertRow）＋ 最新結果表（Db_SelectToRange）＋ 切断（Db_Close）を</text>
+  <text x="28" y="80" class="f" style="font-size:10.8px;font-weight:700;fill:#1e40af;">備えたトレーサビリティ記録シートを新規作成します。</text>
+
+  <!-- 2. Basic Settings -->
+  <text x="28" y="106" class="f lbl">DB 接続プロファイル:</text>
+  <rect x="180" y="91" width="476" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="190" y="106" class="mono val">Local_Factory_QC</text>
+  <text x="642" y="106" class="f lbl">▼</text>
+
+  <text x="28" y="134" class="f lbl">新規シート名:</text>
+  <rect x="180" y="119" width="476" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="190" y="134" class="f val">測定データ記録</text>
+
+  <text x="28" y="162" class="f lbl">対象テーブル名:</text>
+  <rect x="180" y="147" width="476" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="190" y="162" class="mono val">qc_inspections</text>
+  <text x="642" y="162" class="f lbl">▼</text>
+
+  <text x="28" y="191" class="f lbl">動作オプション:</text>
+  <!-- Checkbox 1: Offline Queue -->
+  <rect x="180" y="179" width="14" height="14" rx="2" fill="#2563eb" stroke="#2563eb"/>
+  <text x="187" y="190" text-anchor="middle" class="f btnw" style="font-size:10px;">✓</text>
+  <text x="200" y="191" class="f lbl">オフライン退避キュー有効 (ON)</text>
+
+  <!-- NumericUpDown: Max Rows -->
+  <text x="378" y="191" class="f lbl">結果表最大行数:</text>
+  <rect x="468" y="176" width="66" height="21" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="492" y="191" class="mono val">50</text>
+  <text x="523" y="190" class="f" style="font-size:9px;fill:#64748b;">▲▼</text>
+
+  <!-- Checkbox 2: SPC Control Chart -->
+  <rect x="180" y="203" width="14" height="14" rx="2" fill="#2563eb" stroke="#2563eb"/>
+  <text x="187" y="214" text-anchor="middle" class="f btnw" style="font-size:10px;">✓</text>
+  <text x="200" y="215" class="f val" style="fill:#0369a1;">管理図 (UCL/LCL) グラフ自動連動</text>
+  <rect x="404" y="201" width="136" height="18" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="472" y="213" text-anchor="middle" class="f" style="font-size:9.5px;font-weight:700;fill:#0369a1;">SPC 管理図同時生成</text>
+
+  <!-- 3. Columns to Record GroupBox -->
+  <rect x="28" y="232" width="628" height="120" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="224" width="388" height="16" fill="#ffffff"/>
+  <text x="44" y="236" class="f sec">記録するカラム一覧（チェックした列を入力行・INSERT・SELECT へ反映）</text>
+
+  <!-- MultiColumn CheckedListBox -->
+  <rect x="38" y="246" width="608" height="62" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <!-- Col 1 -->
+  <rect x="50" y="256" width="13" height="13" rx="2" fill="#2563eb"/>
+  <text x="56.5" y="266" text-anchor="middle" class="f btnw" style="font-size:9.5px;">✓</text>
+  <text x="70" y="267" class="mono val">serial_no</text>
+
+  <rect x="50" y="280" width="13" height="13" rx="2" fill="#2563eb"/>
+  <text x="56.5" y="290" text-anchor="middle" class="f btnw" style="font-size:9.5px;">✓</text>
+  <text x="70" y="291" class="mono val">judgement</text>
+
+  <!-- Col 2 -->
+  <rect x="228" y="256" width="13" height="13" rx="2" fill="#2563eb"/>
+  <text x="234.5" y="266" text-anchor="middle" class="f btnw" style="font-size:9.5px;">✓</text>
+  <text x="248" y="267" class="mono val">part_no</text>
+
+  <rect x="228" y="280" width="13" height="13" rx="2" fill="#2563eb"/>
+  <text x="234.5" y="290" text-anchor="middle" class="f btnw" style="font-size:9.5px;">✓</text>
+  <text x="248" y="291" class="mono val">inspected_at</text>
+
+  <!-- Col 3 -->
+  <rect x="406" y="256" width="13" height="13" rx="2" fill="#2563eb"/>
+  <text x="412.5" y="266" text-anchor="middle" class="f btnw" style="font-size:9.5px;">✓</text>
+  <text x="426" y="267" class="mono val">volt_measured</text>
+
+  <!-- Custom Column Row -->
+  <text x="38" y="334" class="f lbl">カスタム列名:</text>
+  <rect x="116" y="317" width="210" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="124" y="333" class="mono" style="font-size:10px;fill:#94a3b8;">例: operator_id</text>
+  <rect x="334" y="317" width="102" height="25" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="385" y="333" text-anchor="middle" class="f lbl">+ カラム追加</text>
+  <rect x="444" y="317" width="100" height="25" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="494" y="333" text-anchor="middle" class="f lbl">推奨列に戻す</text>
+
+  <!-- 4. Generated Sheet Preview GroupBox -->
+  <rect x="28" y="362" width="628" height="182" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="354" width="160" height="16" fill="#ffffff"/>
+  <text x="44" y="366" class="f sec">生成シート構成プレビュー</text>
+
+  <rect x="38" y="374" width="608" height="160" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="48" y="391" class="mono prev">■ 新規シート名 : 測定データ記録</text>
+  <text x="48" y="405" class="mono prev">■ 接続プロファイル : Local_Factory_QC  /  対象テーブル : qc_inspections</text>
+  <text x="48" y="419" class="mono prev">■ 記録カラム (5 列) : serial_no, part_no, volt_measured, judgement, inspected_at</text>
+  <text x="48" y="433" class="mono prev">■ 入力エリア : ヘッダ=測定データ記録!B5:F5 / 値=測定データ記録!B6:F6</text>
+  <text x="48" y="447" class="mono prev">■ 結果展開先 : 測定データ記録!B19</text>
+  <text x="48" y="461" class="mono prev" style="fill:#0369a1;font-weight:700;">■ 管理図連動 : ON（平均・σ・UCL/LCL テーブル ＆ 折れ線グラフ自動生成）</text>
+  <text x="48" y="476" class="mono prev" style="fill:#475569;">--- 自動配置シーケンス (4 ステップ) ---</text>
+  <text x="48" y="490" class="mono prev">  1. Db_Open (Local_Factory_QC | default)</text>
+  <text x="48" y="504" class="mono prev">  2. Db_InsertRow (qc_inspections | 測定データ記録!B5:F5 | 測定データ記録!B6:F6 | ON)</text>
+  <text x="48" y="518" class="mono prev">  3. Db_SelectToRange (SELECT serial_no, ... FROM qc_inspections ... | 50 | ON)</text>
+  <text x="48" y="531" class="mono prev">  4. Db_Close (default)</text>
+
+  <!-- 5. Bottom Buttons -->
+  <rect x="424" y="554" width="128" height="30" rx="4" fill="#2563eb"/>
+  <text x="488" y="573" text-anchor="middle" class="f btnw">シートを作成</text>
+
+  <rect x="560" y="554" width="96" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="608" y="573" text-anchor="middle" class="f lbl">キャンセル</text>
+
+  <!-- Right Side Callout Guide -->
+  <rect x="684" y="14" width="240" height="580" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="684" y="14" width="240" height="34" rx="8" fill="#1e40af"/>
+  <rect x="684" y="38" width="240" height="10" fill="#1e40af"/>
+  <text x="698" y="35" class="f btnw" style="font-size:11.5px;">自動生成されるシート構成</text>
+
+  <!-- Launch Path -->
+  <text x="698" y="68" class="f note-b">起動メニュー（Excel リボン）</text>
+  <rect x="698" y="76" width="212" height="24" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="708" y="92" class="f val" style="font-size:10.3px;fill:#1e40af;">[アドイン] ➔ [DB制御] ➔ [測定シート作成]</text>
+
+  <line x1="698" y1="112" x2="910" y2="112" stroke="#e2e8f0"/>
+
+  <!-- Preset Tables -->
+  <text x="698" y="132" class="f note-b">プリセットテーブルと推奨列</text>
+  <text x="698" y="148" class="f note">テーブル選択で推奨カラムを自動反映:</text>
+  <text x="704" y="165" class="mono" style="font-size:9.8px;fill:#0f172a;">• qc_inspections / qc_results</text>
+  <text x="704" y="180" class="mono" style="font-size:9.8px;fill:#0f172a;">• iot_telemetry</text>
+  <text x="704" y="195" class="mono" style="font-size:9.8px;fill:#0f172a;">• lot_tracking / orders</text>
+  <text x="698" y="212" class="f note">任意のカスタム列名も追加可能。</text>
+
+  <line x1="698" y1="226" x2="910" y2="226" stroke="#e2e8f0"/>
+
+  <!-- Generated Sheet Blocks -->
+  <text x="698" y="246" class="f note-b">シートへ自動配置される 3 ブロック</text>
+
+  <rect x="698" y="256" width="212" height="60" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="708" y="273" class="f val" style="fill:#166534;">【1】測定値入力エリア (B5:F6)</text>
+  <text x="708" y="289" class="f note">見出し行＋サンプル値行を自動配置。</text>
+  <text x="708" y="304" class="f note">計測器・手入力の測定値をセット。</text>
+
+  <rect x="698" y="324" width="212" height="60" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="708" y="341" class="f val" style="fill:#1e40af;">【2】標準 4 ステップシーケンス</text>
+  <text x="708" y="357" class="f note">Db_Open ➔ Db_InsertRow ➔</text>
+  <text x="708" y="372" class="f note">Db_SelectToRange ➔ Db_Close</text>
+
+  <rect x="698" y="392" width="212" height="60" rx="5" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="708" y="409" class="f val" style="fill:#0f766e;">【3】最新 DB 登録結果 (B19〜)</text>
+  <text x="708" y="425" class="f note">最新 N 件を自動抽出して表展開。</text>
+  <text x="708" y="440" class="f note">オフライン時は退避キューへ保護。</text>
+
+  <rect x="698" y="462" width="212" height="118" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="708" y="480" class="f val" style="fill:#92400e;">SPC 管理図グラフ自動連動 (ON 時)</text>
+  <text x="708" y="497" class="f note">結果表の右側へ統計サマリと管理図</text>
+  <text x="708" y="512" class="f note">テーブル（測定値・CL・UCL +3σ・</text>
+  <text x="708" y="527" class="f note">LCL -3σ・判定）および折れ線グラフを</text>
+  <text x="708" y="542" class="f note">同時配置。データ更新に連動して</text>
+  <text x="708" y="557" class="f note">工程異常（管理外）を即座に可視化。</text>
+</svg>

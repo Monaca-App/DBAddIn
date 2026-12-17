@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
   <defs>
     <style>
@@ -43,48 +43,50 @@
   <text x="238" y="61" class="f menu">設定(S)</text>
   <text x="294" y="61" class="f menu">ヘルプ(H)</text>
 
-  <!-- Toolbar (GPIB/Term 統一順: 終了 | プロファイル・接続・切断 | プロパティ | 編集・実行▼ | 退避キュー・同期 | 右端 LED) -->
+  <!-- Toolbar (D-2 準拠: 終了 | プロファイル・接続/切断1トグル | プロパティ | 編集・実行▼ | 退避キュー・同期 | 退避キューバッジ+今すぐ再送 | 表示専用LED) -->
   <rect x="15" y="70" width="950" height="36" fill="#f8fafc"/>
   <line x1="14" y1="106" x2="966" y2="106" stroke="#cbd5e1"/>
   <!-- 1. 終了 -->
   <rect x="24" y="73" width="30" height="30" rx="5" fill="#16a34a" stroke="#15803d"/>
   <path d="M31,80 H38 V96 H31 M36,88 H46 M43,84 L47,88 L43,92" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <line x1="60" y1="76" x2="60" y2="100" stroke="#cbd5e1"/>
-  <!-- 2. プロファイル選択・接続・切断 -->
+  <!-- 2. プロファイル選択・接続/切断 1 トグル (D-2) -->
   <text x="68" y="92" class="f lbl">プロファイル:</text>
-  <rect x="138" y="76" width="160" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="138" y="76" width="156" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
   <text x="146" y="92" class="mono" style="font-size:10px;fill:#0f172a;">Local_Factory_QC ▾</text>
-  <rect x="306" y="73" width="30" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-  <ellipse cx="321" cy="88" rx="10" ry="5" fill="#1d4ed8"/>
-  <circle cx="321" cy="88" r="2.5" fill="#93c5fd"/>
-  <rect x="342" y="73" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <ellipse cx="357" cy="88" rx="10" ry="5" fill="#94a3b8"/>
-  <line x1="353" y1="81" x2="361" y2="95" stroke="#ffffff" stroke-width="2"/>
-  <line x1="378" y1="76" x2="378" y2="100" stroke="#cbd5e1"/>
+  <rect x="302" y="73" width="32" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <ellipse cx="318" cy="88" rx="10" ry="5" fill="#1d4ed8"/>
+  <circle cx="318" cy="88" r="2.5" fill="#93c5fd"/>
+  <line x1="342" y1="76" x2="342" y2="100" stroke="#cbd5e1"/>
   <!-- 3. プロパティ -->
-  <rect x="384" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
-  <circle cx="399" cy="88" r="8" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="1.8"/>
-  <circle cx="399" cy="88" r="3" fill="#f8fafc"/>
-  <line x1="420" y1="76" x2="420" y2="100" stroke="#cbd5e1"/>
+  <rect x="348" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+  <circle cx="363" cy="88" r="8" fill="#cbd5e1" stroke="#1d4ed8" stroke-width="1.8"/>
+  <circle cx="363" cy="88" r="3" fill="#f8fafc"/>
+  <line x1="384" y1="76" x2="384" y2="100" stroke="#cbd5e1"/>
   <!-- 4. 編集・実行(▼) -->
-  <rect x="426" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
-  <rect x="431" y="79" width="18" height="14" rx="2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
-  <line x1="442" y1="95" x2="452" y2="85" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
-  <rect x="462" y="73" width="40" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
-  <circle cx="475" cy="88" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="475,83 486,88 475,93" fill="#16a34a" stroke="#15803d" stroke-width="1"/>
-  <polygon points="493,86 499,86 496,91" fill="#334155"/>
-  <line x1="508" y1="76" x2="508" y2="100" stroke="#cbd5e1"/>
+  <rect x="390" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+  <rect x="395" y="79" width="18" height="14" rx="2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <line x1="406" y1="95" x2="416" y2="85" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="426" y="73" width="40" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <circle cx="439" cy="88" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="439,83 450,88 439,93" fill="#16a34a" stroke="#15803d" stroke-width="1"/>
+  <polygon points="457,86 463,86 460,91" fill="#334155"/>
+  <line x1="472" y1="76" x2="472" y2="100" stroke="#cbd5e1"/>
   <!-- 5. 退避キュー追加・同期 -->
-  <rect x="514" y="73" width="30" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
-  <path d="M529,79 V90 M524,86 L529,91 L534,86 M521,94 H537" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="550" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#0284c7"/>
-  <path d="M565,80 A8,8 0 1 1 558,85 M558,80 L558,85 L563,85" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- 6. 右端：実行中 LED（クリックで接続／切断切替） -->
-  <circle cx="942" cy="88" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6"/>
-  <circle cx="938" cy="84" r="4" fill="#fecaca" opacity="0.85"/>
+  <rect x="478" y="73" width="30" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <path d="M493,79 V90 M488,86 L493,91 L498,86 M485,94 H501" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="514" y="73" width="30" height="30" rx="5" fill="#eff6ff" stroke="#0284c7"/>
+  <path d="M529,80 A8,8 0 1 1 522,85 M522,80 L522,85 L527,85" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 6. 退避キューバッジ ＋ 今すぐ再送ボタン -->
+  <rect x="698" y="76" width="114" height="24" rx="12" fill="#ffedd5" stroke="#f97316" stroke-width="1.4"/>
+  <text x="755" y="92" text-anchor="middle" class="f" style="font-size:10.5px;font-weight:700;fill:#c2410c;">退避キュー: 2 件</text>
+  <rect x="818" y="76" width="96" height="24" rx="4" fill="#ea580c"/>
+  <text x="866" y="92" text-anchor="middle" class="f" style="font-size:10.5px;font-weight:700;fill:#ffffff;">今すぐ再送</text>
+  <!-- 7. 右端：状態表示専用 LED (D-2) -->
+  <circle cx="942" cy="88" r="11" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6"/>
+  <circle cx="938" cy="84" r="3.5" fill="#fecaca" opacity="0.85"/>
 
-  <!-- Left Pane: Schema Browser (約26%幅、TreeView のみ・右クリック操作) -->
+  <!-- Left Pane: Schema Browser -->
   <rect x="22" y="118" width="246" height="422" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
   <rect x="30" y="110" width="218" height="16" fill="#ffffff"/>
   <text x="34" y="122" class="f sec">スキーマブラウザ(右クリックで Excel ヘッダコピー)</text>
@@ -105,40 +107,47 @@
   <!-- Vertical Splitter -->
   <line x1="273" y1="116" x2="273" y2="542" stroke="#cbd5e1" stroke-width="2"/>
 
-  <!-- Right Top Pane: SQL Input Bar + 5-Column Log Grid -->
+  <!-- Right Top Pane: 3-Step Guide Panel + SQL Input Bar + 5-Column Log Grid -->
   <rect x="280" y="118" width="676" height="244" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
   <rect x="288" y="110" width="268" height="16" fill="#ffffff"/>
   <text x="292" y="122" class="f sec">パラメータ化 SQL 実行 &amp; SHA-256 監査ハッシュログ</text>
+
+  <!-- 未接続時 3 ステップ案内パネル -->
+  <rect x="288" y="129" width="660" height="32" rx="4" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="298" y="149" class="f" style="font-size:10.5px;font-weight:700;fill:#0369a1;">はじめての 3 ステップ:</text>
+  <text x="422" y="149" class="f" style="font-size:10.5px;fill:#0f172a;">① プロファイル選択 / ローカル DB 自動接続 ➔ ② 接続テスト ➔ ③ ▶ SQL 実行</text>
+
   <!-- SQL Input Bar (計3ボタン: ▶ SQL 実行 / 拡張直接SQL / 拡張例▼) -->
-  <rect x="288" y="132" width="400" height="26" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="294" y="149" class="mono cell">SELECT serial_no, volt_measured FROM qc_inspections LIMIT 50</text>
-  <rect x="692" y="132" width="84" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="734" y="149" text-anchor="middle" class="f btn">▶ SQL 実行</text>
-  <rect x="780" y="132" width="94" height="26" rx="3" fill="#eff6ff" stroke="#3b82f6"/>
-  <text x="827" y="149" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">拡張直接SQL</text>
-  <rect x="878" y="132" width="70" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="913" y="149" text-anchor="middle" class="f btn">拡張例▼</text>
+  <rect x="288" y="167" width="400" height="26" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="294" y="184" class="mono cell">SELECT serial_no, volt_measured FROM qc_inspections LIMIT 50</text>
+  <rect x="692" y="167" width="84" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="734" y="184" text-anchor="middle" class="f btn">▶ SQL 実行</text>
+  <rect x="780" y="167" width="94" height="26" rx="3" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="827" y="184" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">拡張直接SQL</text>
+  <rect x="878" y="167" width="70" height="26" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="913" y="184" text-anchor="middle" class="f btn">拡張例▼</text>
+
   <!-- 5-Column Log Grid -->
-  <rect x="288" y="164" width="660" height="190" fill="#ffffff" stroke="#64748b"/>
-  <rect x="289" y="165" width="658" height="24" fill="#f1f5f9"/>
-  <line x1="289" y1="189" x2="947" y2="189" stroke="#94a3b8"/>
-  <line x1="380" y1="165" x2="380" y2="213" stroke="#cbd5e1"/>
-  <line x1="488" y1="165" x2="488" y2="213" stroke="#cbd5e1"/>
-  <line x1="736" y1="165" x2="736" y2="213" stroke="#cbd5e1"/>
-  <line x1="872" y1="165" x2="872" y2="213" stroke="#cbd5e1"/>
-  <text x="295" y="181" class="f hdr">時刻</text>
-  <text x="386" y="181" class="f hdr">コマンド / 操作</text>
-  <text x="494" y="181" class="f hdr">パラメータ化 SQL / 詳細</text>
-  <text x="742" y="181" class="f hdr">SHA-256 監査ハッシュ</text>
-  <text x="878" y="181" class="f hdr">結果</text>
+  <rect x="288" y="199" width="660" height="155" fill="#ffffff" stroke="#64748b"/>
+  <rect x="289" y="200" width="658" height="24" fill="#f1f5f9"/>
+  <line x1="289" y1="224" x2="947" y2="224" stroke="#94a3b8"/>
+  <line x1="380" y1="200" x2="380" y2="248" stroke="#cbd5e1"/>
+  <line x1="488" y1="200" x2="488" y2="248" stroke="#cbd5e1"/>
+  <line x1="736" y1="200" x2="736" y2="248" stroke="#cbd5e1"/>
+  <line x1="872" y1="200" x2="872" y2="248" stroke="#cbd5e1"/>
+  <text x="295" y="216" class="f hdr">時刻</text>
+  <text x="386" y="216" class="f hdr">コマンド / 操作</text>
+  <text x="494" y="216" class="f hdr">パラメータ化 SQL / 詳細（エラー日本語翻訳）</text>
+  <text x="742" y="216" class="f hdr">SHA-256 監査ハッシュ</text>
+  <text x="878" y="216" class="f hdr">結果</text>
   <!-- Sample Log Row -->
-  <rect x="289" y="190" width="91" height="22" fill="#dbeafe"/>
-  <text x="295" y="205" class="mono cell">08:19:15.000</text>
-  <text x="386" y="205" class="f cell">SYSTEM</text>
-  <text x="494" y="205" class="f cell">Monaca DB コンソールを起動しました...</text>
-  <text x="742" y="205" class="f cell">-</text>
-  <text x="878" y="205" class="f ok">OK</text>
-  <line x1="289" y1="212" x2="947" y2="212" stroke="#e2e8f0"/>
+  <rect x="289" y="225" width="91" height="22" fill="#dbeafe"/>
+  <text x="295" y="240" class="mono cell">08:19:15.000</text>
+  <text x="386" y="240" class="f cell">SYSTEM</text>
+  <text x="494" y="240" class="f cell">Monaca DB コンソールを起動しました...</text>
+  <text x="742" y="240" class="f cell">-</text>
+  <text x="878" y="240" class="f ok">OK</text>
+  <line x1="289" y1="247" x2="947" y2="247" stroke="#e2e8f0"/>
 
   <!-- Horizontal Splitter -->
   <line x1="278" y1="368" x2="958" y2="368" stroke="#cbd5e1" stroke-width="2"/>
@@ -165,6 +174,6 @@
   <!-- Status Bar (実画面 4 要素) -->
   <path d="M14,548 H966 V570 A8,8 0 0 1 958,578 H22 A8,8 0 0 1 14,570 Z" fill="#f1f5f9"/>
   <line x1="14" y1="548" x2="966" y2="548" stroke="#cbd5e1"/>
-  <text x="22" y="567" class="f lbl">接続: Local_Factory_QC (sqlite) [待機]  |  ReadOnly: OFF | 監査ハッシュ: ON  |  Store &amp; Forward | PENDING: 0 / SENT: 0 / FAILED: 0</text>
+  <text x="22" y="567" class="f lbl">接続: Local_Factory_QC (sqlite) [待機]  |  ReadOnly: OFF | 監査ハッシュ: ON  |  Store &amp; Forward | PENDING: 2 / SENT: 0 / FAILED: 0</text>
   <text x="954" y="567" text-anchor="end" class="f lbl">Monaca DB（導入済み DB 拡張: 9 / 9 種認識）</text>
 </svg>

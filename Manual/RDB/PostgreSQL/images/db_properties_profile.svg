@@ -1,129 +1,186 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 692" width="940" height="692">
   <defs>
     <style>
       .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
       .mono { font-family: Consolas, "Courier New", monospace; }
       .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
-      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
-      .lbl { font-size: 11px; fill: #334155; }
-      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
-      .tab { font-size: 10.5px; fill: #475569; }
-      .taba { font-size: 10.5px; font-weight: 700; fill: #0f766e; }
-      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
-      .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .sec { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 10.5px; fill: #334155; }
+      .val { font-size: 10.5px; font-weight: 600; fill: #0f172a; }
+      .tab { font-size: 10px; fill: #475569; }
+      .taba { font-size: 10px; font-weight: 700; fill: #0f766e; }
+      .btn { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+      .hud { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
     </style>
     <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
     </filter>
   </defs>
 
-  <rect width="920" height="560" fill="#eef2f6"/>
+  <rect width="940" height="692" fill="#eef2f6"/>
 
   <!-- Dialog Frame -->
-  <rect x="16" y="14" width="888" height="532" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <rect x="16" y="12" width="908" height="668" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
 
   <!-- Title Bar -->
-  <path d="M24,14 H896 A8,8 0 0 1 904,22 V46 H16 V22 A8,8 0 0 1 24,14 Z" fill="#f1f5f9"/>
-  <line x1="16" y1="46" x2="904" y2="46" stroke="#cbd5e1"/>
-  <text x="32" y="34" class="f title">プロパティ設定 — DBAddIn（接続プロファイル・DPAPI 暗号化・安全ガード）</text>
-  <text x="880" y="34" class="f lbl">✕</text>
+  <path d="M24,12 H916 A8,8 0 0 1 924,20 V44 H16 V20 A8,8 0 0 1 24,12 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="44" x2="924" y2="44" stroke="#cbd5e1"/>
+  <text x="30" y="32" class="f title">プロパティ設定 — DBAddIn（上部プロバイダ一元化・プロファイル管理・2 段階設定・試しクエリ）</text>
+  <text x="900" y="32" class="f lbl">✕</text>
 
-  <!-- Tabs (番号付き 5 タブ: 第 2 タブアクティブ) -->
-  <rect x="28" y="56" width="140" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="98" y="74" text-anchor="middle" class="f tab">ファイル (シーケンス)</text>
-  <rect x="172" y="55" width="180" height="30" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
-  <rect x="173" y="55" width="178" height="3" rx="1.5" fill="#0d9488"/>
-  <text x="262" y="75" text-anchor="middle" class="f taba">1. 接続プロファイル (DPAPI)</text>
-  <rect x="356" y="56" width="144" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="428" y="74" text-anchor="middle" class="f tab">2. セキュリティ・監査</text>
-  <rect x="504" y="56" width="158" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="583" y="74" text-anchor="middle" class="f tab">3. オフライン退避キュー</text>
-  <rect x="666" y="56" width="212" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="772" y="74" text-anchor="middle" class="f tab">4. DB 別アドオン・ライセンス管理</text>
+  <!-- D-1: フォーム上部プロバイダ一元選択バー ＋ ローカル DB 自動入力 -->
+  <rect x="17" y="45" width="906" height="40" fill="#f0f9ff"/>
+  <line x1="16" y1="85" x2="924" y2="85" stroke="#bae6fd"/>
+  <text x="28" y="69" class="f sec" style="fill:#0369a1;">接続プロバイダ:</text>
+  <rect x="128" y="53" width="142" height="24" rx="4" fill="#ffffff" stroke="#0284c7"/>
+  <text x="138" y="69" class="mono val">postgresql        ▾</text>
+  <rect x="282" y="52" width="194" height="26" rx="4" fill="#0d9488"/>
+  <text x="379" y="69" text-anchor="middle" class="f hud">ローカル DB を自動入力</text>
+  <text x="488" y="69" class="f" style="font-size:10px;fill:#475569;">※ 選択プロバイダに応じて既定ポート・入力補助・専用拡張タブを自動切替</text>
+
+  <!-- Tabs (固定 5 タブ ＋ 選択中プロバイダ専用拡張タブ) -->
+  <rect x="26" y="93" width="118" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="85" y="110" text-anchor="middle" class="f tab">ファイル (シーケンス)</text>
+  <rect x="148" y="92" width="160" height="28" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="149" y="92" width="158" height="3" rx="1.5" fill="#0d9488"/>
+  <text x="228" y="110" text-anchor="middle" class="f taba">1. 接続プロファイル (DPAPI)</text>
+  <rect x="312" y="93" width="128" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="376" y="110" text-anchor="middle" class="f tab">2. セキュリティ・監査</text>
+  <rect x="444" y="93" width="136" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="512" y="110" text-anchor="middle" class="f tab">3. オフライン退避キュー</text>
+  <rect x="584" y="93" width="144" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="656" y="110" text-anchor="middle" class="f tab">4. DB アドオン管理</text>
+  <rect x="732" y="93" width="140" height="26" rx="4" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="802" y="110" text-anchor="middle" class="f tab" style="fill:#0f766e;font-weight:700;">PostgreSQL 拡張</text>
 
   <!-- Content Panel -->
-  <rect x="28" y="84" width="864" height="404" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="26" y="119" width="888" height="484" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
 
-  <!-- Left: Profile List -->
-  <rect x="42" y="98" width="268" height="376" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="56" y="120" class="f sec">登録済み接続プロファイル</text>
-  <line x1="42" y1="128" x2="310" y2="128" stroke="#e2e8f0"/>
+  <!-- Left: Profile List (絞り込み検索欄・★既定マーク一覧・操作ボタン 3 行) -->
+  <rect x="36" y="129" width="224" height="464" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="48" y="148" class="f sec">登録済みプロファイル</text>
+  <line x1="36" y1="156" x2="260" y2="156" stroke="#e2e8f0"/>
 
-  <!-- Active Profile -->
-  <rect x="52" y="138" width="248" height="46" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="64" y="156" class="mono val" style="fill:#0f766e;">Factory_MES_Prod</text>
-  <text x="64" y="174" class="f lbl">PostgreSQL 16 / TLS / 監査ON</text>
+  <!-- 絞り込み検索欄 -->
+  <text x="44" y="177" class="f lbl">🔍</text>
+  <rect x="64" y="162" width="188" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="72" y="177" class="f" style="font-size:10px;fill:#94a3b8;">プロファイル絞り込み...</text>
 
-  <rect x="52" y="192" width="248" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="64" y="210" class="mono val">Local_SQLite_Demo</text>
-  <text x="64" y="226" class="f lbl">SQLite (factory_qc.db)</text>
+  <!-- プロファイル一覧（既定プロファイルに ★ マーク） -->
+  <rect x="44" y="192" width="208" height="40" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="54" y="208" class="mono val" style="fill:#0f766e;">★ Factory_MES_Prod</text>
+  <text x="54" y="224" class="f lbl">postgresql / 監査ON（既定）</text>
+  <rect x="44" y="238" width="208" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="254" class="mono val">Local_SQLite_Demo</text>
+  <text x="54" y="269" class="f lbl">sqlite (factory_qc.db)</text>
+  <rect x="44" y="282" width="208" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="298" class="mono val">LocalDB_PG_Dev</text>
+  <text x="54" y="313" class="f lbl">postgresql (127.0.0.1:15432)</text>
 
-  <rect x="52" y="244" width="248" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="64" y="262" class="mono val">LineB_SqlServer</text>
-  <text x="64" y="278" class="f lbl">SQL Server / Windows 統合認証</text>
+  <!-- 左ペイン下部ボタン（追加・複製・削除 / 読込・書出 / ★ 既定に設定・📁 フォルダ） -->
+  <rect x="44" y="492" width="64" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="76" y="509" text-anchor="middle" class="f btn">＋ 追加</text>
+  <rect x="114" y="492" width="64" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="146" y="509" text-anchor="middle" class="f btn">複製</text>
+  <rect x="184" y="492" width="68" height="26" rx="4" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="218" y="509" text-anchor="middle" class="f btn" style="fill:#b91c1c;">削除</text>
 
-  <rect x="52" y="296" width="248" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="64" y="314" class="mono val">ReadOnly_Report</text>
-  <text x="64" y="330" class="f lbl">Oracle / 🔒 参照専用ガード有効</text>
+  <rect x="44" y="524" width="100" height="26" rx="4" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="94" y="541" text-anchor="middle" class="f btn" style="fill:#0f766e;">読込 (XML)</text>
+  <rect x="152" y="524" width="100" height="26" rx="4" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="202" y="541" text-anchor="middle" class="f btn" style="fill:#0f766e;">書出 (XML)</text>
 
-  <!-- Profile List Buttons (Row 1: 追加 / 複製 / 削除, Row 2: 読込 / 書出 XML) -->
-  <rect x="52" y="398" width="76" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="68" y="416" class="f btn">＋ 追加</text>
-  <rect x="136" y="398" width="76" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="156" y="416" class="f btn">複製</text>
-  <rect x="220" y="398" width="80" height="28" rx="4" fill="#ffffff" stroke="#fca5a5"/>
-  <text x="242" y="416" class="f btn" style="fill:#b91c1c;">削除</text>
+  <rect x="44" y="556" width="108" height="26" rx="4" fill="#fef9c3" stroke="#facc15"/>
+  <text x="98" y="573" text-anchor="middle" class="f btn" style="fill:#854d0e;">★ 既定に設定</text>
+  <rect x="158" y="556" width="94" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="205" y="573" text-anchor="middle" class="f btn">📁 フォルダ</text>
 
-  <rect x="52" y="434" width="120" height="28" rx="4" fill="#f0fdfa" stroke="#0d9488"/>
-  <text x="74" y="452" class="f btn" style="fill:#0f766e;">読込 (XML)</text>
-  <rect x="180" y="434" width="120" height="28" rx="4" fill="#f0fdfa" stroke="#0d9488"/>
-  <text x="202" y="452" class="f btn" style="fill:#0f766e;">書出 (XML)</text>
+  <!-- Right Top: 接続プロファイル管理（保存先・既定プロファイル・DPAPI 保護）バー -->
+  <rect x="272" y="129" width="632" height="72" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="284" y="146" class="f sec" style="fill:#0369a1;">接続プロファイル管理（保存先・既定プロファイル・DPAPI 保護）</text>
+  <text x="284" y="165" class="f" style="font-size:10px;fill:#1e293b;">保存先: <tspan class="mono">%APPDATA%\MonacaApp\DBAddIn\profiles.xml</tspan>（パスワードは Windows DPAPI 暗号化）</text>
+  <text x="284" y="188" class="f" style="font-size:10.5px;font-weight:700;fill:#0369a1;">起動時の既定プロファイル: ★ Factory_MES_Prod</text>
+  <rect x="634" y="170" width="144" height="24" rx="4" fill="#fef9c3" stroke="#facc15"/>
+  <text x="706" y="186" text-anchor="middle" class="f btn" style="fill:#854d0e;">★ 選択中を既定に設定</text>
+  <rect x="784" y="170" width="110" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="839" y="186" text-anchor="middle" class="f btn">📁 フォルダを開く</text>
 
-  <!-- Right: Profile Detail Editor -->
-  <rect x="324" y="98" width="554" height="376" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="340" y="120" class="f sec">プロファイル詳細設定（Excel シートにはプロファイル名のみ記述）</text>
-  <line x1="324" y1="128" x2="878" y2="128" stroke="#e2e8f0"/>
+  <!-- Right: 第 1 段階 かんたん接続設定 -->
+  <rect x="272" y="209" width="632" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="284" y="227" class="f sec">基本設定（必須項目）</text>
+  <text x="286" y="252" class="f lbl">プロファイル名</text>
+  <rect x="386" y="237" width="220" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="394" y="252" class="mono val">Factory_MES_Prod</text>
+  <text x="618" y="252" class="f lbl">ポート</text>
+  <rect x="664" y="237" width="84" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="674" y="252" class="mono val">5432</text>
 
-  <text x="340" y="152" class="f lbl">プロファイル名</text>
-  <rect x="444" y="137" width="220" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="452" y="153" class="mono val">Factory_MES_Prod</text>
+  <text x="286" y="280" class="f lbl">ホスト / パス</text>
+  <rect x="386" y="265" width="220" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="394" y="280" class="mono val">127.0.0.1</text>
+  <text x="618" y="280" class="f lbl">DB 名</text>
+  <rect x="664" y="265" width="224" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="672" y="280" class="mono val">monaca_qc_db</text>
 
-  <text x="678" y="152" class="f lbl">DB 種別</text>
-  <rect x="734" y="137" width="130" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="742" y="153" class="f val">PostgreSQL  ▾</text>
+  <text x="286" y="308" class="f lbl">ユーザー名</text>
+  <rect x="386" y="293" width="220" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="394" y="308" class="mono val">qc_writer</text>
+  <text x="618" y="308" class="f lbl">パスワード</text>
+  <rect x="684" y="293" width="204" height="22" rx="3" fill="#ffffff" stroke="#0d9488"/>
+  <text x="692" y="308" class="mono val">••••••••••••</text>
 
-  <text x="340" y="186" class="f lbl">ホスト / ポート</text>
-  <rect x="444" y="171" width="306" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="452" y="187" class="mono val">db-factory01.local</text>
-  <rect x="758" y="171" width="106" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="768" y="187" class="mono val">5432</text>
+  <rect x="386" y="328" width="166" height="28" rx="4" fill="#2563eb"/>
+  <text x="469" y="346" text-anchor="middle" class="f hud">1 クリック接続テスト</text>
+  <text x="562" y="346" class="f" style="font-size:10px;fill:#047857;font-weight:600;">※ パスワードは Windows DPAPI で暗号化保存</text>
 
-  <text x="340" y="224" class="f lbl">データベース名</text>
-  <rect x="444" y="209" width="420" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="452" y="225" class="mono val">monaca_qc_db</text>
+  <!-- Right: 第 2 段階 詳細設定折りたたみバー -->
+  <rect x="272" y="385" width="632" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="284" y="403" class="f sec">▶ 詳細設定（SSL / タイムアウト / プール / カスタム接続文字列 / 退避キュー・標準デフォルト復帰）</text>
 
-  <text x="340" y="262" class="f lbl">ユーザー名</text>
-  <rect x="444" y="247" width="180" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="452" y="263" class="mono val">qc_writer</text>
+  <!-- Right: テーブル確認・SQL雛形コピー・試しクエリ (上位 5 件) -->
+  <rect x="272" y="421" width="632" height="172" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="284" y="439" class="f sec" style="fill:#0f766e;">接続先テーブル確認 ・ SQL コマンド雛形コピー ・ 試しクエリ（上位 5 件）</text>
 
-  <text x="634" y="262" class="f lbl">パスワード</text>
-  <rect x="702" y="247" width="162" height="24" rx="3" fill="#ffffff" stroke="#0d9488"/>
-  <text x="710" y="263" class="mono val">••••••••••••</text>
+  <rect x="284" y="448" width="118" height="24" rx="4" fill="#0f766e"/>
+  <text x="343" y="464" text-anchor="middle" class="f hud">テーブル一覧取得</text>
+  <rect x="408" y="448" width="180" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="416" y="464" class="mono val">qc_inspections      ▾</text>
+  <rect x="594" y="448" width="144" height="24" rx="4" fill="#2563eb"/>
+  <text x="666" y="464" text-anchor="middle" class="f hud">試しクエリ（上位 5 件）</text>
 
-  <!-- DPAPI Notice -->
-  <rect x="444" y="283" width="420" height="24" rx="3" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="454" y="299" class="f" style="font-size:10px;font-weight:600;fill:#047857;">🔒 パスワードは Windows DPAPI でユーザー単位暗号化保存（.xlsx へ平文保存されません）</text>
+  <rect x="284" y="478" width="166" height="24" rx="4" fill="#ffffff" stroke="#2dd4bf"/>
+  <text x="367" y="494" text-anchor="middle" class="f btn" style="fill:#0f766e;">Db_SelectToRange 雛形コピー</text>
+  <rect x="456" y="478" width="152" height="24" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="532" y="494" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">Db_InsertRow 雛形コピー</text>
+  <text x="616" y="494" class="f lbl">取得済: 3 テーブル</text>
 
-  <!-- Connection Test Button (ダイアログ表示) -->
-  <rect x="340" y="332" width="144" height="32" rx="4" fill="#2563eb"/>
-  <text x="412" y="352" text-anchor="middle" class="f hud">🔌 接続テスト</text>
-  <text x="340" y="392" class="f lbl">※ セキュリティ・監査およびオフライン退避設定は各専用タブで設定します。</text>
-  <text x="340" y="412" class="f lbl">※ プロファイル保存先: %APPDATA%\MonacaApp\DBAddIn\</text>
+  <!-- Preview Mini Grid -->
+  <rect x="284" y="508" width="608" height="76" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="285" y="509" width="606" height="20" fill="#f1f5f9"/>
+  <line x1="285" y1="529" x2="891" y2="529" stroke="#cbd5e1"/>
+  <text x="294" y="523" class="mono val">serial_no</text>
+  <text x="418" y="523" class="mono val">part_no</text>
+  <text x="546" y="523" class="mono val">volt_measured</text>
+  <text x="690" y="523" class="mono val">judgement</text>
+  <text x="294" y="545" class="mono lbl">SN-2026-0001</text>
+  <text x="418" y="545" class="mono lbl">MNC-2026A</text>
+  <text x="546" y="545" class="mono lbl">5.012</text>
+  <text x="690" y="545" class="mono lbl" style="fill:#15803d;font-weight:700;">OK</text>
+  <line x1="285" y1="553" x2="891" y2="553" stroke="#e2e8f0"/>
+  <text x="294" y="569" class="mono lbl">SN-2026-0002</text>
+  <text x="418" y="569" class="mono lbl">MNC-2026A</text>
+  <text x="546" y="569" class="mono lbl">4.998</text>
+  <text x="690" y="569" class="mono lbl" style="fill:#15803d;font-weight:700;">OK</text>
 
   <!-- Footer Buttons -->
-  <rect x="668" y="502" width="120" height="30" rx="4" fill="#0d9488"/>
-  <text x="728" y="521" text-anchor="middle" class="f" style="font-size:11.5px;font-weight:700;fill:#ffffff;">保存して閉じる</text>
-  <rect x="798" y="502" width="94" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="845" y="521" text-anchor="middle" class="f btn">キャンセル</text>
+  <rect x="688" y="612" width="120" height="28" rx="4" fill="#0d9488"/>
+  <text x="748" y="630" text-anchor="middle" class="f hud">保存して閉じる</text>
+  <rect x="816" y="612" width="94" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="863" y="630" text-anchor="middle" class="f btn">キャンセル</text>
+
+  <!-- D-1: 最下部ステータスバー -->
+  <path d="M16,650 H924 V672 A8,8 0 0 1 916,680 H24 A8,8 0 0 1 16,672 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="650" x2="924" y2="650" stroke="#cbd5e1"/>
+  <text x="26" y="669" class="f lbl">プロバイダ: postgresql  |  接続テスト成功 (12 ms) ・ 試しクエリ完了: [qc_inspections] から 5 件取得</text>
 </svg>

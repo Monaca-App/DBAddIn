@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #334155; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .tag { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="940" height="520" fill="#eef2f6"/>
+  <rect x="16" y="14" width="908" height="492" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title -->
+  <path d="M24,14 H916 A8,8 0 0 1 924,22 V44 H16 V22 A8,8 0 0 1 24,14 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="44" x2="924" y2="44" stroke="#cbd5e1"/>
+  <text x="32" y="33" class="f title">DBAddIn プロパティ設定 改善イメージ（上部プロバイダ連動・2 段階設定・1 クリック接続テスト・最下部ステータス）</text>
+
+  <!-- Top Bar: Provider Auto-Sync (D-1) -->
+  <rect x="17" y="45" width="906" height="42" fill="#f8fafc"/>
+  <line x1="16" y1="87" x2="924" y2="87" stroke="#cbd5e1"/>
+  <text x="30" y="70" class="f val" style="fill:#0369a1;">接続プロバイダ (D-1 一元化):</text>
+  <rect x="200" y="54" width="230" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+  <text x="212" y="70" class="f val" style="fill:#0369a1;">PostgreSQL (既定ポート 5432)  ▼</text>
+  <rect x="444" y="54" width="210" height="24" rx="4" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="549" y="70" text-anchor="middle" class="f val" style="font-size:10.5px;fill:#92400e;">⚡ ローカル DB を自動入力</text>
+  <text x="668" y="70" class="f lbl">※ 選択に応じて拡張タブ自動切替</text>
+
+  <!-- Tabs -->
+  <rect x="28" y="96" width="120" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="88" y="113" text-anchor="middle" class="f lbl">ファイル</text>
+  <rect x="152" y="95" width="150" height="28" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+  <rect x="153" y="95" width="148" height="3" fill="#0284c7"/>
+  <text x="227" y="113" text-anchor="middle" class="f val" style="fill:#0369a1;">接続プロファイル</text>
+  <rect x="306" y="96" width="130" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="371" y="113" text-anchor="middle" class="f lbl">退避キュー・監査</text>
+  <rect x="440" y="96" width="136" height="26" rx="4" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="508" y="113" text-anchor="middle" class="f val" style="fill:#0369a1;">[PostgreSQL] 拡張</text>
+
+  <!-- Body -->
+  <rect x="28" y="122" width="884" height="308" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <!-- Left: 2-Stage Connection Settings -->
+  <rect x="42" y="136" width="460" height="280" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="56" y="158" class="f sec">① かんたん接続設定（基本・推奨デフォルト適用済）</text>
+  <line x1="42" y1="166" x2="502" y2="166" stroke="#e2e8f0"/>
+
+  <text x="56" y="190" class="f lbl">ホスト / ポート:</text>
+  <rect x="160" y="175" width="210" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="170" y="190" class="mono val">127.0.0.1</text>
+  <rect x="378" y="175" width="76" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="392" y="190" class="mono val">5432</text>
+
+  <text x="56" y="220" class="f lbl">データベース名:</text>
+  <rect x="160" y="205" width="294" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="170" y="220" class="mono val">mes_quality_db</text>
+
+  <text x="56" y="250" class="f lbl">ユーザー / PW:</text>
+  <rect x="160" y="235" width="140" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="170" y="250" class="mono val">monaca_user</text>
+  <rect x="308" y="235" width="146" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="318" y="250" class="mono val">•••••••• (DPAPI)</text>
+
+  <!-- Stage 2 Collapsible -->
+  <rect x="56" y="268" width="430" height="72" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,2"/>
+  <text x="68" y="286" class="f val" style="font-size:10.5px;fill:#4338ca;">▶ ② 詳細設定（クリックで展開 / 既定は折りたたみ）</text>
+  <text x="68" y="304" class="f" style="font-size:9.8px;fill:#475569;">• SSL/TLS モード (Prefer)  • 接続タイムアウト (15 秒)  • プール上限 (10)</text>
+  <text x="68" y="320" class="f" style="font-size:9.8px;fill:#475569;">• 読取専用ガード  • 退避キューバッチ (100件) / リトライ (5回, 5000ms)</text>
+  <text x="68" y="334" class="f" style="font-size:9.8px;fill:#475569;">• カスタム接続文字列の直接編集（必要時のみ）</text>
+
+  <!-- Test Connection Button + Result -->
+  <rect x="56" y="352" width="150" height="32" rx="5" fill="#2563eb"/>
+  <text x="131" y="372" text-anchor="middle" class="f tag">▶ 1 クリック接続テスト</text>
+  <rect x="214" y="352" width="272" height="32" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="226" y="372" class="f val" style="fill:#065f46;">✓ 接続 OK (PostgreSQL 16 / 4 ms)</text>
+  <text x="56" y="404" class="f" style="font-size:9.5px;fill:#64748b;">※ 接続失敗時は「ポート未起動」「認証エラー」等の平易な解決ヒントを表示</text>
+
+  <!-- Right: Easy Query Builder & Table Preview -->
+  <rect x="516" y="136" width="382" height="280" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="530" y="158" class="f sec">テーブル一覧 ＆ SQL コマンド雛形生成（手打ち不要）</text>
+  <line x1="516" y1="166" x2="898" y2="166" stroke="#e2e8f0"/>
+
+  <rect x="530" y="176" width="354" height="104" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="530" y="176" width="354" height="22" fill="#e2e8f0"/>
+  <text x="540" y="191" class="f val">検出テーブル一覧（クリックで SQL 雛形を自動生成）</text>
+  <rect x="531" y="198" width="352" height="24" fill="#e0f2fe"/>
+  <text x="542" y="214" class="mono val" style="fill:#0369a1;">📊 mes_lot_results  (lot_id, judge, val, ts)</text>
+  <text x="542" y="238" class="mono lbl">📊 device_master    (dev_id, model, line_no)</text>
+  <text x="542" y="262" class="mono lbl">📊 inspection_log   (seq_no, operator, result)</text>
+
+  <rect x="530" y="290" width="354" height="62" rx="4" fill="#0f172a"/>
+  <text x="542" y="308" class="mono" style="font-size:10px;fill:#7dd3fc;">Db_Insert, "mes_lot_results",</text>
+  <text x="542" y="324" class="mono" style="font-size:10px;fill:#a7f3d0;">  "lot_id=@p1, judge=@p2, val=@p3"</text>
+  <text x="542" y="342" class="mono" style="font-size:9.5px;fill:#94a3b8;">※ SQL インジェクション防止の @p1 形式を自動生成</text>
+
+  <rect x="530" y="362" width="170" height="32" rx="5" fill="#0284c7"/>
+  <text x="615" y="382" text-anchor="middle" class="f tag">📋 Excel コマンドコピー</text>
+  <rect x="710" y="362" width="174" height="32" rx="5" fill="#ffffff" stroke="#64748b"/>
+  <text x="797" y="382" text-anchor="middle" class="f val">▶ 試しクエリ (上位5件)</text>
+
+  <!-- Footer & Status -->
+  <rect x="674" y="438" width="124" height="28" rx="4" fill="#2563eb"/>
+  <text x="736" y="456" text-anchor="middle" class="f tag">OK（保存）</text>
+  <rect x="808" y="438" width="100" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="858" y="456" text-anchor="middle" class="f val">キャンセル</text>
+
+  <path d="M16,476 H924 V498 A8,8 0 0 1 916,506 H24 A8,8 0 0 1 16,498 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="476" x2="924" y2="476" stroke="#cbd5e1"/>
+  <text x="28" y="495" class="f lbl">プロファイル: Line1_PG  |  退避キュー: 0 件  |  検出プロバイダ: 9 / 9 種</text>
+</svg>

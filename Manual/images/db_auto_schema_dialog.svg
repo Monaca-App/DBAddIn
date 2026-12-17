@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" width="940" height="620">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sec { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 10.8px; fill: #334155; }
+      .val { font-size: 10.8px; font-weight: 600; fill: #0f172a; }
+      .btnw { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .ddl { font-size: 10.2px; fill: #0f172a; }
+      .note { font-size: 10.3px; fill: #334155; }
+      .note-b { font-size: 10.3px; font-weight: 700; fill: #0369a1; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="940" height="620" fill="#eef2f6"/>
+
+  <!-- Main Dialog -->
+  <rect x="16" y="14" width="684" height="590" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M24,14 H692 A8,8 0 0 1 700,22 V44 H16 V22 A8,8 0 0 1 24,14 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="44" x2="700" y2="44" stroke="#cbd5e1"/>
+  <text x="30" y="33" class="f title">スキーマ差分チェック ＆ CREATE TABLE 安全生成</text>
+  <text x="680" y="33" text-anchor="middle" class="f lbl">×</text>
+
+  <!-- 1. Input Form -->
+  <text x="28" y="68" class="f lbl">対象テーブル名:</text>
+  <rect x="196" y="53" width="490" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="204" y="68" class="mono val">qc_inspections</text>
+
+  <text x="28" y="96" class="f lbl">Excel 見出し行 (CSV/TSV):</text>
+  <rect x="196" y="81" width="490" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="204" y="96" class="mono" style="font-size:10.3px;fill:#0f172a;">serial_no, part_no, volt_measured, retry_count, is_pass, inspected_at</text>
+
+  <text x="28" y="124" class="f lbl">サンプル行 (型推定用):</text>
+  <rect x="196" y="109" width="490" height="44" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="204" y="125" class="mono" style="font-size:10px;fill:#334155;">SN-2026-0001, MNC-2026A, 5.012, 0, true, 2026-12-10 09:00:00</text>
+  <text x="204" y="142" class="mono" style="font-size:10px;fill:#334155;">SN-2026-0002, MNC-2026A, 4.998, 1, true, 2026-12-10 09:01:00</text>
+
+  <text x="28" y="174" class="f lbl">既存列 (空=CREATE/指定=ALTER):</text>
+  <rect x="196" y="159" width="490" height="22" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="204" y="174" class="f" style="font-size:10px;fill:#94a3b8;">（空欄＝新規 CREATE TABLE ／ 既存列名を指定＝不足列のみ ALTER TABLE）</text>
+
+  <!-- Action Buttons Row -->
+  <rect x="28" y="190" width="224" height="28" rx="4" fill="#2563eb"/>
+  <text x="140" y="208" text-anchor="middle" class="f btnw">型を自動推定 ＆ DDL プレビュー生成</text>
+
+  <rect x="260" y="190" width="212" height="28" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="366" y="208" text-anchor="middle" class="f val">クリップボードから貼付 (Excel 表)</text>
+
+  <!-- 2. Inferred Column Specs Grid -->
+  <rect x="28" y="228" width="658" height="162" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="220" width="268" height="16" fill="#ffffff"/>
+  <text x="44" y="232" class="f sec">推定カラム仕様（識別子バリデーション済み）</text>
+
+  <rect x="36" y="240" width="642" height="142" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="37" y="241" width="640" height="22" fill="#e2e8f0"/>
+  <text x="46" y="256" class="f val">カラム名</text>
+  <text x="180" y="256" class="f val">推定論理型</text>
+  <text x="292" y="256" class="f val">推奨長</text>
+  <text x="374" y="256" class="f val">NOT NULL</text>
+  <text x="464" y="256" class="f val">サンプル値</text>
+
+  <!-- Grid Rows -->
+  <line x1="37" y1="263" x2="677" y2="263" stroke="#cbd5e1"/>
+  <text x="46" y="279" class="mono lbl">serial_no</text>
+  <text x="180" y="279" class="mono val" style="fill:#0369a1;">Text</text>
+  <text x="292" y="279" class="mono lbl">64</text>
+  <text x="374" y="279" class="mono val" style="fill:#0f766e;">YES</text>
+  <text x="464" y="279" class="mono lbl">SN-2026-0001</text>
+
+  <line x1="37" y1="284" x2="677" y2="284" stroke="#f1f5f9"/>
+  <text x="46" y="299" class="mono lbl">part_no</text>
+  <text x="180" y="299" class="mono val" style="fill:#0369a1;">Text</text>
+  <text x="292" y="299" class="mono lbl">64</text>
+  <text x="374" y="299" class="mono val" style="fill:#0f766e;">YES</text>
+  <text x="464" y="299" class="mono lbl">MNC-2026A</text>
+
+  <line x1="37" y1="304" x2="677" y2="304" stroke="#f1f5f9"/>
+  <text x="46" y="319" class="mono lbl">volt_measured</text>
+  <text x="180" y="319" class="mono val" style="fill:#7c3aed;">Decimal</text>
+  <text x="292" y="319" class="mono lbl">-</text>
+  <text x="374" y="319" class="mono val" style="fill:#0f766e;">YES</text>
+  <text x="464" y="319" class="mono lbl">5.012</text>
+
+  <line x1="37" y1="324" x2="677" y2="324" stroke="#f1f5f9"/>
+  <text x="46" y="339" class="mono lbl">retry_count</text>
+  <text x="180" y="339" class="mono val" style="fill:#7c3aed;">Int</text>
+  <text x="292" y="339" class="mono lbl">-</text>
+  <text x="374" y="339" class="mono val" style="fill:#0f766e;">YES</text>
+  <text x="464" y="339" class="mono lbl">0</text>
+
+  <line x1="37" y1="344" x2="677" y2="344" stroke="#f1f5f9"/>
+  <text x="46" y="359" class="mono lbl">is_pass</text>
+  <text x="180" y="359" class="mono val" style="fill:#b45309;">Bool</text>
+  <text x="292" y="359" class="mono lbl">-</text>
+  <text x="374" y="359" class="mono val" style="fill:#0f766e;">YES</text>
+  <text x="464" y="359" class="mono lbl">true</text>
+
+  <line x1="37" y1="364" x2="677" y2="364" stroke="#f1f5f9"/>
+  <text x="46" y="378" class="mono lbl">inspected_at</text>
+  <text x="180" y="378" class="mono val" style="fill:#0f766e;">DateTime</text>
+  <text x="292" y="378" class="mono lbl">-</text>
+  <text x="374" y="378" class="mono val" style="fill:#0f766e;">YES</text>
+  <text x="464" y="378" class="mono lbl">2026-12-10 09:00:00</text>
+
+  <!-- 3. Safe DDL Preview -->
+  <rect x="28" y="400" width="658" height="152" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="392" width="270" height="16" fill="#ffffff"/>
+  <text x="44" y="404" class="f sec">安全生成 DDL プレビュー (postgresql 方言)</text>
+  <rect x="36" y="412" width="642" height="132" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="46" y="430" class="mono ddl" style="fill:#1d4ed8;font-weight:700;">CREATE TABLE IF NOT EXISTS "qc_inspections" ("id" BIGSERIAL PRIMARY KEY);</text>
+  <text x="46" y="447" class="mono ddl">ALTER TABLE "qc_inspections" ADD COLUMN "serial_no" VARCHAR(64) NOT NULL;</text>
+  <text x="46" y="464" class="mono ddl">ALTER TABLE "qc_inspections" ADD COLUMN "part_no" VARCHAR(64) NOT NULL;</text>
+  <text x="46" y="481" class="mono ddl">ALTER TABLE "qc_inspections" ADD COLUMN "volt_measured" NUMERIC(18,6) NOT NULL;</text>
+  <text x="46" y="498" class="mono ddl">ALTER TABLE "qc_inspections" ADD COLUMN "retry_count" BIGINT NOT NULL;</text>
+  <text x="46" y="515" class="mono ddl">ALTER TABLE "qc_inspections" ADD COLUMN "is_pass" BOOLEAN NOT NULL;</text>
+  <text x="46" y="532" class="mono ddl">ALTER TABLE "qc_inspections" ADD COLUMN "inspected_at" TIMESTAMP NOT NULL;</text>
+
+  <!-- 4. Bottom Buttons -->
+  <rect x="314" y="562" width="148" height="30" rx="4" fill="#0d9488"/>
+  <text x="388" y="581" text-anchor="middle" class="f btnw">接続中 DB へ実行</text>
+
+  <rect x="470" y="562" width="118" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="529" y="581" text-anchor="middle" class="f val">DDL をコピー</text>
+
+  <rect x="596" y="562" width="90" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="641" y="581" text-anchor="middle" class="f lbl">閉じる</text>
+
+  <!-- Right Side Callout Panel -->
+  <rect x="714" y="14" width="210" height="590" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="714" y="14" width="210" height="34" rx="8" fill="#0f766e"/>
+  <rect x="714" y="38" width="210" height="10" fill="#0f766e"/>
+  <text x="728" y="35" class="f btnw" style="font-size:11.5px;">自動スキーマ構築の流れ</text>
+
+  <!-- Note 1 -->
+  <text x="728" y="68" class="f note-b">① 起動メニュー</text>
+  <text x="728" y="84" class="f note">メイン画面 <tspan style="font-weight:700;">接続(C)</tspan> または</text>
+  <text x="728" y="99" class="f note">スキーマブラウザ右クリック</text>
+  <text x="728" y="114" class="f note">➔ <tspan style="font-weight:700;">スキーマ差分チェック ＆</tspan></text>
+  <text x="728" y="129" class="f note"><tspan style="font-weight:700;">CREATE TABLE 安全生成...</tspan></text>
+
+  <line x1="726" y1="144" x2="912" y2="144" stroke="#e2e8f0"/>
+
+  <!-- Note 2 -->
+  <text x="728" y="164" class="f note-b">② Excel 表を貼付して型推定</text>
+  <text x="728" y="180" class="f note">Excel で見出し＋サンプル行を</text>
+  <text x="728" y="195" class="f note">コピーし「クリップボードから</text>
+  <text x="728" y="210" class="f note">貼付」を押すと、全 5 論理型</text>
+  <text x="728" y="225" class="f note">(<tspan class="mono">Int/Decimal/Bool/</tspan></text>
+  <text x="728" y="240" class="f note"><tspan class="mono">DateTime/Text</tspan>) を自動推定。</text>
+
+  <line x1="726" y1="256" x2="912" y2="256" stroke="#e2e8f0"/>
+
+  <!-- Note 3 -->
+  <text x="728" y="276" class="f note-b">③ CREATE / ALTER 切替</text>
+  <text x="728" y="292" class="f note">• 既存列が空：テーブル作成</text>
+  <text x="728" y="307" class="f note">  (<tspan class="mono">CREATE TABLE</tspan>＋列追加)</text>
+  <text x="728" y="324" class="f note">• 既存列を指定：不足列のみ</text>
+  <text x="728" y="339" class="f note">  <tspan class="mono">ALTER TABLE ADD COLUMN</tspan></text>
+  <text x="728" y="354" class="f note">  差分 DDL を安全生成。</text>
+
+  <line x1="726" y1="370" x2="912" y2="370" stroke="#e2e8f0"/>
+
+  <!-- Note 4 -->
+  <text x="728" y="390" class="f note-b">④ 9 DB 方言＆安全ガード</text>
+  <text x="728" y="406" class="f note">接続中プロバイダの方言</text>
+  <text x="728" y="421" class="f note">(SQLite / PostgreSQL /</text>
+  <text x="728" y="436" class="f note">SQL Server / MySQL /</text>
+  <text x="728" y="451" class="f note">Oracle / DuckDB 等) へ</text>
+  <text x="728" y="466" class="f note">自動変換します。</text>
+
+  <rect x="726" y="482" width="186" height="108" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="736" y="500" class="f" style="font-size:10.5px;font-weight:700;fill:#92400e;">安全保護ルール</text>
+  <text x="736" y="518" class="f note">• 全識別子を厳格検証</text>
+  <text x="736" y="534" class="f note">• <tspan class="mono">DROP</tspan> / 削除系 DDL は</text>
+  <text x="736" y="549" class="f note">  一切生成しません</text>
+  <text x="736" y="566" class="f note">• 読取専用・未接続時は</text>
+  <text x="736" y="581" class="f note">  「実行」ボタンを自動無効化</text>
+</svg>

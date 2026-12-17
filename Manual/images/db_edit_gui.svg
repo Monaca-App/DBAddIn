@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="510" viewBox="0 0 940 510">
   <defs>
     <filter id="winShadow" x="-3%" y="-3%" width="106%" height="108%">
@@ -147,7 +147,7 @@
 
   <text x="614" y="176" class="callout-title">② コマンド選択コンボボックス</text>
   <text x="614" y="194" class="callout-txt">・プロパティ「ファイル (シーケンス)」登録 CSV</text>
-  <text x="614" y="210" class="callout-txt">  および標準 15 DB コマンドから選択できます。</text>
+  <text x="614" y="210" class="callout-txt">  および標準 16 DB コマンドから選択できます。</text>
 
   <text x="614" y="242" class="callout-title">③ パラメータ入力枠（5段スロット）</text>
   <text x="614" y="260" class="callout-txt">・左枠にパラメータ表示名、右枠に直接入力と</text>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560">
   <defs>
     <style>
@@ -49,34 +49,21 @@
   <!-- Content Panel -->
   <rect x="28" y="84" width="864" height="404" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
 
-  <!-- Upper: Selected Sequence Files -->
-  <text x="46" y="108" class="f sec">利用対象（選択中）シーケンスファイル（Setting.xml Section="Command" / SELECT）</text>
-  <rect x="46" y="116" width="828" height="122" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
-  <rect x="52" y="122" width="816" height="26" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
-  <text x="64" y="139" class="mono val" style="fill:#0f766e;">Factory_QC_Sequence.csv  —  C:\Monaca\Sequences\Factory_QC_Sequence.csv</text>
-  <rect x="52" y="152" width="816" height="26" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="64" y="169" class="mono lbl">MES_LotTracking_Sql.csv  —  C:\Monaca\Sequences\MES_LotTracking_Sql.csv</text>
-
-  <!-- Middle: Up / Down Transfer Buttons -->
-  <rect x="236" y="250" width="210" height="30" rx="5" fill="#0d9488"/>
-  <text x="276" y="269" class="f btnp">↑ 追加（利用対象へ）</text>
-  <rect x="474" y="250" width="210" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="512" y="269" class="f btn">↓ 解除（候補へ戻す）</text>
-
-  <!-- Lower: Candidate Sequence Files -->
-  <text x="46" y="302" class="f sec">登録済みシーケンスファイル（候補一覧：UTF-8 / Shift_JIS 自動判別）</text>
-  <rect x="46" y="310" width="828" height="118" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="52" y="316" width="816" height="26" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="64" y="333" class="mono val">IoT_Telemetry_Influx.csv  —  C:\Monaca\Sequences\IoT_Telemetry_Influx.csv</text>
-  <rect x="52" y="346" width="816" height="26" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="64" y="363" class="mono lbl">Access_Legacy_Migration.seq  —  C:\Monaca\Sequences\Access_Legacy_Migration.seq</text>
+  <!-- Single-Stage: Active Sequence Files -->
+  <text x="46" y="108" class="f sec">利用対象（登録済み）シーケンスファイル（1 段階登録：Setting.xml Section="Command" / SELECT）</text>
+  <rect x="46" y="118" width="828" height="306" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+  <rect x="52" y="124" width="816" height="28" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="64" y="142" class="mono val" style="fill:#0f766e;">Factory_QC_Sequence.csv  —  C:\Monaca\Sequences\Factory_QC_Sequence.csv</text>
+  <rect x="52" y="156" width="816" height="28" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="64" y="174" class="mono lbl">MES_LotTracking_Sql.csv  —  C:\Monaca\Sequences\MES_LotTracking_Sql.csv</text>
+  <rect x="52" y="188" width="816" height="28" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="64" y="206" class="mono lbl">IoT_Telemetry_Influx.csv  —  C:\Monaca\Sequences\IoT_Telemetry_Influx.csv</text>
 
   <!-- Bottom Tab Action Buttons -->
-  <rect x="46" y="440" width="144" height="30" rx="5" fill="#f8fafc" stroke="#0d9488" stroke-width="1.3"/>
-  <text x="72" y="459" class="f btn" style="fill:#0f766e;">ファイル追加...</text>
-  <rect x="200" y="440" width="120" height="30" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="224" y="459" class="f btn" style="fill:#b91c1c;">ファイル削除</text>
-  <text x="342" y="459" class="f lbl">対応形式: *.csv / *.seq / *.txt（TITLE 属性を自動抽出して一覧表示）</text>
+  <rect x="296" y="440" width="144" height="30" rx="5" fill="#f8fafc" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="368" y="459" text-anchor="middle" class="f btn" style="fill:#0f766e;">ファイル追加...</text>
+  <rect x="456" y="440" width="144" height="30" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="528" y="459" text-anchor="middle" class="f btn" style="fill:#b91c1c;">ファイル削除</text>
 
   <!-- Dialog Footer -->
   <line x1="16" y1="496" x2="904" y2="496" stroke="#e2e8f0"/>

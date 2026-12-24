@@ -1,6 +1,10 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540">
   <defs>
+    <linearGradient id="execBtnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B9BD5"/>
+      <stop offset="100%" stop-color="#1F4E79"/>
+    </linearGradient>
     <style>
       .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
       .mono { font-family: Consolas, "Courier New", monospace; }
@@ -78,7 +82,7 @@
 
   <!-- Row 1 -->
   <rect x="34" y="174" width="582" height="30" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="40" y="180" width="38" height="18" rx="3" fill="#0d9488"/>
+  <rect x="40" y="180" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="193" class="f btn">実行</text>
   <text x="96" y="193" class="mono cmd">Db_Open</text>
   <text x="234" y="193" class="mono ok">OK</text>
@@ -87,7 +91,7 @@
 
   <!-- Row 2 -->
   <rect x="34" y="204" width="582" height="30" fill="#f8fafc" stroke="#cbd5e1"/>
-  <rect x="40" y="210" width="38" height="18" rx="3" fill="#0d9488"/>
+  <rect x="40" y="210" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="223" class="f btn">実行</text>
   <text x="96" y="223" class="mono cmd">Db_Lookup</text>
   <text x="234" y="223" class="mono ok">OK:1</text>
@@ -96,7 +100,7 @@
 
   <!-- Row 3 (Measurement Command) -->
   <rect x="34" y="234" width="582" height="30" fill="#eff6ff" stroke="#93c5fd"/>
-  <rect x="40" y="240" width="38" height="18" rx="3" fill="#2563eb"/>
+  <rect x="40" y="240" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="253" class="f btn">実行</text>
   <text x="96" y="253" class="mono" style="font-size:11px;font-weight:600;fill:#1d4ed8;">LxiRaw_Query</text>
   <text x="234" y="253" class="mono ok">12.342</text>
@@ -105,7 +109,7 @@
 
   <!-- Row 4 -->
   <rect x="34" y="264" width="582" height="30" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="40" y="270" width="38" height="18" rx="3" fill="#0d9488"/>
+  <rect x="40" y="270" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="283" class="f btn">実行</text>
   <text x="96" y="283" class="mono cmd">Db_InsertRow</text>
   <text x="234" y="283" class="mono ok">OK:1</text>
@@ -114,7 +118,7 @@
 
   <!-- Row 5 -->
   <rect x="34" y="294" width="582" height="30" fill="#f8fafc" stroke="#cbd5e1"/>
-  <rect x="40" y="300" width="38" height="18" rx="3" fill="#0d9488"/>
+  <rect x="40" y="300" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="313" class="f btn">実行</text>
   <text x="96" y="313" class="mono cmd">Db_InsertBlob</text>
   <text x="234" y="313" class="mono ok">OK:184KB</text>
@@ -123,7 +127,7 @@
 
   <!-- Row 6 (Highlighted) -->
   <rect x="34" y="324" width="582" height="30" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
-  <rect x="40" y="330" width="38" height="18" rx="3" fill="#16a34a"/>
+  <rect x="40" y="330" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="343" class="f btn">実行</text>
   <text x="96" y="343" class="mono cmd">Db_SelectToRange</text>
   <text x="234" y="343" class="mono ok">OK:5</text>
@@ -132,7 +136,7 @@
 
   <!-- Row 7 -->
   <rect x="34" y="354" width="582" height="30" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="40" y="360" width="38" height="18" rx="3" fill="#0d9488"/>
+  <rect x="40" y="360" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="373" class="f btn">実行</text>
   <text x="96" y="373" class="mono cmd">Db_SyncQueue</text>
   <text x="234" y="373" class="mono ok" style="font-size:8.5px;">SYNCED=0, REMAINING=0</text>
@@ -141,7 +145,7 @@
 
   <!-- Row 8 -->
   <rect x="34" y="384" width="582" height="30" fill="#f8fafc" stroke="#cbd5e1"/>
-  <rect x="40" y="390" width="38" height="18" rx="3" fill="#0d9488"/>
+  <rect x="40" y="390" width="38" height="18" rx="2" fill="url(#execBtnGrad)" stroke="#12304D" stroke-width="1"/>
   <text x="48" y="403" class="f btn">実行</text>
   <text x="96" y="403" class="mono cmd">Db_Close</text>
   <text x="234" y="403" class="mono ok">OK</text>
